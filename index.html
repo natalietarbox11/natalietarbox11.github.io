@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natalie Tarbox | GIS portfolio</title>
   <meta name="description" content="GIS portfolio of Natalie Tarbox">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oooh+Baby&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/oooh-baby-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/karla-400.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
+    /* Fonts live in the fonts folder so they load fast and never flash */
+    @font-face { font-family: "Oooh Baby"; src: url("fonts/oooh-baby-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
     /* =========================================================
-       Sunset Sierra palette. Change colors here and they update everywhere.
+       Coastal palette. Change colors here and they update everywhere.
        ========================================================= */
     :root {
       --storm:      #2e4250;  /* stormy blue: header band, headings */
@@ -142,16 +147,6 @@
       content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 9px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left center / 170px 9px repeat-x;
     }
-    .resume-link {
-      font: 500 1rem/1 var(--sans);
-      color: var(--storm);
-      text-decoration: none;
-      border: 1.5px solid var(--storm);
-      border-radius: 999px;
-      padding: 9px 16px;
-      white-space: nowrap;
-    }
-    .resume-link:hover { background: var(--storm); color: var(--sand); }
 
     /* ---------- Panels ---------- */
     main { max-width: var(--wrap); margin: 0 auto; padding: 64px 32px 32px; }
@@ -329,7 +324,6 @@
       .about, .app, .dlg, .outreach, .field-list, .cat-photos { grid-template-columns: 1fr; gap: 28px; }
       .portrait { max-width: 300px; }
       .photos { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
-      .resume-link { display: none; }
       [role="tab"] { padding-left: 9px; padding-right: 9px; font-size: 1rem; }
       [role="tab"]:first-child { margin-left: -9px; }
     }
@@ -365,7 +359,6 @@
       <button role="tab" id="tab-fieldwork" aria-controls="panel-fieldwork" data-tab="fieldwork">Fieldwork</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
-    <a class="resume-link" href="resume/NatalieTarboxResume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </div>
 

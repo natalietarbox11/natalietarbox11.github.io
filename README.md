@@ -9,6 +9,7 @@ A one-page site with tabs, built to run on GitHub Pages with no build step.
 4. The site appears at `https://natalietarbox11.github.io` within a minute or two.
 
 ## Add your work
+- **Map and trail on the About tab:** search `index.html` for `YOUR STORY`. Each role is one block with its years, title, organization, a sentence or two, its map pin and its critter.
 - **Maps, web apps, outreach and fieldwork:** open `index.html` and find the `YOUR PROJECTS` section near the bottom. Each project is one block. Copy a block to add another, and set `image` to a file path like `images/maps/my-map.png`.
 - **Portrait and field photos:** search `index.html` for `Add portrait` and `Add photo`. A comment above each one shows the line to swap in.
 - **Cats presentation:** search `index.html` for `Add presentation`. The comment above it explains how to embed Google Slides or a PDF.

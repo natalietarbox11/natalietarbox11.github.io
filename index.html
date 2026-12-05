@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natalie Tarbox | GIS portfolio</title>
-  <meta name="description" content="Maps, web apps and field work by Natalie Tarbox, a GIS specialist in the San Francisco Bay Area.">
+  <meta name="description" content="GIS portfolio of Natalie Tarbox">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -170,7 +170,6 @@
     .lede { font-size: 1.2rem; color: var(--plum); max-width: 38em; margin: 0 0 44px; }
     .prose p { max-width: 36em; margin: 0 0 1.1em; font-family: var(--serif); font-size: 1.2rem; line-height: 1.65; }
     .meta { color: var(--sage-deep); font-size: 1rem; margin: 0; }
-    .todo { background: var(--peach-soft); color: var(--dusk); padding: 0 4px; border-radius: 2px; font-style: italic; }
 
     /* Placeholder tile shown until a real image is added */
     .ph {
@@ -248,7 +247,7 @@
     .app .go { display: inline-block; margin-top: 16px; font-weight: 500; }
 
     /* In the field */
-    .field-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px 48px; margin-bottom: 56px; }
+    .field-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-bottom: 56px; }
     .field-list article { border-top: 3px solid var(--sage); padding-top: 16px; }
     .field-list p { margin: 8px 0 0; }
     .photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 220px; gap: 12px; }
@@ -256,13 +255,11 @@
     .photos > :first-child { grid-row: span 2; }
     .photos img, .photos .ph { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Education */
-    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-    .degree { font-family: var(--serif); font-size: 1.25rem; margin: 6px 0 0; }
-    .edu ul { padding-left: 1.1em; margin: 12px 0 0; }
-    .edu li { margin-bottom: 8px; }
-    .tools { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; }
-    .tools li { border: 1px solid var(--sage); border-radius: 999px; padding: 3px 12px; font-size: 1rem; margin: 0 !important; }
+    /* Outreach: photo cards */
+    .outreach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+    .outreach .shot { border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+    .outreach .shot img, .outreach .shot .ph { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; }
+    .outreach p { margin: 8px 0 0; }
 
     /* ---------- Footer ---------- */
     footer {
@@ -307,7 +304,7 @@
     @media (max-width: 820px) {
       .band-inner { padding: 96px 22px 40px; }
       .tabbar-inner, main, footer { padding-left: 22px; padding-right: 22px; }
-      .about, .edu, .app, .dlg { grid-template-columns: 1fr; gap: 28px; }
+      .about, .app, .dlg, .outreach, .field-list { grid-template-columns: 1fr; gap: 28px; }
       .portrait { max-width: 300px; }
       .photos { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
       .resume-link { display: none; }
@@ -333,7 +330,7 @@
   <svg class="topo" aria-hidden="true"><use href="#topo"/></svg>
   <div class="band-inner">
     <h1>Natalie Tarbox</h1>
-    <p>GIS specialist in the San Francisco Bay Area. I make maps and web apps for conservation and for the communities who care for these places.</p>
+    <p>A short line about who you are and the kind of work you do.</p>
   </div>
 </header>
 
@@ -343,8 +340,8 @@
       <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
       <button role="tab" id="tab-apps" aria-controls="panel-apps" data-tab="apps">Web apps</button>
-      <button role="tab" id="tab-field" aria-controls="panel-field" data-tab="field">In the field</button>
-      <button role="tab" id="tab-education" aria-controls="panel-education" data-tab="education">Education</button>
+      <button role="tab" id="tab-outreach" aria-controls="panel-outreach" data-tab="outreach">Outreach</button>
+      <button role="tab" id="tab-fieldwork" aria-controls="panel-fieldwork" data-tab="fieldwork">Fieldwork</button>
     </div>
     <a class="resume-link" href="resume/NatalieTarboxResume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
@@ -356,20 +353,20 @@
   <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="-1">
     <div class="about">
       <div class="portrait">
-        <!-- Swap for: <img src="images/about/portrait.jpg" alt="Natalie on a granite ridge in the Sierra"> -->
+        <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
         <div class="ph" style="height:100%"><svg class="topo"><use href="#topo"/></svg><span>Add portrait</span></div>
       </div>
       <div>
-        <h2>Hi, I'm Natalie</h2>
+        <h2>About me</h2>
         <div class="prose">
-          <p>I grew up in the Bay Area, and California's coast, mountains and wild places are a big part of why I do this work. I studied Environmental Studies and Spatial Science at UC Santa Barbara, then spent a year as a Dangermond Fellow at the National Audubon Society, building web maps and supporting more than 850 ArcGIS Online users.</p>
-          <p>Today I'm a GIS Specialist at the City of Sunnyvale, where I build public maps and apps and mentor a team of GIS interns. I'm happiest where ecology, community knowledge and spatial tools meet.</p>
+          <p>A paragraph introducing yourself: where you're from, what you care about and what drew you to this work.</p>
+          <p>A second paragraph about what you do now and what you're looking for next.</p>
         </div>
         <ul class="path">
-          <li><span class="when">2026 to now</span><span><strong>GIS Specialist</strong>, City of Sunnyvale</span></li>
-          <li><span class="when">2025 to 2026</span><span><strong>Dangermond Fellow</strong>, National Audubon Society</span></li>
-          <li><span class="when">2023 to 2024</span><span><strong>GIS Research Intern</strong>, NASA Jet Propulsion Laboratory</span></li>
-          <li><span class="when">2022</span><span><strong>Backcountry trail crew</strong>, AmeriCorps on the Pacific Crest Trail</span></li>
+          <li><span class="when">Year to now</span><span><strong>Role title</strong>, Organization</span></li>
+          <li><span class="when">Year to year</span><span><strong>Role title</strong>, Organization</span></li>
+          <li><span class="when">Year to year</span><span><strong>Role title</strong>, Organization</span></li>
+          <li><span class="when">Year</span><span><strong>Degree</strong>, School</span></li>
         </ul>
       </div>
     </div>
@@ -378,43 +375,29 @@
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <h2>Cartography</h2>
-    <p class="lede">Static maps for print, reports and public meetings. Select a map to see it larger.</p>
+    <p class="lede">A sentence introducing your static maps. Select a map to see it larger.</p>
     <div class="maps" id="map-grid"></div>
   </section>
 
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <h2>Web apps</h2>
-    <p class="lede">Interactive maps, dashboards and Hub sites built for the public and for the teams I've worked with.</p>
+    <p class="lede">A sentence introducing your interactive maps, apps and sites.</p>
     <div class="apps" id="app-list"></div>
   </section>
 
-  <!-- ================= IN THE FIELD ================= -->
-  <section role="tabpanel" id="panel-field" aria-labelledby="tab-field" tabindex="-1" hidden>
-    <h2>In the field</h2>
-    <p class="lede">The work that happens away from a screen, and the places that keep me coming back to this field.</p>
-    <div class="field-list">
-      <article>
-        <h3>Trail crew on the PCT</h3>
-        <p class="meta">AmeriCorps, summer 2022</p>
-        <p>A season of backcountry trail restoration on the Pacific Crest Trail near Sonora Pass. I still volunteer with the Pacific Crest Trail Association.</p>
-      </article>
-      <article>
-        <h3>Coastal conservation docent</h3>
-        <p class="meta">Coal Oil Point Reserve, about three years</p>
-        <p>Monitored threatened shorebirds in a Marine Protected Area and shared the reserve with visitors.</p>
-      </article>
-      <article>
-        <h3>Prescribed burn research</h3>
-        <p class="meta">Bren School, UC Santa Barbara</p>
-        <p><span class="todo">Add a sentence about what you worked on.</span></p>
-      </article>
-      <article>
-        <h3>Backpacking and running</h3>
-        <p class="meta">Desolation Wilderness, Point Reyes and beyond</p>
-        <p>Most weekends I'm on a trail somewhere. Backpacking, running and yoga keep me grounded.</p>
-      </article>
-    </div>
+  <!-- ================= OUTREACH ================= -->
+  <section role="tabpanel" id="panel-outreach" aria-labelledby="tab-outreach" tabindex="-1" hidden>
+    <h2>Outreach</h2>
+    <p class="lede">A sentence introducing your teaching, mentoring and public education work.</p>
+    <div class="outreach" id="outreach-list"></div>
+  </section>
+
+  <!-- ================= FIELDWORK ================= -->
+  <section role="tabpanel" id="panel-fieldwork" aria-labelledby="tab-fieldwork" tabindex="-1" hidden>
+    <h2>Fieldwork</h2>
+    <p class="lede">A sentence introducing the work you've done outdoors.</p>
+    <div class="field-list" id="field-list"></div>
     <div class="photos">
       <!-- Swap each placeholder for: <img src="images/field/your-photo.jpg" alt="Describe the photo"> -->
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
@@ -422,40 +405,6 @@
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-    </div>
-  </section>
-
-  <!-- ================= EDUCATION ================= -->
-  <section role="tabpanel" id="panel-education" aria-labelledby="tab-education" tabindex="-1" hidden>
-    <h2>Education</h2>
-    <p class="lede">Where I learned to think spatially, and where I've kept learning since.</p>
-    <div class="edu">
-      <div>
-        <h3>University of California, Santa Barbara</h3>
-        <p class="degree">B.A. Environmental Studies, Minor in Spatial Science, 2024</p>
-        <ul>
-          <li>Graduated with a 3.86 GPA</li>
-          <li>Research abroad term in Chile</li>
-          <li>GIS Research Assistant, Environmental Markets Lab: digitized more than 100 historical maps and processed ECOSTRESS and MODIS imagery</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Dangermond Fellowship</h3>
-        <p class="degree">National Audubon Society, 2025 to 2026</p>
-        <ul>
-          <li>Administered ArcGIS Online for more than 850 users</li>
-          <li>Built web GIS applications for conservation programs</li>
-        </ul>
-        <h3 style="margin-top:36px">Tools I use</h3>
-        <ul class="tools">
-          <li>ArcGIS Pro</li>
-          <li>ArcGIS Online</li>
-          <li>ArcGIS Enterprise</li>
-          <li>Experience Builder</li>
-          <li>ArcGIS Hub</li>
-          <li>Arcade</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -487,92 +436,28 @@
 <script>
 /* =========================================================
    YOUR PROJECTS
-   Add, remove or reorder maps and apps here. Leave "image" empty
-   to show a placeholder until you have a screenshot.
+   Add, remove or reorder entries here. Leave "image" empty
+   to show a placeholder until you have a picture.
    ========================================================= */
-const MAPS = [
-  {
-    title: "Tobacco retailer proximity",
-    context: "City of Sunnyvale",
-    year: "2026",
-    tools: "ArcGIS Pro",
-    image: "",
-    description: "Maps for the City's tobacco retailer ordinance. Add a sentence about what they show and who used them."
-  },
-  {
-    title: "Safe Routes to School prototypes",
-    context: "City of Sunnyvale",
-    year: "2026",
-    tools: "ArcGIS Pro",
-    image: "",
-    description: "Recommended infrastructure improvements around Sunnyvale schools. Add a sentence about the project."
-  },
-  {
-    title: "Your next map",
-    context: "Personal project",
-    year: "",
-    tools: "",
-    image: "",
-    description: "A spot for a personal or volunteer map."
-  },
-  {
-    title: "Your next map",
-    context: "Volunteer map",
-    year: "",
-    tools: "",
-    image: "",
-    description: "A spot for a map made for a small organization."
-  }
-];
+const ph = (title) => ({
+  title,
+  context: "Organization",
+  year: "Year",
+  tools: "Tools used",
+  image: "",
+  link: "",
+  description: "A short description of the project."
+});
 
-const APPS = [
-  {
-    title: "Christmas Bird Count Trends Viewer",
-    context: "National Audubon Society",
-    tools: "ArcGIS Online",
-    image: "",
-    link: "",
-    description: "Add a sentence about what the viewer lets people explore."
-  },
-  {
-    title: "Birdability",
-    context: "National Audubon Society",
-    tools: "ArcGIS Online",
-    image: "",
-    link: "",
-    description: "Add a sentence about the app and who it serves."
-  },
-  {
-    title: "Interactive Centers Map",
-    context: "National Audubon Society",
-    tools: "ArcGIS Online",
-    image: "",
-    link: "",
-    description: "Add a sentence about the app."
-  },
-  {
-    title: "Volunteer programs Hub",
-    context: "City of Sunnyvale",
-    tools: "ArcGIS Hub Premium",
-    image: "",
-    link: "",
-    description: "A Hub site supporting Sunnyvale's volunteer programs, including Adopt-a-Drain."
-  },
-  {
-    title: "Mobile coverage map",
-    context: "City of Sunnyvale",
-    tools: "Experience Builder",
-    image: "",
-    link: "",
-    description: "Presents FCC broadband and cellular coverage data for Sunnyvale, with a plain-language glossary of cellular terms."
-  }
-];
+const MAPS = [ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title")];
+const APPS = [ph("App title"), ph("App title"), ph("App title")];
+const OUTREACH = [ph("Outreach project title"), ph("Outreach project title"), ph("Outreach project title")];
+const FIELDWORK = [ph("Fieldwork title"), ph("Fieldwork title"), ph("Fieldwork title"), ph("Fieldwork title")];
 
 /* ---------- Rendering (no need to edit below) ---------- */
 const placeholder = (label) =>
   `<div class="ph"><svg class="topo" aria-hidden="true"><use href="#topo"/></svg><span>${label}</span></div>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const markTodo = (s) => esc(s).replace(/(Add a sentence[^.]*\.)/g, '<span class="todo">$1</span>');
 
 document.getElementById("map-grid").innerHTML = MAPS.map((m, i) => `
   <button class="map-card" type="button" data-i="${i}">
@@ -586,10 +471,27 @@ document.getElementById("app-list").innerHTML = APPS.map((a) => `
     <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="Screenshot of ${esc(a.title)}" loading="lazy">` : placeholder("Add screenshot")}</div>
     <div>
       <h3>${esc(a.title)}</h3>
-      <p class="meta">${esc([a.context, a.tools].filter(Boolean).join(", "))}</p>
-      <p>${markTodo(a.description)}</p>
+      <p class="meta">${esc([a.context, a.year].filter(Boolean).join(", "))}</p>
+      <p>${esc(a.description)}</p>
+      <p class="meta">${esc(a.tools)}</p>
       ${a.link ? `<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener">Open the app</a>` : ""}
     </div>
+  </article>`).join("");
+
+
+document.getElementById("outreach-list").innerHTML = OUTREACH.map((o) => `
+  <article>
+    <div class="shot">${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy">` : placeholder("Add photo")}</div>
+    <h3>${esc(o.title)}</h3>
+    <p class="meta">${esc([o.context, o.year].filter(Boolean).join(", "))}</p>
+    <p>${esc(o.description)}</p>
+  </article>`).join("");
+
+document.getElementById("field-list").innerHTML = FIELDWORK.map((f) => `
+  <article>
+    <h3>${esc(f.title)}</h3>
+    <p class="meta">${esc([f.context, f.year].filter(Boolean).join(", "))}</p>
+    <p>${esc(f.description)}</p>
   </article>`).join("");
 
 /* Map detail dialog */
@@ -601,7 +503,7 @@ document.getElementById("map-grid").addEventListener("click", (e) => {
   document.getElementById("dlg-img").innerHTML = m.image ? `<img src="${esc(m.image)}" alt="${esc(m.title)}">` : placeholder("Add map image");
   document.getElementById("dlg-title").textContent = m.title;
   document.getElementById("dlg-meta").textContent = [m.context, m.year].filter(Boolean).join(", ");
-  document.getElementById("dlg-desc").innerHTML = markTodo(m.description);
+  document.getElementById("dlg-desc").textContent = m.description;
   document.getElementById("dlg-tools").textContent = m.tools ? "Made with " + m.tools : "";
   dlg.showModal();
 });

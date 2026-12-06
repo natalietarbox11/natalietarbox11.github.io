@@ -612,7 +612,7 @@
   <!-- ================= VOLUNTEERING ================= -->
   <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
     <div class="sec-head"><h2>Volunteering</h2></div>
-    <p class="lede">Time given to wildlife, gardens and coastlines outside of my day jobs.</p>
+    <p class="lede">Volunteer work teaching kids, tending gardens and looking out for wildlife.</p>
     <div class="trail" data-trail="volunteer">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -690,7 +690,7 @@ const APPS = [
     description: "Rebuilt the city's public General Plan map in ArcGIS Online with an ADA-compliant interface." },
 
   { group: NAS, title: "Interactive Centers Mapping", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://www.audubon.org/richardson-bay", linkText: "See the Richardson Bay map", images: ["images/apps/icm-centers.jpg"],
+    link: "https://www.audubon.org/richardson-bay/visit", linkText: "See the Richardson Bay map", images: ["images/apps/icm-centers.jpg"],
     description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps and used the OpenAI API to generate feature descriptions automatically. I presented the AI workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
@@ -699,7 +699,7 @@ const APPS = [
     link: "https://gis.audubon.org/birdability/", images: ["images/apps/birdability.jpg"],
     description: "Redesigned the Birdability map for accessibility and usability. I fixed filtering and unit errors, made feature tables readable on every screen size, rewrote text for screen readers, and added an at-a-glance summary for each site." },
   { group: NAS, title: "Christmas Bird Count Trends Viewer", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://www.audubon.org/community-science/christmas-bird-count/where-have-all-birds-gone", images: ["images/apps/cbc-trends.jpg"],
+    link: "https://experience.arcgis.com/experience/1c8c150b58cd408aa0ab4e7353e62674", images: ["images/apps/cbc-trends.jpg"],
     description: "Led a data and interface overhaul of the trends viewer for North America's longest-running community science bird survey, turning a messy science dataset into a clean, authoritative layer." },
   { group: NAS, title: "Climate Watch", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
@@ -716,6 +716,9 @@ const APPS = [
 ];
 
 const MAPS = [
+  { group: SV, title: "Tobacco Retailer Proximity to Schools and Parks", context: "City of Sunnyvale", year: "2026",
+    images: ["images/maps/tobacco-all.jpg", "images/maps/tobacco-300.jpg", "images/maps/tobacco-500.jpg", "images/maps/tobacco-1000.jpg"],
+    description: "A map series built to inform the city's tobacco retailer ordinance. It shows all 60 tobacco retailers alongside schools and parks, with 300, 500 and 1,000 foot buffers, citywide and in north and south detail views." },
   { group: SV, title: "Grocery Store Access", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
     description: "Maps the areas within reach of convenience stores, neighborhood markets and supermarkets to help the city prioritize where new grocery stores are needed." },
   { group: SV, title: "Sunnyvale Parks and City Facilities", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
@@ -727,12 +730,9 @@ const MAPS = [
     description: "An outreach-quality map of the Salish Sea for Audubon's Washington coasts program strategy and species handouts. It highlights key estuaries and Important Bird Areas, with an inset placing the region in the Pacific Flyway." },
   { group: NAS, title: "Guana River System", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
     description: "A reference map of the Guana River system and its waterbodies near Ponte Vedra Beach, Florida." },
-  { group: NAS, title: "Habitat Management Plan Map Templates", context: "National Audubon Society, Audubon Conservation Ranching Washington", year: "2026",
-    images: ["images/maps/hmp-soils.jpg", "images/maps/hmp-land-cover.jpg", "images/maps/hmp-shrubsteppe.jpg", "images/maps/hmp-waterbodies.jpg"],
-    description: "A set of ArcGIS Pro map templates (land cover, shrubsteppe, soils and waterbodies) so the Washington ranching team can make consistent, polished habitat management plan maps on their own." },
+  { group: NAS, title: "Constitution Marsh Audubon Center Planned Enhancements", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/constitution-marsh.jpg"],
+    description: "A phased plan map for new accessible trails, an improved hillside viewing area and a new floating boardwalk at Constitution Marsh in New York." },
 
-  { group: JPL, title: "Agricultural Drought in New Mexico", context: JPL, year: "Summer 2023", images: ["images/maps/nm-reference.jpg"],
-    description: "A reference map of New Mexico's top three agricultural counties, Curry, Chaves and Doña Ana, which anchored my drought analysis for the New Mexico Office of the State Engineer." },
   { group: JPL, title: "Curry County: Satellite Data vs. the US Drought Monitor", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
     description: "Side-by-side maps of ECOSTRESS Evaporative Stress Index and US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
   { group: JPL, title: "Dairy Farms and Rangeland in Chaves County", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
@@ -912,8 +912,6 @@ const STORIES = [
     text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise." },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
     text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives." },
-  { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
-    text: "Leading hands-on environmental science and civic engagement lessons for elementary students." },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
@@ -924,8 +922,6 @@ const STORIES = [
     text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem." },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research." },
-  { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
-    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
     text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health." },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
@@ -938,8 +934,12 @@ const STORIES = [
 const VOLUNTEERING = [
   { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
     text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day." },
+  { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
+    text: "Leading hands-on environmental science and civic engagement lessons for elementary students." },
   { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
     text: "Volunteering as a gardener while studying social-ecological sustainability in Chile." },
+  { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
+    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions." },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
 ];

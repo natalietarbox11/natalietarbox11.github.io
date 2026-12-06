@@ -294,6 +294,17 @@
     .dlg-img { overflow-y: auto; max-height: 92vh; display: block; padding: 10px; }
     .dlg-img img { display: block; width: 100%; height: auto; max-height: none; }
     .dlg-img img + img { margin-top: 10px; }
+    .stop-pics video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dlg-img video { display: block; width: 100%; height: auto; }
+    .dlg-img video + img, .dlg-img img + video { margin-top: 10px; }
+    .offclock { margin-top: 96px; }
+    .offclock-grid { columns: 4 180px; column-gap: 12px; }
+    .offclock-grid button { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; break-inside: avoid; border-radius: 3px; overflow: hidden; }
+    .offclock-grid img { width: 100%; display: block; transition: transform .4s ease; }
+    .offclock-grid button:hover img, .offclock-grid button:focus-visible img { transform: scale(1.03); }
+    .cat-throwback { margin: -40px 0 64px; max-width: 420px; }
+    .cat-throwback button { padding: 0; border: 0; background: none; border-radius: 3px; overflow: hidden; display: block; width: 100%; }
+    .cat-throwback img { width: 100%; display: block; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -552,7 +563,7 @@
     <div class="about">
       <div class="portrait">
         <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
-        <div class="ph" style="height:100%"><svg class="topo"><use href="#topo"/></svg><span>Add portrait</span></div>
+        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling on a bluff above the ocean">
       </div>
       <div>
         <div class="sec-head"><h2>About</h2></div>
@@ -572,6 +583,11 @@
         <ol class="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
         <p class="trail-end bottom">Trailhead</p>
       </div>
+    </section>
+
+    <section class="offclock" aria-labelledby="offclock-title">
+      <div class="sec-head"><h2 id="offclock-title">Off the clock</h2></div>
+      <div class="offclock-grid" id="offclock-grid"></div>
     </section>
   </section>
 
@@ -610,6 +626,7 @@
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Frank photo coming soon</span></div>
       <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Winnie photo coming soon</span></div>
     </div>
+    <div class="cat-throwback"><button type="button" data-kind="throwback" aria-label="See the throwback photo larger"><img src="images/cats/thumbs/throwback.jpg" alt="Natalie as a kid with a tabby cat" loading="lazy"></button></div>
     <div class="talk">
       <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
       <p class="meta">Study abroad in Chile, 2023</p>
@@ -773,11 +790,11 @@ const dlg = document.getElementById("map-dialog");
 function openDetail(item, startAt = 0) {
   const imgs = item.images, box = document.getElementById("dlg-img");
   box.innerHTML = imgs.length
-    ? imgs.map((p) => `<img src="${esc(p)}" alt="${esc(item.title)}">`).join("") : placeholder("Image coming soon");
+    ? imgs.map((p) => p.endsWith(".mp4") ? `<video src="${esc(p)}" controls muted loop playsinline autoplay></video>` : `<img src="${esc(p)}" alt="${esc(item.title)}">`).join("") : placeholder("Image coming soon");
   box.scrollTop = 0;
   if (startAt) {
-    const els = [...box.querySelectorAll("img")];
-    Promise.all(els.slice(0, startAt + 1).map((im) => im.decode().catch(() => {})))
+    const els = [...box.querySelectorAll("img, video")];
+    Promise.all(els.slice(0, startAt + 1).map((im) => im.decode ? im.decode().catch(() => {}) : Promise.resolve()))
       .then(() => { box.scrollTop += els[startAt].getBoundingClientRect().top - box.getBoundingClientRect().top; });
   }
   document.getElementById("dlg-title").textContent = item.title;
@@ -794,6 +811,7 @@ document.addEventListener("click", (e) => {
   const i = +b.dataset.i;
   if (b.dataset.kind === "map") openDetail(MAPS[i]);
   if (b.dataset.kind === "slides") openDetail(CATS_TALK, i);
+  if (b.dataset.kind === "throwback") openDetail({ title: "Cats", images: ["images/cats/throwback.jpg"] });
 });
 dlg.querySelector(".dlg-close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
@@ -837,21 +855,21 @@ const STORIES = [
     text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. I rebuilt the city's public Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for the tobacco retailer ordinance. I also mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built 24 interactive trail maps for Audubon Centers and Sanctuaries, trained staff to collect trail data in ArcGIS Field Maps, wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and built an onboarding deck for new Dangermond Fellows.",
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built 24 interactive trail maps for Audubon Centers and Sanctuaries, trained staff to collect trail data in ArcGIS Field Maps, wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and built an onboarding deck for new Dangermond Fellows.", images: ["images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development." },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-shorebirds.mp4", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
     text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. In summer 2023, I mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer. In spring 2024, I studied how a 2020 wildfire and an earlier prescribed burn shaped forest recovery in Arizona's North Kaibab Ranger District.",
     more: 'See the drought and fire maps on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
-    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem, through laboratory studies of the parasites." },
+    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem, through laboratory studies of the parasites.", images: ["images/trail/seagrant-crab.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research. The field data helped evaluate the burn's ecological impacts." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund." },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", images: ["images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-crew-claws.jpg"] },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
     text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions. Our team collected seasonal migration data around campus buildings to propose bird-safe retrofits, and I designed three flyers: an overview of the project, how to prevent collisions at home, and what to do when you find an injured bird.",
     images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
@@ -863,15 +881,15 @@ const STORIES = [
 /* Volunteer roles get their own trail on the Volunteering tab */
 const VOLUNTEERING = [
   { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
-    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day. I studied the crossing and Southern California land connectivity so I could share the project with the public." },
+    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day. I studied the crossing and Southern California land connectivity so I could share the project with the public.", images: ["images/trail/nwf-crossing.jpg"] },
   { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
-    text: "Leading hands-on environmental science and civic engagement lessons for elementary students, building young stewardship through hands-on learning." },
+    text: "Leading hands-on environmental science and civic engagement lessons for elementary students, building young stewardship through hands-on learning.", images: ["images/trail/sprout-up.jpg"] },
   { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
-    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Through my coursework, I worked with Indigenous communities on place-based conservation, and with five classmates studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners." },
+    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Through my coursework, I worked with Indigenous communities on place-based conservation, and with five classmates studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners.", images: ["images/trail/chile-chard.jpg", "images/trail/chile-araucaria.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
-    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions, so students learned through direct experience." },
+    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions, so students learned through direct experience.", images: ["images/trail/kids-in-nature.jpg"] },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover.", images: ["images/trail/copr-docents.jpg"] }
 ];
 
 /* ---------- Critters ----------
@@ -996,7 +1014,7 @@ function buildTrail(trail, stops) {
         <p class="when">${s.when}</p>
         <h3>${s.role}</h3><p class="meta">${s.org}</p>
         <p class="story-text">${s.text}</p>
-        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><img src="${thumb(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger">${p.endsWith(".mp4") ? `<video src="${p}" poster="${thumb(p).replace(".mp4", ".jpg")}" muted loop playsinline preload="metadata"></video>` : `<img src="${thumb(p)}" alt="" loading="lazy">`}</button>`).join("")}</div>` : ""}
         ${s.more ? `<p class="stop-more">${s.more}</p>` : ""}
         ${c ? `<div class="egg egg-${s.critter}" aria-hidden="true">${c}</div>` : ""}
       </div></li>`;
@@ -1033,6 +1051,8 @@ function buildTrail(trail, stops) {
     });
   }, { threshold: [0, 0.5] });
   trail.querySelectorAll(".stop").forEach((s) => io.observe(s));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    trail.querySelectorAll(".stop-pics video").forEach((v) => { v.autoplay = true; v.play().catch(() => {}); });
 }
 const TRAILS = { work: STORIES, volunteer: VOLUNTEERING };
 buildTrail(document.querySelector('[data-trail="work"]'), STORIES);
@@ -1043,6 +1063,16 @@ document.addEventListener("click", (e) => {
   openDetail({ title: s.role, context: s.org, year: s.when, description: s.text, images: s.images }, +b.dataset.n);
 });
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
+
+/* Off the clock photo strip */
+const OFF_CLOCK = ["sequoia-sunset", "the-wave", "arches", "maine", "sequoia-lake", "zion-subway", "zion-camp", "desolation", "oregon-coast", "chicken", "road-trip", "cat-friend"]
+  .map((n) => `images/offclock/${n}.jpg`);
+document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p, n) =>
+  `<button type="button" data-kind="offclock" data-n="${n}" aria-label="See photo ${n + 1} larger"><img src="${thumb(p)}" alt="" loading="lazy"></button>`).join("");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[data-kind="offclock"]');
+  if (b) openDetail({ title: "Off the clock", images: OFF_CLOCK }, +b.dataset.n);
+});
 
 
 /* Header waves: the contour lines rise and fall like swells rolling to shore */

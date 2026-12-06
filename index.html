@@ -424,6 +424,10 @@
     .wash { opacity: 0; transform: translate(34px, 6px) rotate(25deg); }
     .play .wash { animation: wash 1.3s cubic-bezier(.3,.7,.3,1) 0.4s forwards; }
     @keyframes wash { 0% { opacity: 1; transform: translate(34px, 6px) rotate(25deg); } 60% { transform: translate(-4px, -2px) rotate(-8deg); } 80% { transform: translate(2px, 0) rotate(3deg); } 100% { opacity: 1; transform: translate(0, 0) rotate(0); } }
+    .stop-pics { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .stop-pics button { padding: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--shell); width: 72px; height: 72px; overflow: hidden; }
+    .stop-pics img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .stop-more { margin: 12px 0 0; font-size: 0.95rem; color: var(--kelp); }
     @keyframes grow { to { transform: scale(1); } }
     @keyframes walk { 0% { opacity: 1; transform: translateX(60px); } 35% { transform: translateX(30px); } 50% { transform: translateX(30px); } 85%, 100% { opacity: 1; transform: translateX(0); } }
     @keyframes step { to { transform: rotate(18deg); } }
@@ -535,8 +539,6 @@
       <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
       <button role="tab" id="tab-apps" aria-controls="panel-apps" data-tab="apps">Web Apps</button>
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
-      <button role="tab" id="tab-outreach" aria-controls="panel-outreach" data-tab="outreach">Outreach</button>
-      <button role="tab" id="tab-fieldwork" aria-controls="panel-fieldwork" data-tab="fieldwork">Fieldwork</button>
       <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
@@ -585,28 +587,6 @@
     <div class="sec-head"><h2>Cartography</h2></div>
     <p class="lede">Static maps made for policy decisions, public outreach, conservation planning and research. Select a map to see it larger.</p>
     <div id="map-grid"></div>
-  </section>
-
-  <!-- ================= OUTREACH ================= -->
-  <section role="tabpanel" id="panel-outreach" aria-labelledby="tab-outreach" tabindex="-1" hidden>
-    <div class="sec-head"><h2>Outreach</h2></div>
-    <p class="lede">Teaching, mentoring and community education, from elementary classrooms to coastal reserves.</p>
-    <div class="outreach" id="outreach-list"></div>
-  </section>
-
-  <!-- ================= FIELDWORK ================= -->
-  <section role="tabpanel" id="panel-fieldwork" aria-labelledby="tab-fieldwork" tabindex="-1" hidden>
-    <div class="sec-head"><h2>Fieldwork</h2></div>
-    <p class="lede">Work with my boots on the ground, from the High Sierra to Santa Barbara's beaches to southern Chile.</p>
-    <div class="field-list" id="field-list"></div>
-    <div class="photos">
-      <!-- Swap each placeholder for: <img src="images/field/your-photo.jpg" alt="Describe the photo"> -->
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-    </div>
   </section>
 
   <!-- ================= VOLUNTEERING ================= -->
@@ -751,40 +731,6 @@ const MAPS = [
     description: "The 2006 Warm Fire scar still shows up in 2020s evapotranspiration imagery 18 years later, pointing to the next case study for this work." }
 ];
 
-const OUTREACH = [
-  { title: "Teaching Environmental Stewardship", context: "Sprout Up", year: "2022 – 2024", images: [],
-    description: "Taught environmental science lessons to elementary students, building young stewardship through hands-on learning and civic engagement." },
-  { title: "Outdoor Marine Science Education", context: "Kids in Nature", year: "2022", images: [],
-    description: "Designed and led marine science lessons centered on curiosity and exploration, so students learned through direct experience and their own questions." },
-  { title: "Coastal Lands Education", context: "Coal Oil Point Reserve", year: "2021 – 2024", images: [],
-    description: "Led public education at a coastal reserve, sharing habitat protection guidelines and engaging the community in protecting federally listed shorebirds." },
-  { title: "Wildlife Crossing Ambassador", context: "National Wildlife Federation", year: "2025", images: [],
-    description: "Studied the Wallis Annenberg Wildlife Crossing and Southern California land connectivity to share the project with the public at community events, including P-22 Day." },
-  { title: "Bird-Window Collision Flyers", context: "UCSB Geography", year: "2021 – 2022", strip: true,
-    images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"],
-    description: "Designed a three-part public flyer series from our UCSB research on bird-window collisions: an overview of the project, how to prevent collisions at home, and what to do when you find an injured bird." },
-  { title: "Sustainable Development Goals One-Pagers", context: "NASA", year: "2021",
-    images: ["images/outreach/sdg-palau.jpg", "images/outreach/sdg-benin.jpg", "images/outreach/sdg-tigers.jpg", "images/outreach/sdg-forests.jpg"],
-    description: "Wrote and designed a series of one-pagers on NASA Applied Sciences Ecological Forecasting projects advancing the UN Sustainable Development Goals across 14 countries, from aquaculture siting in Palau and invasive water hyacinth in Benin to tiger habitat mapping and semi-arid forest resiliency in the western US." },
-  { title: "GIS Trainings and Mentoring", context: "National Audubon Society and City of Sunnyvale", year: "2025 – Present", images: [],
-    description: "Trained Audubon staff to collect trail data in ArcGIS Field Maps, built an onboarding deck for new Dangermond Fellows, and now mentor five GIS interns at the City of Sunnyvale." }
-];
-
-const FIELDWORK = [
-  { title: "Pacific Crest Trail Ecological Restoration", context: "AmeriCorps", year: "2022",
-    description: "Repaired damaged stretches of the Pacific Crest Trail near Sonora Pass to reduce human impact on backcountry wilderness. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund." },
-  { title: "Oak Trees and Prescribed Fire", context: "Bren School, UC Santa Barbara", year: "2022",
-    description: "Assessed oak tree health in the field before a CAL FIRE-funded prescribed burn at Sedgwick Reserve, to help evaluate the burn's ecological impacts." },
-  { title: "Western Snowy Plover Monitoring", context: "Coal Oil Point Reserve", year: "2021 – 2024",
-    description: "Supported monitoring of Western Snowy Plover nests and chick development as part of field-based conservation for this federally threatened shorebird." },
-  { title: "Protecting Crabs in Santa Barbara", context: "California Sea Grant", year: "2023",
-    description: "Studied the direct and cascading effects of parasitic barnacles on local crab species through laboratory studies of the parasites." },
-  { title: "Place-Based Conservation in Southern Chile", context: "Pontificia Universidad Católica de Chile", year: "2023",
-    description: "Worked with Indigenous communities on place-based conservation centered on cultural storytelling and community knowledge. With five classmates, I studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners." },
-  { title: "Bird-Window Collision Surveys", context: "UCSB Geography", year: "2021 – 2022",
-    description: "Collected seasonal migration data on bird-window collisions around UCSB buildings, as part of a research team proposing bird-safe retrofits for campus." }
-];
-
 const CAT_SLIDES = [1, 2, 3, 4, 5, 6].map((n) => `images/cats/pitch-slide-${n}.jpg`);
 
 /* ---------- Rendering (no need to edit below) ---------- */
@@ -819,26 +765,6 @@ document.getElementById("app-list").innerHTML = grouped(APPS, (a) => `
   </article>`, "apps");
 document.getElementById("app-list").classList.remove("apps");
 
-document.getElementById("outreach-list").innerHTML = OUTREACH.map((o, i) => {
-  let shot = placeholder("Photo coming soon");
-  if (o.images.length) {
-    const imgs = (o.strip ? o.images : o.images.slice(0, 1)).map((p) => `<img src="${esc(thumb(p))}" alt="" loading="lazy">`).join("");
-    shot = `<button class="shot${o.strip ? " strip" : ""}" type="button" data-kind="outreach" data-i="${i}" aria-label="See ${esc(o.title)} larger">${imgs}</button>`;
-  } else shot = `<div class="shot">${shot}</div>`;
-  return `<article>${shot}
-    <h3>${esc(o.title)}</h3>
-    <p class="meta">${metaLine(o)}</p>
-    <p>${esc(o.description)}</p>
-  </article>`;
-}).join("");
-
-document.getElementById("field-list").innerHTML = FIELDWORK.map((f) => `
-  <article>
-    <h3>${esc(f.title)}</h3>
-    <p class="meta">${metaLine(f)}</p>
-    <p>${esc(f.description)}</p>
-  </article>`).join("");
-
 document.getElementById("slide-grid").innerHTML = CAT_SLIDES.map((p, n) => `
   <button type="button" data-kind="slides" data-i="${n}" aria-label="Open slide ${n + 1}"><img src="${esc(thumb(p))}" alt="Slide ${n + 1} of Intercultural Lessons From Chilean Cats" loading="lazy"></button>`).join("");
 
@@ -867,7 +793,6 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const i = +b.dataset.i;
   if (b.dataset.kind === "map") openDetail(MAPS[i]);
-  if (b.dataset.kind === "outreach") openDetail(OUTREACH[i]);
   if (b.dataset.kind === "slides") openDetail(CATS_TALK, i);
 });
 dlg.querySelector(".dlg-close").addEventListener("click", () => dlg.close());
@@ -909,37 +834,42 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise." },
+    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. I rebuilt the city's public Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for the tobacco retailer ordinance. I also mentor five GIS interns.",
+    more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives." },
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built 24 interactive trail maps for Audubon Centers and Sanctuaries, trained staff to collect trail data in ArcGIS Field Maps, wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and built an onboarding deck for new Dangermond Fellows.",
+    more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development." },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
-    text: "Analyzing NASA remote sensing data to support wildfire, prescribed burn, and agricultural drought research in low-income communities for the U.S. Forest Service." },
+    text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. In summer 2023, I mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer. In spring 2024, I studied how a 2020 wildfire and an earlier prescribed burn shaped forest recovery in Arizona's North Kaibab Ranger District.",
+    more: 'See the drought and fire maps on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
-    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem." },
+    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem, through laboratory studies of the parasites." },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
-    text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research." },
+    text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research. The field data helped evaluate the burn's ecological impacts." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health." },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund." },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
-    text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions." },
+    text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions. Our team collected seasonal migration data around campus buildings to propose bird-safe retrofits, and I designed three flyers: an overview of the project, how to prevent collisions at home, and what to do when you find an injured bird.",
+    images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
   { when: "Jun 2021 – Nov 2021", role: "Environmental Outreach Intern", org: "NASA", critter: "globe",
-    text: "Writing and designing one-pagers on NASA Applied Sciences projects advancing the UN Sustainable Development Goals across 14 countries." }
+    text: "Writing and designing one-pagers on NASA Applied Sciences projects advancing the UN Sustainable Development Goals across 14 countries. The series covered Ecological Forecasting projects from aquaculture siting in Palau and invasive water hyacinth in Benin to tiger habitat mapping and semi-arid forest resiliency in the western US.",
+    images: ["images/outreach/sdg-palau.jpg", "images/outreach/sdg-benin.jpg", "images/outreach/sdg-tigers.jpg", "images/outreach/sdg-forests.jpg"] }
 ];
 
 /* Volunteer roles get their own trail on the Volunteering tab */
 const VOLUNTEERING = [
   { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
-    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day." },
+    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day. I studied the crossing and Southern California land connectivity so I could share the project with the public." },
   { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
-    text: "Leading hands-on environmental science and civic engagement lessons for elementary students." },
+    text: "Leading hands-on environmental science and civic engagement lessons for elementary students, building young stewardship through hands-on learning." },
   { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
-    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile." },
+    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Through my coursework, I worked with Indigenous communities on place-based conservation, and with five classmates studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners." },
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
-    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions." },
+    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions, so students learned through direct experience." },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
 ];
@@ -1059,13 +989,15 @@ const CRITTERS = {
 /* ---------- Trails ---------- */
 function buildTrail(trail, stops) {
   const ol = trail.querySelector(".trail-stops");
-  ol.innerHTML = stops.map((s) => {
+  ol.innerHTML = stops.map((s, i) => {
     const c = CRITTERS[s.critter];
     return `<li class="stop"><span class="marker" aria-hidden="true"></span>
       <div class="note"><span class="tape" aria-hidden="true"></span>
         <p class="when">${s.when}</p>
         <h3>${s.role}</h3><p class="meta">${s.org}</p>
         <p class="story-text">${s.text}</p>
+        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><img src="${thumb(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+        ${s.more ? `<p class="stop-more">${s.more}</p>` : ""}
         ${c ? `<div class="egg egg-${s.critter}" aria-hidden="true">${c}</div>` : ""}
       </div></li>`;
   }).join("");
@@ -1102,7 +1034,14 @@ function buildTrail(trail, stops) {
   }, { threshold: [0, 0.5] });
   trail.querySelectorAll(".stop").forEach((s) => io.observe(s));
 }
+const TRAILS = { work: STORIES, volunteer: VOLUNTEERING };
 buildTrail(document.querySelector('[data-trail="work"]'), STORIES);
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[data-kind="trail"]');
+  if (!b) return;
+  const s = TRAILS[b.dataset.trail][+b.dataset.i];
+  openDetail({ title: s.role, context: s.org, year: s.when, description: s.text, images: s.images }, +b.dataset.n);
+});
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 

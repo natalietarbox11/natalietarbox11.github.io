@@ -277,6 +277,24 @@
     .slides { margin-top: 24px; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--shell); }
     .slides .ph, .slides iframe { width: 100%; height: 100%; border: 0; }
 
+    /* Groups by organization */
+    .group-label { font: 600 0.95rem var(--sans); letter-spacing: 0.02em; color: var(--kelp); margin: 56px 0 18px; padding-bottom: 6px; border-bottom: 2px solid var(--dune); display: inline-block; }
+    .group-label:first-child { margin-top: 0; }
+    .maps { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; align-items: start; }
+    @media (max-width: 820px) { .maps { grid-template-columns: 1fr 1fr; } }
+    .map-card .frame { position: relative; }
+    .map-card .frame img { width: 100%; display: block; }
+    .map-card .more { position: absolute; right: 18px; bottom: 18px; background: var(--shell); color: var(--storm); font-size: 0.85rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+    .outreach .shot { display: block; width: 100%; padding: 0; border: 0; background: none; }
+    .outreach .shot.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; aspect-ratio: 3 / 2; }
+    .outreach .shot.strip img { aspect-ratio: auto; height: 100%; object-fit: cover; object-position: top; }
+    .slide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    .slide-grid button { padding: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--shell); }
+    .slide-grid img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+    .dlg-img { overflow-y: auto; max-height: 92vh; display: block; padding: 10px; }
+    .dlg-img img { display: block; width: 100%; height: auto; max-height: none; }
+    .dlg-img img + img { margin-top: 10px; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -401,6 +419,11 @@
     @keyframes drop-in { to { opacity: 1; transform: translateY(0); } }
     @keyframes fly-in { 0% { opacity: 1; transform: translate(-150px, -50px); } 60% { transform: translate(-40px, -22px); } 100% { opacity: 1; transform: translate(0, 0); } }
     @keyframes flap { to { transform: scaleY(-0.7); } }
+    .wave-in { transform-origin: 100% 50%; transform: scaleX(0); transform-box: fill-box; }
+    .play .wave-in { animation: unroll 0.7s ease-out 0.1s forwards; }
+    .wash { opacity: 0; transform: translate(34px, 6px) rotate(25deg); }
+    .play .wash { animation: wash 1.3s cubic-bezier(.3,.7,.3,1) 0.4s forwards; }
+    @keyframes wash { 0% { opacity: 1; transform: translate(34px, 6px) rotate(25deg); } 60% { transform: translate(-4px, -2px) rotate(-8deg); } 80% { transform: translate(2px, 0) rotate(3deg); } 100% { opacity: 1; transform: translate(0, 0) rotate(0); } }
     @keyframes grow { to { transform: scale(1); } }
     @keyframes walk { 0% { opacity: 1; transform: translateX(60px); } 35% { transform: translateX(30px); } 50% { transform: translateX(30px); } 85%, 100% { opacity: 1; transform: translateX(0); } }
     @keyframes step { to { transform: rotate(18deg); } }
@@ -428,8 +451,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .drop, .shadow, .fly, .scuttle, .blow, .walk, .seq > *, .seq-fast > * { opacity: 1; transform: none; }
-      .grow, .unroll, .spin { transform: none; }
+      .drop, .shadow, .fly, .scuttle, .blow, .walk, .seq > *, .seq-fast > *, .wash { opacity: 1; transform: none; }
+      .grow, .unroll, .spin, .wave-in { transform: none; }
       .play *, .play { animation: none !important; }
     }
 
@@ -478,6 +501,7 @@
       .band-inner { padding: 96px 22px 40px; }
       .tabbar-inner, main, footer { padding-left: 22px; padding-right: 22px; }
       .about, .app, .dlg, .outreach, .field-list, .cat-photos { grid-template-columns: 1fr; gap: 28px; }
+      .slide-grid { grid-template-columns: 1fr 1fr; }
       .portrait { max-width: 300px; }
       .photos { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
       [role="tab"] { padding-left: 9px; padding-right: 9px; font-size: 1rem; }
@@ -501,7 +525,7 @@
   <svg class="topo" id="band-topo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="band-lines"></g></svg>
   <div class="band-inner">
     <h1>Natalie Tarbox</h1>
-    <p>A short line about who you are and the kind of work you do.</p>
+    <p>GIS and conservation storyteller mapping the places people and wildlife share.</p>
   </div>
 </header>
 
@@ -513,6 +537,7 @@
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
       <button role="tab" id="tab-outreach" aria-controls="panel-outreach" data-tab="outreach">Outreach</button>
       <button role="tab" id="tab-fieldwork" aria-controls="panel-fieldwork" data-tab="fieldwork">Fieldwork</button>
+      <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
   </div>
@@ -530,18 +555,19 @@
       <div>
         <div class="sec-head"><h2>About</h2></div>
         <div class="prose">
-          <p>Welcome to my portfolio! I'm a GIS and conservation storyteller interested in how people come to care for the natural world and their communities, and how access to maps and spatial tools shapes those relationships. I'm currently a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, and I work across ArcGIS Online and Enterprise to manage the applications and data the city depends on. I was previously a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, building GIS web applications and outreach maps centered on environmental stewardship and community resilience.</p>
-          <p>Growing up along California's coast, I believe that lasting conservation begins with authentic relationships between people, wildlife and the places we share. I hold a B.A. in Environmental Studies with a minor in Spatial Science from UC Santa Barbara, including a semester studying social-ecological sustainability in Chile.</p>
+          <p>Welcome to my portfolio! I'm a GIS and conservation storyteller interested in how people come to care for the natural world and their communities, and how access to maps and spatial tools shapes those relationships. I'm currently a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, where I build accessible public maps and apps and manage the data the city depends on. Previously, I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, building web applications and outreach maps centered on environmental stewardship and community resilience.</p>
+          <p>I grew up in the Bay Area, California, and earned my B.A. in Environmental Studies with a minor in Spatial Science from UC Santa Barbara, where I explored GIS, field research, and environmental justice. My path took me to NASA's Jet Propulsion Laboratory, supporting water management in low-income agricultural communities and wildfire research for the U.S. Forest Service, and then to southern Chile, where I worked with Indigenous communities on place-based conservation rooted in cultural storytelling and community knowledge. Back home in Santa Barbara at Coal Oil Point Reserve, I spent three years leading programs that engaged local communities in protecting federally listed shorebirds.</p>
+          <p>Across all my work, I employ the belief that lasting conservation is equitable and community-driven, beginning with authentic relationships between people, wildlife, and the places we share.</p>
         </div>
       </div>
     </div>
     <section class="story" aria-labelledby="story-title">
       <div class="sec-head"><h2 id="story-title">The trail so far</h2></div>
-      <p class="lede">Every job has a story. Follow the trail from today back to where it all started.</p>
-      <div class="trail">
-        <svg class="trail-line" aria-hidden="true"><path id="trail-path"/></svg>
+      <p class="lede">To explore my work history, follow the trail from today back to where it started.</p>
+      <div class="trail" data-trail="work">
+        <svg class="trail-line" aria-hidden="true"><path/></svg>
         <p class="trail-end">Today</p>
-        <ol id="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
+        <ol class="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
         <p class="trail-end bottom">Trailhead</p>
       </div>
     </section>
@@ -550,28 +576,28 @@
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <div class="sec-head"><h2>Web Apps</h2></div>
-    <p class="lede">A sentence introducing your interactive maps, apps and sites.</p>
+    <p class="lede">Interactive maps, dashboards and data hubs built for a city, a national conservation organization and the public.</p>
     <div class="apps" id="app-list"></div>
   </section>
 
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cartography</h2></div>
-    <p class="lede">A sentence introducing your static maps. Select a map to see it larger.</p>
-    <div class="maps" id="map-grid"></div>
+    <p class="lede">Static maps made for policy decisions, public outreach, conservation planning and research. Select a map to see it larger.</p>
+    <div id="map-grid"></div>
   </section>
 
   <!-- ================= OUTREACH ================= -->
   <section role="tabpanel" id="panel-outreach" aria-labelledby="tab-outreach" tabindex="-1" hidden>
     <div class="sec-head"><h2>Outreach</h2></div>
-    <p class="lede">A sentence introducing your teaching, mentoring and public education work.</p>
+    <p class="lede">Teaching, mentoring and community education, from elementary classrooms to coastal reserves.</p>
     <div class="outreach" id="outreach-list"></div>
   </section>
 
   <!-- ================= FIELDWORK ================= -->
   <section role="tabpanel" id="panel-fieldwork" aria-labelledby="tab-fieldwork" tabindex="-1" hidden>
     <div class="sec-head"><h2>Fieldwork</h2></div>
-    <p class="lede">A sentence introducing the work you've done outdoors.</p>
+    <p class="lede">Work with my boots on the ground, from the High Sierra to Santa Barbara's beaches to southern Chile.</p>
     <div class="field-list" id="field-list"></div>
     <div class="photos">
       <!-- Swap each placeholder for: <img src="images/field/your-photo.jpg" alt="Describe the photo"> -->
@@ -583,24 +609,32 @@
     </div>
   </section>
 
+  <!-- ================= VOLUNTEERING ================= -->
+  <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
+    <div class="sec-head"><h2>Volunteering</h2></div>
+    <p class="lede">Time given to wildlife, gardens and coastlines outside of my day jobs.</p>
+    <div class="trail" data-trail="volunteer">
+      <svg class="trail-line" aria-hidden="true"><path/></svg>
+      <p class="trail-end">Today</p>
+      <ol class="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
+      <p class="trail-end bottom">Trailhead</p>
+    </div>
+  </section>
+
   <!-- ================= CATS ================= -->
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
-    <p class="lede">A sentence introducing your cats.</p>
+    <p class="lede">Meet Frank and Winnie.</p>
     <div class="cat-photos">
       <!-- Swap each placeholder for: <img src="images/cats/your-photo.jpg" alt="Describe the photo"> -->
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add photo</span></div>
+      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Frank photo coming soon</span></div>
+      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Winnie photo coming soon</span></div>
     </div>
     <div class="talk">
-      <h3>Presentation title</h3>
-      <p class="meta">Where and when you gave it</p>
-      <p>A short description of the presentation.</p>
-      <div class="slides">
-        <!-- Google Slides: File > Share > Publish to web > Embed, then paste the iframe here in place of the placeholder.
-             PDF: upload it to a files folder and use <iframe src="files/your-slides.pdf" title="Presentation"></iframe> -->
-        <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Add presentation</span></div>
-      </div>
+      <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
+      <p class="meta">Study abroad in Chile, 2023</p>
+      <p>A self-ethnographic pitch about Ecco, Isis and Mara, the cats of my homestay in Chile, and what living with them taught me about culture and connection.</p>
+      <div class="slide-grid" id="slide-grid"></div>
     </div>
   </section>
 
@@ -634,76 +668,211 @@
    Add, remove or reorder entries here. Leave "image" empty
    to show a placeholder until you have a picture.
    ========================================================= */
-const ph = (title) => ({
-  title,
-  context: "Organization",
-  year: "Year",
-  tools: "Tools used",
-  image: "",
-  link: "",
-  description: "A short description of the project."
-});
+/* =========================================================
+   YOUR PROJECTS
+   Add, remove or reorder entries here. "group" sets the
+   heading a project sits under. Leave "images" empty to show
+   a placeholder until you have a picture. The first image is
+   the one shown on the card. Small copies live in a "thumbs"
+   folder next to each image.
+   ========================================================= */
+const SV = "City of Sunnyvale", NAS = "National Audubon Society", JPL = "NASA Jet Propulsion Laboratory";
 
-const MAPS = [ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title"), ph("Map title")];
-const APPS = [ph("App title"), ph("App title"), ph("App title")];
-const OUTREACH = [ph("Outreach project title"), ph("Outreach project title"), ph("Outreach project title")];
-const FIELDWORK = [ph("Fieldwork title"), ph("Fieldwork title"), ph("Fieldwork title"), ph("Fieldwork title")];
+const APPS = [
+  { group: SV, title: "City of Sunnyvale GIS Open Data Hub", context: "City of Sunnyvale", year: "2026",
+    link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: [],
+    description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
+  { group: SV, title: "Zoning Map", context: "City of Sunnyvale, Community Development", year: "2026",
+    link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: [],
+    description: "Rebuilt the city's public Zoning map in ArcGIS Online with an ADA-compliant interface." },
+  { group: SV, title: "General Plan Map", context: "City of Sunnyvale, Community Development", year: "2026",
+    link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: [],
+    description: "Rebuilt the city's public General Plan map in ArcGIS Online with an ADA-compliant interface." },
+
+  { group: NAS, title: "Interactive Centers Mapping", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://www.audubon.org/richardson-bay", linkText: "See the Richardson Bay map", images: ["images/apps/icm-centers.jpg"],
+    description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps and used the OpenAI API to generate feature descriptions automatically. I presented the AI workflow to Esri leadership, including Jack Dangermond." },
+  { group: NAS, title: "Bird-Friendly Maple", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
+    description: "Built this public map from the ground up to connect people with maple producers who manage their forests for birds. It includes two Survey123 surveys, a custom basemap, an embedded dashboard, and a daily script that keeps producer photos current." },
+  { group: NAS, title: "Birdability", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://gis.audubon.org/birdability/", images: ["images/apps/birdability.jpg"],
+    description: "Redesigned the Birdability map for accessibility and usability. I fixed filtering and unit errors, made feature tables readable on every screen size, rewrote text for screen readers, and added an at-a-glance summary for each site." },
+  { group: NAS, title: "Christmas Bird Count Trends Viewer", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://www.audubon.org/community-science/christmas-bird-count/where-have-all-birds-gone", images: ["images/apps/cbc-trends.jpg"],
+    description: "Led a data and interface overhaul of the trends viewer for North America's longest-running community science bird survey, turning a messy science dataset into a clean, authoritative layer." },
+  { group: NAS, title: "Climate Watch", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
+    description: "Updated the 2025 dataset for Audubon's Climate Watch community science program and managed its data reviewer dashboard and app." },
+  { group: NAS, title: "California Tricolored Blackbird Dashboard", context: "National Audubon Society", year: "2026",
+    link: "", images: [],
+    description: "Built an internal dashboard to track colony trends and statistics for a threatened bird found only in California, supporting Audubon's work with landowners in the Central Valley." },
+  { group: NAS, title: "Enterprise GIS Newsletter", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: [],
+    description: "Wrote and published issues of Audubon's quarterly Enterprise GIS Newsletter, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." },
+  { group: NAS, title: "Eagle Watch Telemetry", context: "National Audubon Society", year: "2025 – 2026",
+    link: "", images: [],
+    description: "Maintained an automated pipeline that publishes GPS tracks from tagged eagles to ArcGIS Online, and extended the script so new birds can be added and tracked." }
+];
+
+const MAPS = [
+  { group: SV, title: "Grocery Store Access", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
+    description: "Maps the areas within reach of convenience stores, neighborhood markets and supermarkets to help the city prioritize where new grocery stores are needed." },
+  { group: SV, title: "Sunnyvale Parks and City Facilities", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
+    description: "A public outreach map of Sunnyvale's parks, libraries, community centers, Caltrain stations and other city facilities." },
+  { group: SV, title: "Slurry Seal 2027", context: "City of Sunnyvale", year: "2026", images: ["images/maps/slurry-seal-a.jpg", "images/maps/slurry-seal-b.jpg"],
+    description: "Maps of the streets and parking lots scheduled for slurry seal in 2027, made for public and internal outreach." },
+
+  { group: NAS, title: "Salish Sea Coasts Outreach Map", context: "National Audubon Society, Washington Coasts Program", year: "2025", images: ["images/maps/salish-sea.jpg"],
+    description: "An outreach-quality map of the Salish Sea for Audubon's Washington coasts program strategy and species handouts. It highlights key estuaries and Important Bird Areas, with an inset placing the region in the Pacific Flyway." },
+  { group: NAS, title: "Guana River System", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
+    description: "A reference map of the Guana River system and its waterbodies near Ponte Vedra Beach, Florida." },
+  { group: NAS, title: "Habitat Management Plan Map Templates", context: "National Audubon Society, Audubon Conservation Ranching Washington", year: "2026",
+    images: ["images/maps/hmp-soils.jpg", "images/maps/hmp-land-cover.jpg", "images/maps/hmp-shrubsteppe.jpg", "images/maps/hmp-waterbodies.jpg"],
+    description: "A set of ArcGIS Pro map templates (land cover, shrubsteppe, soils and waterbodies) so the Washington ranching team can make consistent, polished habitat management plan maps on their own." },
+
+  { group: JPL, title: "Agricultural Drought in New Mexico", context: JPL, year: "Summer 2023", images: ["images/maps/nm-reference.jpg"],
+    description: "A reference map of New Mexico's top three agricultural counties, Curry, Chaves and Doña Ana, which anchored my drought analysis for the New Mexico Office of the State Engineer." },
+  { group: JPL, title: "Curry County: Satellite Data vs. the US Drought Monitor", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
+    description: "Side-by-side maps of ECOSTRESS Evaporative Stress Index and US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
+  { group: JPL, title: "Dairy Farms and Rangeland in Chaves County", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
+    description: "Plant water stress around dairy farms and active State Land Office agricultural leases in the county with the most dairy cattle in New Mexico." },
+  { group: JPL, title: "Doña Ana Pecan Fields", context: JPL, year: "Summer 2023", images: ["images/maps/dona-ana-crops.jpg", "images/maps/dona-ana-pecans.jpg"],
+    description: "Drought by crop type, and a season-by-season look at pecan field water stress through the 2022 growing cycle in the top pecan-producing county in the US." },
+  { group: JPL, title: "Hermit's Peak / Calf Canyon Fire", context: JPL, year: "Summer 2023", images: ["images/maps/hermits-peak.jpg"],
+    description: "Plant water stress in the year before New Mexico's largest wildfire, compared with post-fire soil burn severity, to explore whether ESI can flag fire-prone areas." },
+  { group: JPL, title: "North Kaibab Ranger District", context: JPL, year: "Spring 2024", images: ["images/maps/kaibab-inset.jpg"],
+    description: "An inset map of the 2020 Mangum wildfire and the 2019 J/R West prescribed burn in northern Arizona, the case study for my fire management analysis with the U.S. Forest Service." },
+  { group: JPL, title: "Mangum Fire: Land Surface Temperature and Vegetation", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-lst.jpg"],
+    description: "Weekly ECOSTRESS land surface temperature before, during and after the Mangum wildfire, next to the vegetation types it burned through." },
+  { group: JPL, title: "Mangum Fire: Evapotranspiration and Burn Severity", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-et.jpg"],
+    description: "ECOSTRESS evapotranspiration across the fire alongside burn severity. The prescribed burn area stands out as the only patch showing both unburned and greener conditions after the wildfire." },
+  { group: JPL, title: "The Warm Fire Burn Scar", context: JPL, year: "Spring 2024", images: ["images/maps/warm-fire.jpg"],
+    description: "The 2006 Warm Fire scar still shows up in 2020s evapotranspiration imagery 18 years later, pointing to the next case study for this work." }
+];
+
+const OUTREACH = [
+  { title: "Teaching Environmental Stewardship", context: "Sprout Up", year: "2022 – 2024", images: [],
+    description: "Taught environmental science lessons to elementary students, building young stewardship through hands-on learning and civic engagement." },
+  { title: "Outdoor Marine Science Education", context: "Kids in Nature", year: "2022", images: [],
+    description: "Designed and led marine science lessons centered on curiosity and exploration, so students learned through direct experience and their own questions." },
+  { title: "Coastal Lands Education", context: "Coal Oil Point Reserve", year: "2021 – 2024", images: [],
+    description: "Led public education at a coastal reserve, sharing habitat protection guidelines and engaging the community in protecting federally listed shorebirds." },
+  { title: "Wildlife Crossing Ambassador", context: "National Wildlife Federation", year: "2025", images: [],
+    description: "Studied the Wallis Annenberg Wildlife Crossing and Southern California land connectivity to share the project with the public at community events, including P-22 Day." },
+  { title: "Bird-Window Collision Flyers", context: "UCSB Geography", year: "2021 – 2022", strip: true,
+    images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"],
+    description: "Designed a three-part public flyer series from our UCSB research on bird-window collisions: an overview of the project, how to prevent collisions at home, and what to do when you find an injured bird." },
+  { title: "Sustainable Development Goals One-Pagers", context: "NASA", year: "2021",
+    images: ["images/outreach/sdg-palau.jpg", "images/outreach/sdg-benin.jpg", "images/outreach/sdg-tigers.jpg", "images/outreach/sdg-forests.jpg"],
+    description: "Wrote and designed a series of one-pagers on NASA Applied Sciences Ecological Forecasting projects advancing the UN Sustainable Development Goals across 14 countries, from aquaculture siting in Palau and invasive water hyacinth in Benin to tiger habitat mapping and semi-arid forest resiliency in the western US." },
+  { title: "GIS Trainings and Mentoring", context: "National Audubon Society and City of Sunnyvale", year: "2025 – Present", images: [],
+    description: "Trained Audubon staff to collect trail data in ArcGIS Field Maps, built an onboarding deck for new Dangermond Fellows, and now mentor five GIS interns at the City of Sunnyvale." }
+];
+
+const FIELDWORK = [
+  { title: "Pacific Crest Trail Ecological Restoration", context: "AmeriCorps", year: "2022",
+    description: "Repaired damaged stretches of the Pacific Crest Trail near Sonora Pass to reduce human impact on backcountry wilderness. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund." },
+  { title: "Oak Trees and Prescribed Fire", context: "Bren School, UC Santa Barbara", year: "2022",
+    description: "Assessed oak tree health in the field before a CAL FIRE-funded prescribed burn at Sedgwick Reserve, to help evaluate the burn's ecological impacts." },
+  { title: "Western Snowy Plover Monitoring", context: "Coal Oil Point Reserve", year: "2021 – 2024",
+    description: "Supported monitoring of Western Snowy Plover nests and chick development as part of field-based conservation for this federally threatened shorebird." },
+  { title: "Protecting Crabs in Santa Barbara", context: "California Sea Grant", year: "2023",
+    description: "Studied the direct and cascading effects of parasitic barnacles on local crab species through laboratory studies of the parasites." },
+  { title: "Place-Based Conservation in Southern Chile", context: "Pontificia Universidad Católica de Chile", year: "2023",
+    description: "Worked with Indigenous communities on place-based conservation centered on cultural storytelling and community knowledge. With five classmates, I studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners." },
+  { title: "Bird-Window Collision Surveys", context: "UCSB Geography", year: "2021 – 2022",
+    description: "Collected seasonal migration data on bird-window collisions around UCSB buildings, as part of a research team proposing bird-safe retrofits for campus." }
+];
+
+const CAT_SLIDES = [1, 2, 3, 4, 5, 6].map((n) => `images/cats/pitch-slide-${n}.jpg`);
 
 /* ---------- Rendering (no need to edit below) ---------- */
 const placeholder = (label) =>
   `<div class="ph"><svg class="topo" aria-hidden="true"><use href="#topo"/></svg><span>${label}</span></div>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const thumb = (p) => p.replace(/\/([^/]+)$/, "/thumbs/$1");
+const metaLine = (x) => esc([x.context, x.year].filter(Boolean).join(", "));
+function grouped(list, render, wrapClass) {
+  const groups = [...new Set(list.map((x) => x.group))];
+  return groups.map((g) => `<h3 class="group-label">${esc(g)}</h3>
+    <div class="${wrapClass}">${list.map((x, i) => [x, i]).filter(([x]) => x.group === g).map(([x, i]) => render(x, i)).join("")}</div>`).join("");
+}
 
-document.getElementById("map-grid").innerHTML = MAPS.map((m, i) => `
-  <button class="map-card" type="button" data-i="${i}">
-    <div class="frame">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy">` : placeholder("Add map image")}</div>
+document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => `
+  <button class="map-card" type="button" data-kind="map" data-i="${i}">
+    <div class="frame">${m.images.length ? `<img src="${esc(thumb(m.images[0]))}" alt="${esc(m.title)}" loading="lazy">` : placeholder("Map coming soon")}
+      ${m.images.length > 1 ? `<span class="more">${m.images.length} maps</span>` : ""}</div>
     <h3>${esc(m.title)}</h3>
-    <p class="meta">${esc([m.context, m.year].filter(Boolean).join(", "))}</p>
-  </button>`).join("");
+    <p class="meta">${metaLine(m)}</p>
+  </button>`, "maps");
 
-document.getElementById("app-list").innerHTML = APPS.map((a) => `
+document.getElementById("app-list").innerHTML = grouped(APPS, (a) => `
   <article class="app">
-    <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="Screenshot of ${esc(a.title)}" loading="lazy">` : placeholder("Add screenshot")}</div>
+    <div class="shot">${a.images.length ? `<img src="${esc(thumb(a.images[0]))}" alt="Screenshot of ${esc(a.title)}" loading="lazy">` : placeholder("Screenshot coming soon")}</div>
     <div>
       <h3>${esc(a.title)}</h3>
-      <p class="meta">${esc([a.context, a.year].filter(Boolean).join(", "))}</p>
+      <p class="meta">${metaLine(a)}</p>
       <p>${esc(a.description)}</p>
-      <p class="meta">${esc(a.tools)}</p>
-      ${a.link ? `<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener">Open the app</a>` : ""}
+      ${a.link ? `<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.linkText || "Open the app")}</a>` : `<p class="meta">Internal tool, not public</p>`}
     </div>
-  </article>`).join("");
+  </article>`, "apps");
+document.getElementById("app-list").classList.remove("apps");
 
-
-document.getElementById("outreach-list").innerHTML = OUTREACH.map((o) => `
-  <article>
-    <div class="shot">${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy">` : placeholder("Add photo")}</div>
+document.getElementById("outreach-list").innerHTML = OUTREACH.map((o, i) => {
+  let shot = placeholder("Photo coming soon");
+  if (o.images.length) {
+    const imgs = (o.strip ? o.images : o.images.slice(0, 1)).map((p) => `<img src="${esc(thumb(p))}" alt="" loading="lazy">`).join("");
+    shot = `<button class="shot${o.strip ? " strip" : ""}" type="button" data-kind="outreach" data-i="${i}" aria-label="See ${esc(o.title)} larger">${imgs}</button>`;
+  } else shot = `<div class="shot">${shot}</div>`;
+  return `<article>${shot}
     <h3>${esc(o.title)}</h3>
-    <p class="meta">${esc([o.context, o.year].filter(Boolean).join(", "))}</p>
+    <p class="meta">${metaLine(o)}</p>
     <p>${esc(o.description)}</p>
-  </article>`).join("");
+  </article>`;
+}).join("");
 
 document.getElementById("field-list").innerHTML = FIELDWORK.map((f) => `
   <article>
     <h3>${esc(f.title)}</h3>
-    <p class="meta">${esc([f.context, f.year].filter(Boolean).join(", "))}</p>
+    <p class="meta">${metaLine(f)}</p>
     <p>${esc(f.description)}</p>
   </article>`).join("");
 
-/* Map detail dialog */
+document.getElementById("slide-grid").innerHTML = CAT_SLIDES.map((p, n) => `
+  <button type="button" data-kind="slides" data-i="${n}" aria-label="Open slide ${n + 1}"><img src="${esc(thumb(p))}" alt="Slide ${n + 1} of Intercultural Lessons From Chilean Cats" loading="lazy"></button>`).join("");
+
+/* Detail dialog, shared by maps, outreach pieces and slides */
 const dlg = document.getElementById("map-dialog");
-document.getElementById("map-grid").addEventListener("click", (e) => {
-  const card = e.target.closest(".map-card");
-  if (!card) return;
-  const m = MAPS[card.dataset.i];
-  document.getElementById("dlg-img").innerHTML = m.image ? `<img src="${esc(m.image)}" alt="${esc(m.title)}">` : placeholder("Add map image");
-  document.getElementById("dlg-title").textContent = m.title;
-  document.getElementById("dlg-meta").textContent = [m.context, m.year].filter(Boolean).join(", ");
-  document.getElementById("dlg-desc").textContent = m.description;
-  document.getElementById("dlg-tools").textContent = m.tools ? "Made with " + m.tools : "";
+function openDetail(item, startAt = 0) {
+  const imgs = item.images, box = document.getElementById("dlg-img");
+  box.innerHTML = imgs.length
+    ? imgs.map((p) => `<img src="${esc(p)}" alt="${esc(item.title)}">`).join("") : placeholder("Image coming soon");
+  box.scrollTop = 0;
+  if (startAt) {
+    const els = [...box.querySelectorAll("img")];
+    Promise.all(els.slice(0, startAt + 1).map((im) => im.decode().catch(() => {})))
+      .then(() => { box.scrollTop += els[startAt].getBoundingClientRect().top - box.getBoundingClientRect().top; });
+  }
+  document.getElementById("dlg-title").textContent = item.title;
+  document.getElementById("dlg-meta").textContent = [item.context, item.year].filter(Boolean).join(", ");
+  document.getElementById("dlg-desc").textContent = item.description || "";
+  document.getElementById("dlg-tools").textContent = imgs.length > 1 ? "Scroll the image panel to see all " + imgs.length + "." : "";
   dlg.showModal();
+}
+const CATS_TALK = { title: "Intercultural Lessons From Chilean Cats: Tails of Affection", context: "Study abroad in Chile", year: "2023",
+  description: "A self-ethnographic pitch about Ecco, Isis and Mara, the cats of my homestay in Chile, and what living with them taught me about culture and connection.", images: CAT_SLIDES };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-kind]");
+  if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.kind === "map") openDetail(MAPS[i]);
+  if (b.dataset.kind === "outreach") openDetail(OUTREACH[i]);
+  if (b.dataset.kind === "slides") openDetail(CATS_TALK, i);
 });
 dlg.querySelector(".dlg-close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
 
 /* Tabs: one section at a time, and the address bar remembers which */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -740,35 +909,39 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Rebuilding the city's maps for accessibility and refreshing its open data hub." },
+    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise." },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building interactive maps for Audubon's sanctuaries, outreach programs and community science." },
-  { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
-    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events." },
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives." },
   { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
-    text: "Teaching environmental science to elementary students." },
+    text: "Leading hands-on environmental science and civic engagement lessons for elementary students." },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Teaching visitors about habitat protection and watching over snowy plover nests." },
-  { when: "Sep 2020 – Jun 2024", role: "B.A. Environmental Studies, Spatial Science Minor", org: "UC Santa Barbara, Honors Program", critter: "cap",
-    text: "Studying wildlife, ecosystems and habitat management." },
-  { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab", critter: "scroll",
-    text: "Digitizing historical maps and processing satellite imagery." },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." },
+  { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
+    text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
-    text: "Using NASA's ECOSTRESS data to track drought and wildfire." },
-  { when: "Sep 2023 – Dec 2023", role: "Study abroad and garden volunteer", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
-    text: "Studying social-ecological sustainability and tending a university garden." },
+    text: "Analyzing NASA remote sensing data to support wildfire, prescribed burn, and agricultural drought research in low-income communities for the U.S. Forest Service." },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
-    text: "Studying how parasitic barnacles affect local crabs." },
-  { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School, UC Santa Barbara", critter: "leaf",
-    text: "Checking oak tree health before a prescribed burn at Sedgwick Reserve." },
+    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem." },
+  { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
+    text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research." },
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
-    text: "Teaching marine science through curiosity and exploration." },
+    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Repairing the Pacific Crest Trail near Sonora Pass." },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health." },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
-    text: "Making outreach flyers to prevent bird-window collisions." },
+    text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions." },
   { when: "Jun 2021 – Nov 2021", role: "Environmental Outreach Intern", org: "NASA", critter: "globe",
-    text: "Writing one-pagers on NASA projects advancing the UN Sustainable Development Goals." }
+    text: "Writing and designing one-pagers on NASA Applied Sciences projects advancing the UN Sustainable Development Goals across 14 countries." }
+];
+
+/* Volunteer roles get their own trail on the Volunteering tab */
+const VOLUNTEERING = [
+  { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
+    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day." },
+  { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
+    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile." },
+  { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
 ];
 
 /* ---------- Critters ----------
@@ -867,6 +1040,13 @@ const CRITTERS = {
     <path d="M28 6 L28 50 M6 28 L50 28" stroke="${S}" stroke-width="2.2"/>
     <g class="seq-fast" fill="${P}">${[11,17,23,33,39,45].flatMap((x) => [11,17,23,33,39,45].map((y) => [x, y])).map(([x,y],n) => `<circle style="--i:${n % 6 + Math.floor(n / 6)}" cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g></svg>`,
 
+  shell: `<svg width="70" height="48" viewBox="0 0 70 48">
+    <path class="wave-in" d="M4 42 C14 36 22 46 32 41 S50 36 66 42" fill="none" stroke="#8a9ea6" stroke-width="2" stroke-linecap="round"/>
+    <g class="wash"><g transform="translate(36 30)">
+      <path d="M0 -18 C-10 -18 -17 -8 -15 4 L15 4 C17 -8 10 -18 0 -18Z" fill="#f0c9b4"/>
+      <path d="M0 -18 L-9 4 M0 -18 L-3 4 M0 -18 L3 4 M0 -18 L9 4" stroke="#d99a85" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M-6 4 L6 4 L4 9 L-4 9Z" fill="#e7b49f"/></g></g></svg>`,
+
   globe: `<svg width="56" height="56" viewBox="0 0 56 56">
     <defs><clipPath id="globe-clip"><circle cx="28" cy="28" r="20"/></clipPath></defs>
     <circle cx="28" cy="28" r="20" fill="#8a9ea6"/>
@@ -876,10 +1056,10 @@ const CRITTERS = {
     <circle cx="28" cy="28" r="20" fill="none" stroke="${S}" stroke-width="1.6"/></svg>`
 };
 
-/* ---------- Trail ---------- */
-(function buildTrail() {
-  const ol = document.getElementById("trail-stops");
-  ol.innerHTML = STORIES.map((s) => {
+/* ---------- Trails ---------- */
+function buildTrail(trail, stops) {
+  const ol = trail.querySelector(".trail-stops");
+  ol.innerHTML = stops.map((s) => {
     const c = CRITTERS[s.critter];
     return `<li class="stop"><span class="marker" aria-hidden="true"></span>
       <div class="note"><span class="tape" aria-hidden="true"></span>
@@ -890,8 +1070,7 @@ const CRITTERS = {
       </div></li>`;
   }).join("");
 
-  const trail = document.querySelector(".trail");
-  const line = document.getElementById("trail-path");
+  const line = trail.querySelector(".trail-line path");
   function drawLine() {
     const box = trail.getBoundingClientRect();
     const ends = [...trail.querySelectorAll(".trail-end")].map((e) => e.getBoundingClientRect());
@@ -922,7 +1101,9 @@ const CRITTERS = {
     });
   }, { threshold: [0, 0.5] });
   trail.querySelectorAll(".stop").forEach((s) => io.observe(s));
-})();
+}
+buildTrail(document.querySelector('[data-trail="work"]'), STORIES);
+buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 
 /* Header waves: the contour lines rise and fall like swells rolling to shore */

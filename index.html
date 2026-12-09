@@ -280,34 +280,78 @@
     /* Groups by organization */
     .group-label { font: 600 0.95rem var(--sans); letter-spacing: 0.02em; color: var(--kelp); margin: 56px 0 18px; padding-bottom: 6px; border-bottom: 2px solid var(--dune); display: inline-block; }
     .group-label:first-child { margin-top: 0; }
-    .maps { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; align-items: start; }
-    @media (max-width: 820px) { .maps { grid-template-columns: 1fr 1fr; } }
-    .map-card .frame { position: relative; }
-    .map-card .frame img { width: 100%; display: block; }
-    .map-card .more { position: absolute; right: 18px; bottom: 18px; background: var(--shell); color: var(--storm); font-size: 0.85rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
-    .outreach .shot { display: block; width: 100%; padding: 0; border: 0; background: none; }
-    .outreach .shot.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; aspect-ratio: 3 / 2; }
-    .outreach .shot.strip img { aspect-ratio: auto; height: 100%; object-fit: cover; object-position: top; }
-    .slide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
-    .slide-grid button { padding: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--shell); }
-    .slide-grid img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
-    .dlg-img { overflow-y: auto; max-height: 92vh; display: block; padding: 10px; }
-    .dlg-img img { display: block; width: 100%; height: auto; max-height: none; }
-    .dlg-img img + img { margin-top: 10px; }
-    .stop-pics video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dlg-img video { display: block; width: 100%; height: auto; }
-    .dlg-img video + img, .dlg-img img + video { margin-top: 10px; }
+
+    /* One hover for every clickable picture: a small lift and zoom */
+    .zoom { display: block; overflow: hidden; border-radius: 3px; }
+    .zoom img { width: 100%; height: 100%; display: block; transition: transform .4s ease; }
+    button:hover .zoom img, button:focus-visible .zoom img { transform: scale(1.04); }
+    @media (prefers-reduced-motion: reduce) { .zoom img { transition: none; } }
+
+    /* Project cards, shared by Web Apps and Cartography */
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; align-items: start; }
+    @media (max-width: 820px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+    .card .frame { position: relative; display: block; width: 100%; padding: 10px; background: var(--shell); border: 1px solid var(--line); }
+    .card-app .zoom img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .card-app .zoom .ph, .card-map .zoom .ph { aspect-ratio: 16 / 10; }
+    .card h3 { margin-top: 14px; font-size: 1.15rem; }
+    .card .frame:hover ~ h3 { text-decoration: underline; text-decoration-color: var(--dune); text-underline-offset: 4px; }
+    .card .meta { margin: 2px 0 0; }
+    .card .go { display: inline-block; margin-top: 8px; font-weight: 500; }
+    .card .more { position: absolute; right: 18px; bottom: 18px; background: var(--shell); color: var(--storm); font-size: 0.85rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+
+    /* Trail stop thumbnails */
+    .stop-pics .zoom { border-radius: 0; height: 100%; }
+    .stop-pics .zoom img { object-fit: cover; object-position: top; }
+
+    /* Off the clock */
     .offclock { margin-top: 96px; }
+    .offclock-sub { margin: -8px 0 28px; color: var(--slate); max-width: 38em; }
     .offclock-grid { columns: 4 180px; column-gap: 12px; }
-    .offclock-grid figure { display: block; width: 100%; margin: 0 0 12px; padding: 0; break-inside: avoid; border-radius: 3px; overflow: hidden; }
-    .offclock-grid img { width: 100%; display: block; transition: transform .4s ease; }
-    .offclock-grid figure:hover img { transform: scale(1.03); }
-    .cat-throwback { margin: -40px 0 64px; max-width: 420px; }
-    .cat-throwback button { padding: 0; border: 0; background: none; border-radius: 3px; overflow: hidden; display: block; width: 100%; }
-    .cat-throwback img { width: 100%; display: block; }
+    .offclock-grid button { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; break-inside: avoid; }
+
+    /* Cats */
+    .cat-intro { font-size: 1.2rem; color: var(--slate); max-width: 38em; margin: 0 0 32px; }
     .cat-photos { grid-template-columns: repeat(3, 1fr); }
-    .cat-photos > * { aspect-ratio: 3 / 4; }
-    .cat-intro p { max-width: 62ch; }
+    .cat-photos button { padding: 0; border: 0; background: none; }
+    .cat-photos .zoom { aspect-ratio: 3 / 4; }
+    .cat-photos .zoom img { object-fit: cover; }
+    .talk { max-width: none; }
+    .slideshow { position: relative; margin-top: 24px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--shell); }
+    .slideshow img { display: block; width: 100%; height: auto; }
+
+    /* Arrow buttons, used by the viewer and the slideshow */
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(245, 241, 232, 0.92); padding: 0; }
+    .lb-prev { left: 12px; } .lb-next { right: 12px; }
+    .lb-prev::before, .lb-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
+    .lb-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
+    .lb-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
+    .lb-prev:hover, .lb-next:hover { background: var(--shell); border-color: var(--dune); }
+    .lb-prev[hidden], .lb-next[hidden] { display: none; }
+
+    /* The viewer */
+    .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; overflow: hidden; }
+    .lightbox::backdrop { background: rgba(31, 42, 49, 0.88); }
+    .lightbox[open] { display: grid; place-items: center; }
+    .lb-stage { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: min(1100px, calc(100vw - 150px)); max-height: 94vh; background: var(--shell); border-radius: 4px; padding: 12px; overflow: hidden; }
+    .lightbox.bare .lb-stage { background: transparent; padding: 0; }
+    .lb-img { display: flex; justify-content: center; min-height: 0; flex: 0 1 auto; }
+    .lb-img img { display: block; max-width: 100%; max-height: 62vh; object-fit: contain; border-radius: 2px; }
+    .lightbox.bare .lb-img img { max-height: 92vh; }
+    .lb-img .ph { width: min(640px, 80vw); aspect-ratio: 16 / 10; }
+    .lb-cap { flex: 0 0 auto; width: 100%; max-width: 62ch; padding: 14px 8px 4px; overflow-y: auto; max-height: 28vh; }
+    .lb-cap h3 { font-size: 1.3rem; margin: 0; }
+    .lb-cap .meta { margin: 2px 0 0; }
+    .lb-cap p:not(.meta) { margin: 8px 0 0; }
+    .lb-cap .go { display: inline-block; margin-top: 8px; font-weight: 500; }
+    .lb-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(245, 241, 232, 0.92); padding: 0; }
+    .lb-close::before, .lb-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 2.5px; background: var(--storm); }
+    .lb-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .lb-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    @media (max-width: 640px) {
+      .lb-stage { max-width: calc(100vw - 16px); }
+      .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
+    }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -551,6 +595,7 @@
   <div class="tabbar-inner">
     <div role="tablist" aria-label="Portfolio sections">
       <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
+      <button role="tab" id="tab-experience" aria-controls="panel-experience" data-tab="experience">Experience</button>
       <button role="tab" id="tab-apps" aria-controls="panel-apps" data-tab="apps">Web Apps</button>
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
       <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
@@ -577,41 +622,43 @@
         </div>
       </div>
     </div>
-    <section class="story" aria-labelledby="story-title">
-      <div class="sec-head"><h2 id="story-title">The trail so far</h2></div>
-      <p class="lede">To explore my work history, follow the trail from today back to where it started.</p>
-      <div class="trail" data-trail="work">
-        <svg class="trail-line" aria-hidden="true"><path/></svg>
-        <p class="trail-end">Today</p>
-        <ol class="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
-        <p class="trail-end bottom">Trailhead</p>
-      </div>
-    </section>
-
     <section class="offclock" aria-labelledby="offclock-title">
       <div class="sec-head"><h2 id="offclock-title">Off the clock</h2></div>
+      <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
       <div class="offclock-grid" id="offclock-grid"></div>
     </section>
+  </section>
+
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="-1" hidden>
+    <div class="sec-head"><h2>The trail so far</h2></div>
+    <p class="lede">To explore my work history, follow the trail from today back to where it started.</p>
+    <div class="trail" data-trail="work">
+      <svg class="trail-line" aria-hidden="true"><path/></svg>
+      <p class="trail-end">Today</p>
+      <ol class="trail-stops" style="list-style:none;padding:0;margin:0"></ol>
+      <p class="trail-end bottom">Trailhead</p>
+    </div>
   </section>
 
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <div class="sec-head"><h2>Web Apps</h2></div>
-    <p class="lede">Interactive maps, dashboards and data hubs built for a city, a national conservation organization and the public.</p>
+    
     <div class="apps" id="app-list"></div>
   </section>
 
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cartography</h2></div>
-    <p class="lede">Static maps made for policy decisions, public outreach, conservation planning and research. Select a map to see it larger.</p>
+    
     <div id="map-grid"></div>
   </section>
 
   <!-- ================= VOLUNTEERING ================= -->
   <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
     <div class="sec-head"><h2>Volunteering</h2></div>
-    <p class="lede">Volunteer work teaching kids, tending gardens and looking out for wildlife.</p>
     <div class="trail" data-trail="volunteer">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -623,21 +670,21 @@
   <!-- ================= CATS ================= -->
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
-    <div class="cat-intro">
-      <p class="lede">Meet Frank and Winnie, the two most important members of my household. Winnie is the fluffy white one and Frank is the brown tabby, and between the two of them there is always someone to curl up next to after a long day of mapping.</p>
-      <p>They're family to me, and I love them very much. So of course they get their own tab.</p>
-    </div>
+    <p class="cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own section. Please enjoy their cuteness!</p>
     <div class="cat-photos">
-      <img src="images/cats/winnie.jpg" alt="Winnie, a fluffy white cat, lying belly up on a pink blanket" loading="lazy">
-      <img src="images/cats/frank-and-winnie.jpg" alt="Frank and Winnie lounging together on a bed" loading="lazy">
-      <img src="images/cats/frank.jpg" alt="Frank, a brown tabby, sunbathing with a banana toy" loading="lazy">
+      <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
+      <button type="button" data-kind="cat" data-i="1" aria-label="See Winston and Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank-and-winnie.jpg" alt="Winston and Franklin lounging together on a bed" loading="lazy"></span></button>
+      <button type="button" data-kind="cat" data-i="2" aria-label="See Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank.jpg" alt="Franklin, a brown tabby, sunbathing with a banana toy" loading="lazy"></span></button>
     </div>
-    <div class="cat-throwback"><button type="button" data-kind="throwback" aria-label="See the throwback photo larger"><img src="images/cats/thumbs/throwback.jpg" alt="Natalie as a kid with a tabby cat" loading="lazy"></button></div>
     <div class="talk">
       <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
       <p class="meta">Study abroad in Chile, 2023</p>
-      <p>A self-ethnographic pitch about Ecco, Isis and Mara, the cats of my homestay in Chile, and what living with them taught me about culture and connection.</p>
-      <div class="slide-grid" id="slide-grid"></div>
+      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience that much more special.</p>
+      <div class="slideshow">
+        <img id="slide-img" src="images/cats/pitch-slide-1.jpg" alt="">
+        <button class="lb-prev" type="button" aria-label="Previous slide"></button>
+        <button class="lb-next" type="button" aria-label="Next slide"></button>
+      </div>
     </div>
   </section>
 
@@ -652,17 +699,14 @@
   </nav>
 </footer>
 
-<dialog id="map-dialog" aria-labelledby="dlg-title">
-  <button class="dlg-close" type="button" autofocus>Close</button>
-  <div class="dlg">
-    <div class="dlg-img" id="dlg-img"></div>
-    <div class="dlg-text">
-      <h3 id="dlg-title"></h3>
-      <p class="meta" id="dlg-meta"></p>
-      <p id="dlg-desc"></p>
-      <p class="meta" id="dlg-tools"></p>
-    </div>
-  </div>
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close"></button>
+  <figure class="lb-stage">
+    <div class="lb-img" id="lb-img"></div>
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-prev" type="button" aria-label="Previous"></button>
+  <button class="lb-next" type="button" aria-label="Next"></button>
 </dialog>
 
 <script>
@@ -768,60 +812,83 @@ function grouped(list, render, wrapClass) {
     <div class="${wrapClass}">${list.map((x, i) => [x, i]).filter(([x]) => x.group === g).map(([x, i]) => render(x, i)).join("")}</div>`).join("");
 }
 
-document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => `
-  <button class="map-card" type="button" data-kind="map" data-i="${i}">
-    <div class="frame">${m.images.length ? `<img src="${esc(thumb(m.images[0]))}" alt="${esc(m.title)}" loading="lazy">` : placeholder("Map coming soon")}
-      ${m.images.length > 1 ? `<span class="more">${m.images.length} maps</span>` : ""}</div>
-    <h3>${esc(m.title)}</h3>
-    <p class="meta">${metaLine(m)}</p>
-  </button>`, "maps");
 
-document.getElementById("app-list").innerHTML = grouped(APPS, (a) => `
-  <article class="app">
-    <div class="shot">${a.images.length ? `<img src="${esc(thumb(a.images[0]))}" alt="Screenshot of ${esc(a.title)}" loading="lazy">` : placeholder("Screenshot coming soon")}</div>
-    <div>
-      <h3>${esc(a.title)}</h3>
-      <p class="meta">${metaLine(a)}</p>
-      <p>${esc(a.description)}</p>
-      ${a.link ? `<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.linkText || "Open the app")}</a>` : `<p class="meta">Internal tool, not public</p>`}
-    </div>
-  </article>`, "apps");
+/* Cards: the image opens the viewer, everything else is plain text */
+const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}" alt="${esc(alt)}" loading="lazy"></span>`;
+function card(x, i, kind, missing) {
+  return `<article class="card card-${kind}">
+    <button class="frame" type="button" data-kind="${kind}" data-i="${i}" aria-label="See ${esc(x.title)} larger">
+      ${x.images.length ? zoomImg(x.images[0], x.title) : `<span class="zoom">${placeholder(missing)}</span>`}
+      ${x.images.length > 1 ? `<span class="more">${x.images.length} maps</span>` : ""}
+    </button>
+    <h3>${esc(x.title)}</h3>
+    <p class="meta">${metaLine(x)}</p>
+    ${kind === "app" ? (x.link ? `<a class="go" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.linkText || "Open the app")}</a>` : `<p class="meta">Internal tool, not public</p>`) : ""}
+  </article>`;
+}
+document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => card(m, i, "map", "Map coming soon"), "cards");
+document.getElementById("app-list").innerHTML = grouped(APPS, (a, i) => card(a, i, "app", "Screenshot coming soon"), "cards cards-apps");
 document.getElementById("app-list").classList.remove("apps");
 
-document.getElementById("slide-grid").innerHTML = CAT_SLIDES.map((p, n) => `
-  <button type="button" data-kind="slides" data-i="${n}" aria-label="Open slide ${n + 1}"><img src="${esc(thumb(p))}" alt="Slide ${n + 1} of Intercultural Lessons From Chilean Cats" loading="lazy"></button>`).join("");
-
-/* Detail dialog, shared by maps, outreach pieces and slides */
-const dlg = document.getElementById("map-dialog");
-function openDetail(item, startAt = 0) {
-  const imgs = item.images, box = document.getElementById("dlg-img");
-  box.innerHTML = imgs.length
-    ? imgs.map((p) => p.endsWith(".mp4") ? `<video src="${esc(p)}" controls muted loop playsinline autoplay></video>` : `<img src="${esc(p)}" alt="${esc(item.title)}">`).join("") : placeholder("Image coming soon");
-  box.scrollTop = 0;
-  if (startAt) {
-    const els = [...box.querySelectorAll("img, video")];
-    Promise.all(els.slice(0, startAt + 1).map((im) => im.decode ? im.decode().catch(() => {}) : Promise.resolve()))
-      .then(() => { box.scrollTop += els[startAt].getBoundingClientRect().top - box.getBoundingClientRect().top; });
-  }
-  document.getElementById("dlg-title").textContent = item.title;
-  document.getElementById("dlg-meta").textContent = [item.context, item.year].filter(Boolean).join(", ");
-  document.getElementById("dlg-desc").textContent = item.description || "";
-  document.getElementById("dlg-tools").textContent = imgs.length > 1 ? "Scroll the image panel to see all " + imgs.length + "." : "";
-  dlg.showModal();
+/* Every project image in a tab becomes one viewer sequence, with its caption under it */
+function captioned(list, missing) {
+  const items = [], first = [];
+  list.forEach((x) => {
+    first.push(items.length);
+    (x.images.length ? x.images : [null]).forEach((src) => items.push({ src, missing, title: x.title, meta: [x.context, x.year].filter(Boolean).join(", "),
+      desc: x.description, link: x.link, linkText: x.link ? (x.linkText || "Open the app") : "" }));
+  });
+  return { items, first };
 }
-const CATS_TALK = { title: "Intercultural Lessons From Chilean Cats: Tails of Affection", context: "Study abroad in Chile", year: "2023",
-  description: "A self-ethnographic pitch about Ecco, Isis and Mara, the cats of my homestay in Chile, and what living with them taught me about culture and connection.", images: CAT_SLIDES };
+const MAP_VIEW = captioned(MAPS, "Map coming soon"), APP_VIEW = captioned(APPS, "Screenshot coming soon");
+
+/* Cats */
+const CAT_PHOTOS = ["images/cats/winnie.jpg", "images/cats/frank-and-winnie.jpg", "images/cats/frank.jpg"];
+let slideAt = 0;
+const slideImg = document.getElementById("slide-img");
+function showSlide(n) {
+  slideAt = (n + CAT_SLIDES.length) % CAT_SLIDES.length;
+  slideImg.src = CAT_SLIDES[slideAt];
+  slideImg.alt = `Slide ${slideAt + 1} of Intercultural Lessons From Chilean Cats`;
+  new Image().src = CAT_SLIDES[(slideAt + 1) % CAT_SLIDES.length];
+}
+document.querySelector(".slideshow .lb-prev").addEventListener("click", () => showSlide(slideAt - 1));
+document.querySelector(".slideshow .lb-next").addEventListener("click", () => showSlide(slideAt + 1));
+showSlide(0);
+
+/* The viewer: one image at a time, arrows to move, optional caption underneath */
+const lb = document.getElementById("lightbox");
+let LB = [], LBi = 0;
+function lbRender() {
+  const it = LB[LBi];
+  document.getElementById("lb-img").innerHTML = it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder(it.missing || "Image coming soon");
+  const cap = document.getElementById("lb-cap");
+  cap.hidden = !it.title;
+  cap.innerHTML = it.title ? `<h3>${esc(it.title)}</h3>${it.meta ? `<p class="meta">${esc(it.meta)}</p>` : ""}
+    ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${it.link ? `<a class="go" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}` : "";
+  lb.classList.toggle("bare", !it.title);
+  lb.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = LB.length < 2));
+  [1, -1].forEach((k) => { const n = LB[(LBi + k + LB.length) % LB.length]; if (n.src) new Image().src = n.src; });
+}
+function openLightbox(items, i = 0) {
+  LB = items.map((x) => (typeof x === "string" ? { src: x } : x)); LBi = i;
+  lbRender(); if (!lb.open) lb.showModal();
+}
+const lbStep = (k) => { LBi = (LBi + k + LB.length) % LB.length; lbRender(); };
+lb.querySelector(".lb-prev").addEventListener("click", () => lbStep(-1));
+lb.querySelector(".lb-next").addEventListener("click", () => lbStep(1));
+lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") lbStep(-1); if (e.key === "ArrowRight") lbStep(1); });
+
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-kind]");
   if (!b) return;
   const i = +b.dataset.i;
-  if (b.dataset.kind === "map") openDetail(MAPS[i]);
-  if (b.dataset.kind === "slides") openDetail(CATS_TALK, i);
-  if (b.dataset.kind === "throwback") openDetail({ title: "Cats", images: ["images/cats/throwback.jpg"] });
+  if (b.dataset.kind === "map") openLightbox(MAP_VIEW.items, MAP_VIEW.first[i]);
+  if (b.dataset.kind === "app") openLightbox(APP_VIEW.items, APP_VIEW.first[i]);
+  if (b.dataset.kind === "cat") openLightbox(CAT_PHOTOS, i);
 });
-dlg.querySelector(".dlg-close").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-
 
 /* Tabs: one section at a time, and the address bar remembers which */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -858,10 +925,10 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. I rebuilt the city's public Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for the tobacco retailer ordinance. I also mentor five GIS interns.",
+    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. I rebuilt the city's public Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. I also teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built 24 interactive trail maps for Audubon Centers and Sanctuaries, trained staff to collect trail data in ArcGIS Field Maps, wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and built an onboarding deck for new Dangermond Fellows.", images: ["images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries, developed community science and public outreach maps and apps, and trained staff to leverage ArcGIS as both developers and end-users. I wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
@@ -875,7 +942,7 @@ const STORIES = [
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research. The field data helped evaluate the burn's ecological impacts." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", images: ["images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-crew-claws.jpg"] },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-crew-claws.jpg"] },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
     text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions. Our team collected seasonal migration data around campus buildings to propose bird-safe retrofits, and I designed three flyers: an overview of the project, how to prevent collisions at home, and what to do when you find an injured bird.",
     images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
@@ -895,7 +962,7 @@ const VOLUNTEERING = [
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
     text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions, so students learned through direct experience.", images: ["images/trail/kids-in-nature.jpg"] },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover.", images: ["images/trail/copr-docents.jpg"] }
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
 ];
 
 /* ---------- Critters ----------
@@ -1020,7 +1087,7 @@ function buildTrail(trail, stops) {
         <p class="when">${s.when}</p>
         <h3>${s.role}</h3><p class="meta">${s.org}</p>
         <p class="story-text">${s.text}</p>
-        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger">${p.endsWith(".mp4") ? `<video src="${p}" poster="${thumb(p).replace(".mp4", ".jpg")}" muted loop playsinline preload="metadata"></video>` : `<img src="${thumb(p)}" alt="" loading="lazy">`}</button>`).join("")}</div>` : ""}
+        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy"></span></button>`).join("")}</div>` : ""}
         ${s.more ? `<p class="stop-more">${s.more}</p>` : ""}
         ${c ? `<div class="egg egg-${s.critter}" aria-hidden="true">${c}</div>` : ""}
       </div></li>`;
@@ -1057,8 +1124,6 @@ function buildTrail(trail, stops) {
     });
   }, { threshold: [0, 0.5] });
   trail.querySelectorAll(".stop").forEach((s) => io.observe(s));
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    trail.querySelectorAll(".stop-pics video").forEach((v) => { v.autoplay = true; v.play().catch(() => {}); });
 }
 const TRAILS = { work: STORIES, volunteer: VOLUNTEERING };
 buildTrail(document.querySelector('[data-trail="work"]'), STORIES);
@@ -1066,18 +1131,21 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest('[data-kind="trail"]');
   if (!b) return;
   const s = TRAILS[b.dataset.trail][+b.dataset.i];
-  openDetail({ title: s.role, context: s.org, year: s.when, description: s.text, images: s.images }, +b.dataset.n);
+  openLightbox(s.images, +b.dataset.n);
 });
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
 const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "acadia-summit", "white-sands", "utah-sunset", "chile-lake",
-  "sequoia-lake", "orcas-island", "desolation-2", "acadia-beach", "ghost-ranch", "zion-subway", "chicken",
-  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "tar-pits", "chile-coast", "desolation",
-  "oregon-coast", "acadia-tent", "road-trip", "cat-friend"]
+  "orcas-island", "desolation-2", "acadia-beach", "zion-subway", "chicken",
+  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "tar-pits", "chile-coast", "desolation", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);
-document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p) =>
-  `<figure><img src="${thumb(p)}" alt="" loading="lazy"></figure>`).join("");
+document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p, n) =>
+  `<button type="button" data-kind="offclock" data-n="${n}" aria-label="See photo ${n + 1} larger">${zoomImg(p, "")}</button>`).join("");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[data-kind="offclock"]');
+  if (b) openLightbox(OFF_CLOCK, +b.dataset.n);
+});
 
 
 /* Header waves: the contour lines rise and fall like swells rolling to shore */

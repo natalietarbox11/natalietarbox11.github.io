@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Natalie Tarbox | GIS portfolio</title>
-  <meta name="description" content="GIS portfolio of Natalie Tarbox">
+  <title>Natalie Tarbox | GIS and Conservation Portfolio</title>
+  <meta name="description" content="Natalie Tarbox is a GIS specialist and conservation storyteller in the San Francisco Bay Area. See her web maps, cartography and conservation GIS work for the City of Sunnyvale, the National Audubon Society and NASA JPL.">
+  <link rel="canonical" href="https://natalietarbox11.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Natalie Tarbox | GIS and Conservation Portfolio">
+  <meta property="og:description" content="Web maps, cartography and conservation GIS by Natalie Tarbox.">
+  <meta property="og:url" content="https://natalietarbox11.github.io/">
+  <meta property="og:image" content="https://natalietarbox11.github.io/images/about/portrait.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Natalie Tarbox","jobTitle":"GIS Specialist","url":"https://natalietarbox11.github.io/","image":"https://natalietarbox11.github.io/images/about/portrait.jpg","worksFor":{"@type":"GovernmentOrganization","name":"City of Sunnyvale"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"},"sameAs":["https://www.linkedin.com/in/natalie-tarbox-78b8a515b/","https://github.com/natalietarbox11"]}</script>
   <link rel="preload" href="fonts/oooh-baby-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/karla-400.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -295,7 +302,6 @@
     .card-app .zoom img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
     .card-app .zoom .ph, .card-map .zoom .ph { aspect-ratio: 16 / 10; }
     .card h3 { margin-top: 14px; font-size: 1.15rem; }
-    .card .frame:hover ~ h3 { text-decoration: underline; text-decoration-color: var(--dune); text-underline-offset: 4px; }
     .card .meta { margin: 2px 0 0; }
     .card .go { display: inline-block; margin-top: 8px; font-weight: 500; }
     .card .more { position: absolute; right: 18px; bottom: 18px; background: var(--shell); color: var(--storm); font-size: 0.85rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
@@ -311,9 +317,13 @@
     .offclock-grid button { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; break-inside: avoid; }
 
     /* Cats */
-    .cat-intro { font-size: 1.2rem; color: var(--slate); max-width: 38em; margin: 0 0 32px; }
+    .cat-intro { font-size: 1.2rem; color: var(--ink); max-width: 38em; margin: 0 0 32px; }
     .cat-photos { grid-template-columns: repeat(3, 1fr); }
-    .cat-photos button { padding: 0; border: 0; background: none; }
+    .cat-photos button { padding: 0; border: 0; background: none; aspect-ratio: auto; overflow: visible; }
+    .cat-photos { margin-bottom: 0; }
+    .talk h3 { font-size: 1.15rem; }
+    .talk .meta { margin: 2px 0 0; }
+    .talk > p:not(.meta) { margin: 10px 0 0; max-width: 62ch; }
     .cat-photos .zoom { aspect-ratio: 3 / 4; }
     .cat-photos .zoom img { object-fit: cover; }
     .talk { max-width: none; }
@@ -352,6 +362,35 @@
       .lb-stage { max-width: calc(100vw - 16px); }
       .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
     }
+
+    /* Highlights on About */
+    .highlights { margin-top: 96px; }
+    .hl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 18px; }
+    @media (max-width: 820px) { .hl-grid { grid-template-columns: 1fr 1fr; } }
+    .hl { display: block; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; }
+    .hl .zoom { aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--shell); }
+    .hl .zoom img { object-fit: cover; object-position: top; }
+    .hl .zoom .ph { height: 100%; }
+    .hl-title { display: block; margin-top: 8px; font-weight: 500; color: var(--storm); line-height: 1.3; }
+
+    /* All center maps list */
+    .more-links { margin-top: 8px; }
+    .more-links summary { color: var(--kelp); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .more-links ul { list-style: none; margin: 8px 0 0; padding: 0; columns: 2 150px; column-gap: 16px; font-size: 0.92rem; }
+    .more-links li { margin: 0 0 4px; break-inside: avoid; }
+    .lb-cap .more-links ul { columns: 3 150px; }
+
+    /* Maps in the viewer: as big as the screen allows, click for full size */
+    .lightbox:not(.bare) .lb-stage { max-width: calc(100vw - 140px); }
+    .lightbox:not(.bare) .lb-img img { max-height: calc(100vh - 210px); cursor: zoom-in; }
+    .lightbox.full .lb-stage { max-height: 96vh; }
+    .lightbox.full .lb-img { overflow: auto; max-height: calc(96vh - 40px); max-width: calc(100vw - 160px); display: block; }
+    .lightbox.full .lb-img img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox.full .lb-cap { display: none; }
+    .lb-cap { max-height: 22vh; }
+    @media (max-width: 640px) { .lightbox:not(.bare) .lb-stage { max-width: calc(100vw - 16px); } }
+    .cat-intro + .group-label { margin-top: 8px; }
+    .lb-hint { font-size: 0.88rem; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -622,6 +661,12 @@
         </div>
       </div>
     </div>
+    <section class="highlights" aria-labelledby="hl-title">
+      <div class="sec-head"><h2 id="hl-title">Highlights</h2></div>
+      <p class="offclock-sub">A few projects I'm most proud of. Select one to see it larger.</p>
+      <div class="hl-grid" id="highlight-grid"></div>
+    </section>
+
     <section class="offclock" aria-labelledby="offclock-title">
       <div class="sec-head"><h2 id="offclock-title">Off the clock</h2></div>
       <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
@@ -632,8 +677,7 @@
 
   <!-- ================= EXPERIENCE ================= -->
   <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="-1" hidden>
-    <div class="sec-head"><h2>The trail so far</h2></div>
-    <p class="lede">To explore my work history, follow the trail from today back to where it started.</p>
+    <div class="sec-head"><h2>Experience</h2></div>
     <div class="trail" data-trail="work">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -671,14 +715,16 @@
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
     <p class="cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own section. Please enjoy their cuteness!</p>
+    <h3 class="group-label">Winston and Franklin</h3>
     <div class="cat-photos">
       <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
       <button type="button" data-kind="cat" data-i="1" aria-label="See Winston and Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank-and-winnie.jpg" alt="Winston and Franklin lounging together on a bed" loading="lazy"></span></button>
       <button type="button" data-kind="cat" data-i="2" aria-label="See Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank.jpg" alt="Franklin, a brown tabby, sunbathing with a banana toy" loading="lazy"></span></button>
     </div>
+    <h3 class="group-label">Study abroad in Chile</h3>
     <div class="talk">
       <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
-      <p class="meta">Study abroad in Chile, 2023</p>
+      <p class="meta">Self-ethnographic pitch, 2023</p>
       <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience that much more special.</p>
       <div class="slideshow">
         <img id="slide-img" src="images/cats/pitch-slide-1.jpg" alt="">
@@ -737,7 +783,36 @@ const APPS = [
     description: "Rebuilt the city's public General Plan map in ArcGIS Online with an ADA-compliant interface." },
 
   { group: NAS, title: "Interactive Centers Mapping", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://www.audubon.org/richardson-bay/visit", linkText: "See the Richardson Bay map", images: ["images/apps/icm-centers.jpg"],
+    link: "https://www.audubon.org/spring-creek-prairie/visit", linkText: "Open the Spring Creek Prairie map",
+    moreLinks: [
+      ["Spring Creek Prairie", "https://www.audubon.org/spring-creek-prairie/visit"],
+      ["Aullwood", "https://www.audubon.org/aullwood/visit"],
+      ["Beidler Forest", "https://www.audubon.org/beidler-forest/visit"],
+      ["Brigham Sanctuary", "https://www.audubon.org/brigham-sanctuary"],
+      ["Corkscrew Swamp Sanctuary", "https://www.audubon.org/corkscrew"],
+      ["Debs Park", "https://www.audubon.org/debs-park/explore#navigation_2"],
+      ["The Discovery Center", "https://www.audubon.org/discovery/visit"],
+      ["Dogwood Canyon", "https://www.audubon.org/dogwood-canyon/visit"],
+      ["Grange Insurance Audubon Center", "https://www.audubon.org/grange/visit"],
+      ["Green Mountain", "https://www.audubon.org/green-mountain/visit"],
+      ["Hog Island", "https://www.audubon.org/hog-island"],
+      ["John James Audubon Center at Mill Grove", "https://www.audubon.org/john-james/visit"],
+      ["Little Rock", "https://www.audubon.org/little-rock/visit"],
+      ["Mitchell Lake", "https://www.audubon.org/mitchell-lake/visit"],
+      ["Montezuma", "https://www.audubon.org/montezuma/visit"],
+      ["Pascagoula River", "https://www.audubon.org/pascagoula-river/visit"],
+      ["Pine Island Sanctuary", "https://www.audubon.org/pine-island/visit"],
+      ["Randall Davey", "https://www.audubon.org/randall-davey/visit"],
+      ["Richardson Bay", "https://www.audubon.org/richardson-bay/visit"],
+      ["Rio Salado", "https://www.audubon.org/rio-salado/visit"],
+      ["Rowe Sanctuary", "https://www.audubon.org/rowe/visit"],
+      ["Sabal Palm Sanctuary", "https://www.audubon.org/sabal-palm"],
+      ["Seward Park", "https://www.audubon.org/seward-park/visit"],
+      ["Silver Bluff", "https://www.audubon.org/silver-bluff/visit"],
+      ["Strawberry Plains", "https://www.audubon.org/strawberry-plains/visit"],
+      ["Todd Wildlife Sanctuary", "https://www.audubon.org/todd-wildlife"],
+      ["Trinity River", "https://www.audubon.org/trinity-river/visit"]
+    ], images: ["images/apps/icm-centers.jpg"],
     description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps and used the OpenAI API to generate feature descriptions automatically. I presented the AI workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
@@ -751,15 +826,9 @@ const APPS = [
   { group: NAS, title: "Climate Watch", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
     description: "Updated the 2025 dataset for Audubon's Climate Watch community science program and managed its data reviewer dashboard and app." },
-  { group: NAS, title: "California Tricolored Blackbird Dashboard", context: "National Audubon Society", year: "2026",
-    link: "", images: [],
-    description: "Built an internal dashboard to track colony trends and statistics for a threatened bird found only in California, supporting Audubon's work with landowners in the Central Valley." },
   { group: NAS, title: "Enterprise GIS Newsletter", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: [],
-    description: "Wrote and published issues of Audubon's quarterly Enterprise GIS Newsletter, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." },
-  { group: NAS, title: "Eagle Watch Telemetry", context: "National Audubon Society", year: "2025 – 2026",
-    link: "", images: [],
-    description: "Maintained an automated pipeline that publishes GPS tracks from tagged eagles to ArcGIS Online, and extended the script so new birds can be added and tracked." }
+    description: "Wrote and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." }
 ];
 
 const MAPS = [
@@ -798,6 +867,15 @@ const MAPS = [
     description: "The 2006 Warm Fire scar still shows up in 2020s evapotranspiration imagery 18 years later, pointing to the next case study for this work." }
 ];
 
+/* Highlights on the About tab: [tab, title] pairs, in the order shown */
+const HIGHLIGHTS = [
+  ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
+  ["app", "City of Sunnyvale GIS Open Data Hub"], ["map", "Tobacco Retailer Proximity to Schools and Parks"],
+  ["map", "Salish Sea Coasts Outreach Map"], ["fire", "Wildfire maps from NASA JPL"]
+];
+const FIRE_MAPS = ["Hermit's Peak / Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire: Land Surface Temperature and Vegetation",
+  "Mangum Fire: Evapotranspiration and Burn Severity", "The Warm Fire Burn Scar"];
+
 const CAT_SLIDES = [1, 2, 3, 4, 5, 6].map((n) => `images/cats/pitch-slide-${n}.jpg`);
 
 /* ---------- Rendering (no need to edit below) ---------- */
@@ -815,6 +893,8 @@ function grouped(list, render, wrapClass) {
 
 /* Cards: the image opens the viewer, everything else is plain text */
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}" alt="${esc(alt)}" loading="lazy"></span>`;
+const moreList = (x) => `<details class="more-links"><summary>See all ${x.moreLinks.length} center maps</summary>
+  <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
 function card(x, i, kind, missing) {
   return `<article class="card card-${kind}">
     <button class="frame" type="button" data-kind="${kind}" data-i="${i}" aria-label="See ${esc(x.title)} larger">
@@ -823,7 +903,8 @@ function card(x, i, kind, missing) {
     </button>
     <h3>${esc(x.title)}</h3>
     <p class="meta">${metaLine(x)}</p>
-    ${kind === "app" ? (x.link ? `<a class="go" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.linkText || "Open the app")}</a>` : `<p class="meta">Internal tool, not public</p>`) : ""}
+    ${kind === "app" && x.link ? `<a class="go" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.linkText || "Open the app")}</a>` : ""}
+    ${x.moreLinks ? moreList(x) : ""}
   </article>`;
 }
 document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => card(m, i, "map", "Map coming soon"), "cards");
@@ -836,11 +917,29 @@ function captioned(list, missing) {
   list.forEach((x) => {
     first.push(items.length);
     (x.images.length ? x.images : [null]).forEach((src) => items.push({ src, missing, title: x.title, meta: [x.context, x.year].filter(Boolean).join(", "),
-      desc: x.description, link: x.link, linkText: x.link ? (x.linkText || "Open the app") : "" }));
+      desc: x.description, link: x.link, linkText: x.link ? (x.linkText || "Open the app") : "", more: x.moreLinks ? moreList(x) : "" }));
   });
   return { items, first };
 }
 const MAP_VIEW = captioned(MAPS, "Map coming soon"), APP_VIEW = captioned(APPS, "Screenshot coming soon");
+
+/* Highlights: small cards that open the same viewer */
+const byTitle = (list, t) => list.find((x) => x.title === t);
+const HL = HIGHLIGHTS.map(([k, t]) => {
+  if (k === "fire") { const ms = FIRE_MAPS.map((f) => byTitle(MAPS, f));
+    return { title: t, context: JPL, year: "2023 – 2024", images: ms.flatMap((m) => m.images), parts: ms }; }
+  return byTitle(k === "app" ? APPS : MAPS, t);
+});
+const HL_VIEW = { items: [], first: [] };
+HL.forEach((x) => {
+  HL_VIEW.first.push(HL_VIEW.items.length);
+  const src = x.parts ? captioned(x.parts, "Map coming soon") : captioned([x], x.link ? "Screenshot coming soon" : "Map coming soon");
+  HL_VIEW.items.push(...src.items);
+});
+document.getElementById("highlight-grid").innerHTML = HL.map((x, i) => `
+  <button class="hl" type="button" data-kind="hl" data-i="${i}" aria-label="See ${esc(x.title)} larger">
+    ${x.images.length ? zoomImg(x.images[0], x.title) : `<span class="zoom">${placeholder("Screenshot coming soon")}</span>`}
+    <span class="hl-title">${esc(x.title)}</span></button>`).join("");
 
 /* Cats */
 const CAT_PHOTOS = ["images/cats/winnie.jpg", "images/cats/frank-and-winnie.jpg", "images/cats/frank.jpg"];
@@ -865,8 +964,11 @@ function lbRender() {
   const cap = document.getElementById("lb-cap");
   cap.hidden = !it.title;
   cap.innerHTML = it.title ? `<h3>${esc(it.title)}</h3>${it.meta ? `<p class="meta">${esc(it.meta)}</p>` : ""}
-    ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${it.link ? `<a class="go" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}` : "";
+    ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${it.src ? `<p class="meta lb-hint">Click the image to zoom in to full size.</p>` : ""}${it.link ? `<a class="go" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}${it.more || ""}` : "";
   lb.classList.toggle("bare", !it.title);
+  lb.classList.remove("full");
+  const im = document.querySelector("#lb-img img");
+  if (im && it.title) { im.title = "Click to see full size"; im.addEventListener("click", () => { lb.classList.toggle("full"); }); }
   lb.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = LB.length < 2));
   [1, -1].forEach((k) => { const n = LB[(LBi + k + LB.length) % LB.length]; if (n.src) new Image().src = n.src; });
 }
@@ -888,6 +990,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.kind === "map") openLightbox(MAP_VIEW.items, MAP_VIEW.first[i]);
   if (b.dataset.kind === "app") openLightbox(APP_VIEW.items, APP_VIEW.first[i]);
   if (b.dataset.kind === "cat") openLightbox(CAT_PHOTOS, i);
+  if (b.dataset.kind === "hl") openLightbox(HL_VIEW.items, HL_VIEW.first[i]);
 });
 
 /* Tabs: one section at a time, and the address bar remembers which */
@@ -1136,7 +1239,7 @@ document.addEventListener("click", (e) => {
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "acadia-summit", "white-sands", "utah-sunset", "chile-lake",
+const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "white-sands", "utah-sunset", "chile-lake",
   "orcas-island", "desolation-2", "acadia-beach", "zion-subway", "chicken",
   "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "tar-pits", "chile-coast", "desolation", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);

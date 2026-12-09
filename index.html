@@ -81,7 +81,7 @@
       background: var(--storm);
       color: var(--sand);
       overflow: hidden;
-      min-height: min(52vh, 460px);
+      min-height: min(34vh, 300px);
       display: flex;
       align-items: flex-end;
     }
@@ -97,12 +97,12 @@
       width: 100%;
       max-width: var(--wrap);
       margin: 0 auto;
-      padding: 120px 32px 56px;
+      padding: 72px 32px 36px;
     }
     .band h1 {
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(3.8rem, 10vw, 7.2rem);
+      font-size: clamp(3.2rem, 8vw, 5.6rem);
       line-height: 1.15;
       margin: 0 0 12px;
     }
@@ -299,8 +299,8 @@
     @media (max-width: 820px) { .tiles, .hl-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .tiles, .hl-grid { grid-template-columns: 1fr; } }
     .tile { position: relative; display: block; padding: 0; border: 0; background: var(--shell); text-align: left; font: inherit; color: inherit; border-radius: 3px; overflow: hidden; }
-    .tile .zoom { aspect-ratio: 4 / 3; border-radius: 0; }
-    .tile .zoom img { object-fit: cover; object-position: top; }
+    .tile .zoom { aspect-ratio: 4 / 3; border-radius: 0; padding: 10px; }
+    .tile .zoom img { object-fit: contain; }
     .tile.wide { grid-column: span 2; }
     .tile.wide .zoom { position: absolute; inset: 0; aspect-ratio: auto; }
     @media (max-width: 820px) { .tile.wide .zoom { position: static; aspect-ratio: 8 / 3; } }
@@ -398,6 +398,10 @@
     .more-links summary { color: var(--kelp); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
     .more-links ul { list-style: none; margin: 10px 0 0; padding: 0; columns: 3 170px; column-gap: 18px; font-size: 0.95rem; }
     .more-links li { margin: 0 0 4px; break-inside: avoid; }
+
+    /* Full screen image */
+    .lb-img img:fullscreen { background: var(--ink); max-height: none; cursor: zoom-out; object-fit: contain; padding: 0; }
+    .lb-img img:-webkit-full-screen { background: var(--ink); max-height: none; object-fit: contain; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -606,7 +610,7 @@
 
     /* ---------- Small screens ---------- */
     @media (max-width: 820px) {
-      .band-inner { padding: 96px 22px 40px; }
+      .band-inner { padding: 64px 22px 28px; }
       .tabbar-inner, main, footer { padding-left: 22px; padding-right: 22px; }
       .about, .app, .dlg, .outreach, .field-list, .cat-photos { grid-template-columns: 1fr; gap: 28px; }
       .slide-grid { grid-template-columns: 1fr 1fr; }
@@ -633,7 +637,7 @@
   <svg class="topo" id="band-topo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="band-lines"></g></svg>
   <div class="band-inner">
     <h1>Natalie Tarbox</h1>
-    <p>GIS and conservation storyteller mapping the places people and wildlife share.</p>
+    <p>Conservation GIS and cartography</p>
   </div>
 </header>
 
@@ -641,9 +645,9 @@
   <div class="tabbar-inner">
     <div role="tablist" aria-label="Portfolio sections">
       <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
-      <button role="tab" id="tab-experience" aria-controls="panel-experience" data-tab="experience">Experience</button>
       <button role="tab" id="tab-apps" aria-controls="panel-apps" data-tab="apps">Web Apps</button>
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
+      <button role="tab" id="tab-experience" aria-controls="panel-experience" data-tab="experience">Experience</button>
       <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
@@ -662,9 +666,8 @@
       <div>
         <div class="sec-head"><h2>About</h2></div>
         <div class="prose">
-          <p>Welcome to my portfolio! I'm a GIS and conservation storyteller interested in how people come to care for the natural world and their communities, and how access to maps and spatial tools shapes those relationships. I'm currently a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, where I build accessible public maps and apps and manage the data the city depends on. Previously, I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, building web applications and outreach maps centered on environmental stewardship and community resilience.</p>
-          <p>I grew up in the Bay Area, California, and earned my B.A. in Environmental Studies with a minor in Spatial Science from UC Santa Barbara, where I explored GIS, field research, and environmental justice. My path took me to NASA's Jet Propulsion Laboratory, supporting water management in low-income agricultural communities and wildfire research for the U.S. Forest Service, and then to southern Chile, where I worked with Indigenous communities on place-based conservation rooted in cultural storytelling and community knowledge. Back home in Santa Barbara at Coal Oil Point Reserve, I spent three years leading programs that engaged local communities in protecting federally listed shorebirds.</p>
-          <p>Across all my work, I employ the belief that lasting conservation is equitable and community-driven, beginning with authentic relationships between people, wildlife, and the places we share.</p>
+          <p>I'm a GIS and conservation storyteller interested in how people come to care for the natural world, and how access to maps shapes that relationship. I'm a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, building accessible public maps and apps. Before that I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
+          <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. I believe lasting conservation is equitable and community-driven, and it starts with real relationships between people, wildlife and the places we share.</p>
         </div>
       </div>
     </div>
@@ -730,8 +733,7 @@
     <h3 class="group-label">Study abroad in Chile</h3>
     <div class="talk">
       <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
-      <p class="meta">Self-ethnographic pitch, 2023</p>
-      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience that much more special.</p>
+      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about Chilean cats!</p>
       <div class="slideshow">
         <img id="slide-img" src="images/cats/pitch-slide-1.jpg" alt="">
         <button class="lb-prev" type="button" aria-label="Previous slide"></button>
@@ -842,20 +844,20 @@ const MAPS = [
   { group: SV, title: "Tobacco Retailer Proximity to Schools and Parks", context: "City of Sunnyvale", year: "2026",
     images: ["images/maps/tobacco-all.jpg", "images/maps/tobacco-300.jpg", "images/maps/tobacco-500.jpg", "images/maps/tobacco-1000.jpg"],
     description: "A map series built to inform the city's tobacco retailer ordinance. It shows all 60 tobacco retailers alongside schools and parks, with 300, 500 and 1,000 foot buffers, citywide and in north and south detail views." },
-  { group: SV, title: "Grocery Store Access", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
-    description: "Maps the areas within reach of convenience stores, neighborhood markets and supermarkets to help the city prioritize where new grocery stores are needed." },
-  { group: SV, title: "Sunnyvale Parks and City Facilities", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
-    description: "A public outreach map of Sunnyvale's parks, libraries, community centers, Caltrain stations and other city facilities." },
   { group: SV, title: "Slurry Seal 2027", context: "City of Sunnyvale", year: "2026", images: ["images/maps/slurry-seal-a.jpg", "images/maps/slurry-seal-b.jpg"],
     description: "Maps of the streets and parking lots scheduled for slurry seal in 2027, made for public and internal outreach." },
 
+  { group: SV, title: "Sunnyvale Parks and City Facilities", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
+    description: "A public outreach map of Sunnyvale's parks, libraries, community centers, Caltrain stations and other city facilities." },
+  { group: SV, title: "Grocery Store Access", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
+    description: "Maps the areas within reach of convenience stores, neighborhood markets and supermarkets to help the city prioritize where new grocery stores are needed." },
   { group: NAS, title: "Salish Sea Coasts Outreach Map", context: "National Audubon Society, Washington Coasts Program", year: "2025", images: ["images/maps/salish-sea.jpg"],
     description: "An outreach-quality map of the Salish Sea for Audubon's Washington coasts program strategy and species handouts. It highlights key estuaries and Important Bird Areas, with an inset placing the region in the Pacific Flyway." },
-  { group: NAS, title: "Guana River System", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
-    description: "A reference map of the Guana River system and its waterbodies near Ponte Vedra Beach, Florida." },
   { group: NAS, title: "Constitution Marsh Audubon Center Planned Enhancements", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/constitution-marsh.jpg"],
     description: "A phased plan map for new accessible trails, an improved hillside viewing area and a new floating boardwalk at Constitution Marsh in New York." },
 
+  { group: NAS, title: "Guana River System", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
+    description: "A reference map of the Guana River system and its waterbodies near Ponte Vedra Beach, Florida." },
   { group: JPL, title: "Curry County: Satellite Data vs. the US Drought Monitor", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
     description: "Side-by-side maps of ECOSTRESS Evaporative Stress Index and US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
   { group: JPL, title: "Dairy Farms and Rangeland in Chaves County", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
@@ -877,8 +879,8 @@ const MAPS = [
 /* Highlights on the About tab: [tab, title] pairs, in the order shown */
 const HIGHLIGHTS = [
   ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
-  ["app", "City of Sunnyvale GIS Open Data Hub"], ["map", "Tobacco Retailer Proximity to Schools and Parks"],
-  ["map", "Salish Sea Coasts Outreach Map"], ["fire", "Wildfire maps from NASA JPL"]
+  ["map", "Salish Sea Coasts Outreach Map"], ["app", "City of Sunnyvale GIS Open Data Hub"],
+  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire maps from NASA JPL"]
 ];
 const FIRE_MAPS = ["Hermit's Peak / Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire: Land Surface Temperature and Vegetation",
   "Mangum Fire: Evapotranspiration and Burn Severity", "The Warm Fire Burn Scar"];
@@ -908,7 +910,7 @@ function tile(x, i, kind, cls = "") {
   return `<button class="tile ${x.images.length ? "" : "no-pic"} ${cls}" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(x.title)}">
     ${pic}
     <span class="tile-hover"><span class="tile-cat">${metaLine(x)}</span><span class="tile-title">${esc(x.title)}</span></span>
-    ${x.images.length > 1 ? `<span class="more">${x.images.length} maps</span>` : live(x) ? `<span class="more">Live map</span>` : ""}
+    ${x.images.length > 1 ? `<span class="more">${x.images.length} maps</span>` : ""}
   </button>`;
 }
 document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => tile(m, i, "map"), "tiles");
@@ -938,7 +940,7 @@ const HL = HIGHLIGHTS.map(([k, t]) => {
 });
 const HL_VIEW = { items: [], first: [] };
 HL.forEach((x) => { HL_VIEW.first.push(HL_VIEW.items.length); HL_VIEW.items.push(...captioned(x.parts || [x]).items); });
-const HL_WIDE = [0, 6];
+const HL_WIDE = [];
 document.getElementById("highlight-grid").innerHTML = HL.map((x, i) => tile(x, i, "hl", HL_WIDE.includes(i) ? "wide" : "")).join("");
 
 /* Cats */
@@ -968,9 +970,14 @@ function lbRender() {
     : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
   document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}
     ${it.link ? `<a class="go" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}${it.more || ""}
-    ${it.src ? `<p class="meta lb-hint">Click the image to zoom in to full size.</p>` : ""}` : "";
+    ${it.src ? `<p class="meta lb-hint">Click the image to see it full screen.</p>` : ""}` : "";
   const im = document.querySelector("#lb-img img");
-  if (im && page) im.addEventListener("click", () => lb.classList.toggle("full"));
+  if (im && page) im.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (im.requestFullscreen) im.requestFullscreen().catch(() => lb.classList.toggle("full"));
+    else if (im.webkitRequestFullscreen) im.webkitRequestFullscreen();
+    else lb.classList.toggle("full");
+  });
   document.getElementById("lb-count").textContent = LB.length > 1 ? `${LBi + 1} / ${LB.length}` : "";
   lb.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = LB.length < 2));
   lb.scrollTop = 0;

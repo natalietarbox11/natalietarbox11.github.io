@@ -414,6 +414,7 @@
     #panel-about .about { grid-template-columns: minmax(200px, 300px) 1fr; }
     #panel-about .sec-head { margin-bottom: 12px; }
     main { padding-top: 32px; }
+    #app-list .tile .zoom { aspect-ratio: 16 / 10; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -794,13 +795,13 @@ const SV = "City of Sunnyvale", NAS = "National Audubon Society", JPL = "NASA Je
 
 const APPS = [
   { group: SV, title: "City of Sunnyvale GIS Open Data Hub", context: "City of Sunnyvale", year: "2026",
-    link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: [],
+    link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
     description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
   { group: SV, title: "Zoning Map", context: "City of Sunnyvale, Community Development", year: "2026",
-    link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: [],
+    link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: ["images/apps/zoning.jpg"],
     description: "Rebuilt the city's public Zoning map in ArcGIS Online with an ADA-compliant interface." },
   { group: SV, title: "General Plan Map", context: "City of Sunnyvale, Community Development", year: "2026",
-    link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: [],
+    link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: ["images/apps/general-plan.jpg"],
     description: "Rebuilt the city's public General Plan map in ArcGIS Online with an ADA-compliant interface." },
 
   { group: NAS, title: "Interactive Centers Mapping", context: "National Audubon Society", year: "2025 – 2026",
@@ -847,8 +848,11 @@ const APPS = [
   { group: NAS, title: "Climate Watch", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
     description: "Updated the 2025 dataset for Audubon's Climate Watch community science program and managed its data reviewer dashboard and app." },
+  { group: NAS, title: "California Tricolored Blackbird Dashboard", context: "National Audubon Society", year: "2026",
+    link: "", images: ["images/apps/trbl-dashboard.jpg"],
+    description: "Built an internal dashboard to track colony trends and statistics for a threatened bird found only in California, supporting Audubon's work with landowners in the Central Valley. This is an internal tool, so the view here leaves out the colony map and observer details." },
   { group: NAS, title: "Enterprise GIS Newsletter", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: [],
+    link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: ["images/apps/gis-newsletter.jpg"],
     description: "Wrote and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." }
 ];
 

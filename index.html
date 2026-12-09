@@ -81,7 +81,7 @@
       background: var(--storm);
       color: var(--sand);
       overflow: hidden;
-      min-height: min(34vh, 300px);
+      min-height: 0;
       display: flex;
       align-items: flex-end;
     }
@@ -97,12 +97,12 @@
       width: 100%;
       max-width: var(--wrap);
       margin: 0 auto;
-      padding: 72px 32px 36px;
+      padding: 40px 32px 26px;
     }
     .band h1 {
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(3.2rem, 8vw, 5.6rem);
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
       line-height: 1.15;
       margin: 0 0 12px;
     }
@@ -295,11 +295,11 @@
     @media (prefers-reduced-motion: reduce) { .zoom img { transition: none; } }
 
     /* Project tiles: picture only, title on hover */
-    .tiles, .hl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 820px) { .tiles, .hl-grid { grid-template-columns: 1fr 1fr; } }
+    .tiles, .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .tiles, .hl-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
     @media (max-width: 520px) { .tiles, .hl-grid { grid-template-columns: 1fr; } }
     .tile { position: relative; display: block; padding: 0; border: 0; background: var(--shell); text-align: left; font: inherit; color: inherit; border-radius: 3px; overflow: hidden; }
-    .tile .zoom { aspect-ratio: 4 / 3; border-radius: 0; padding: 10px; }
+    .tile .zoom { aspect-ratio: 4 / 3; border-radius: 0; padding: 6px; }
     .tile .zoom img { object-fit: contain; }
     .tile.wide { grid-column: span 2; }
     .tile.wide .zoom { position: absolute; inset: 0; aspect-ratio: auto; }
@@ -402,6 +402,18 @@
     /* Full screen image */
     .lb-img img:fullscreen { background: var(--ink); max-height: none; cursor: zoom-out; object-fit: contain; padding: 0; }
     .lb-img img:-webkit-full-screen { background: var(--ink); max-height: none; object-fit: contain; }
+
+    .lb-cap .go-top { display: inline-block; margin: 0 0 14px; padding: 8px 16px; border: 1px solid var(--kelp); border-radius: 999px; text-decoration: none; }
+    .lb-cap .go-top:hover { background: var(--shell); }
+    .lb-cap .more-links { margin: 0 0 16px; }
+    /* About fits on one screen */
+    main { padding-top: 40px; }
+    #panel-about .about { gap: 44px; align-items: center; }
+    #panel-about .sec-head h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
+    #panel-about .prose p { font-size: 1.08rem; line-height: 1.6; margin-bottom: 0.9em; }
+    #panel-about .about { grid-template-columns: minmax(200px, 300px) 1fr; }
+    #panel-about .sec-head { margin-bottom: 12px; }
+    main { padding-top: 32px; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -904,7 +916,7 @@ function grouped(list, render, wrapClass) {
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}" alt="${esc(alt)}" loading="lazy"></span>`;
 const moreList = (x) => `<details class="more-links"><summary>See all ${x.moreLinks.length} center maps</summary>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
-const live = (x) => x.link && !x.noEmbed;
+const live = () => false;
 function tile(x, i, kind, cls = "") {
   const pic = x.images.length ? zoomImg(x.images[0], x.title) : `<span class="zoom">${placeholder("")}</span>`;
   return `<button class="tile ${x.images.length ? "" : "no-pic"} ${cls}" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(x.title)}">
@@ -923,7 +935,7 @@ function captioned(list) {
   list.forEach((x) => {
     first.push(items.length);
     const base = { title: x.title, meta: [x.context, x.year].filter(Boolean).join(", "), desc: x.description,
-      link: x.link, linkText: x.link ? (x.linkText || "Open in a new tab") : "", more: x.moreLinks ? moreList(x) : "" };
+      link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "" };
     if (live(x)) items.push({ ...base, embed: x.link, linkText: "Open in a new tab" });
     else (x.images.length ? x.images : [null]).forEach((src, n) => items.push({ ...base, src, sheet: x.images.length > 1 ? `Map ${n + 1} of ${x.images.length}` : "" }));
   });
@@ -968,8 +980,8 @@ function lbRender() {
   document.getElementById("lb-img").innerHTML = it.embed
     ? `<iframe src="${esc(it.embed)}" title="${esc(it.title)}" loading="lazy" allow="geolocation; fullscreen" allowfullscreen></iframe>`
     : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
-  document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}
-    ${it.link ? `<a class="go" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}${it.more || ""}
+  document.getElementById("lb-cap").innerHTML = page ? `${it.link ? `<a class="go go-top" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}${it.more || ""}
+    ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}
     ${it.src ? `<p class="meta lb-hint">Click the image to see it full screen.</p>` : ""}` : "";
   const im = document.querySelector("#lb-img img");
   if (im && page) im.addEventListener("click", () => {

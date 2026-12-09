@@ -1065,7 +1065,10 @@ document.addEventListener("click", (e) => {
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["sequoia-sunset", "the-wave", "arches", "maine", "sequoia-lake", "zion-subway", "zion-camp", "desolation", "oregon-coast", "chicken", "road-trip", "cat-friend"]
+const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "maine", "white-sands", "utah-sunset", "chile-lake",
+  "sequoia-lake", "orcas-island", "desolation-2", "acadia-beach", "ghost-ranch", "zion-subway", "chicken",
+  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "zion-camp", "tar-pits", "chile-coast", "desolation",
+  "oregon-coast", "acadia-tent", "road-trip", "cat-friend"]
   .map((n) => `images/offclock/${n}.jpg`);
 document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p, n) =>
   `<button type="button" data-kind="offclock" data-n="${n}" aria-label="See photo ${n + 1} larger"><img src="${thumb(p)}" alt="" loading="lazy"></button>`).join("");

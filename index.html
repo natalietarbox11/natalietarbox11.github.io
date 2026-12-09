@@ -299,12 +299,15 @@
     .dlg-img video + img, .dlg-img img + video { margin-top: 10px; }
     .offclock { margin-top: 96px; }
     .offclock-grid { columns: 4 180px; column-gap: 12px; }
-    .offclock-grid button { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: none; break-inside: avoid; border-radius: 3px; overflow: hidden; }
+    .offclock-grid figure { display: block; width: 100%; margin: 0 0 12px; padding: 0; break-inside: avoid; border-radius: 3px; overflow: hidden; }
     .offclock-grid img { width: 100%; display: block; transition: transform .4s ease; }
-    .offclock-grid button:hover img, .offclock-grid button:focus-visible img { transform: scale(1.03); }
+    .offclock-grid figure:hover img { transform: scale(1.03); }
     .cat-throwback { margin: -40px 0 64px; max-width: 420px; }
     .cat-throwback button { padding: 0; border: 0; background: none; border-radius: 3px; overflow: hidden; display: block; width: 100%; }
     .cat-throwback img { width: 100%; display: block; }
+    .cat-photos { grid-template-columns: repeat(3, 1fr); }
+    .cat-photos > * { aspect-ratio: 3 / 4; }
+    .cat-intro p { max-width: 62ch; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -563,7 +566,7 @@
     <div class="about">
       <div class="portrait">
         <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
-        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling on a bluff above the ocean">
+        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling at a campsite in Zion">
       </div>
       <div>
         <div class="sec-head"><h2>About</h2></div>
@@ -620,11 +623,14 @@
   <!-- ================= CATS ================= -->
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
-    <p class="lede">Meet Frank and Winnie.</p>
+    <div class="cat-intro">
+      <p class="lede">Meet Frank and Winnie, the two most important members of my household. Winnie is the fluffy white one and Frank is the brown tabby, and between the two of them there is always someone to curl up next to after a long day of mapping.</p>
+      <p>They're family to me, and I love them very much. So of course they get their own tab.</p>
+    </div>
     <div class="cat-photos">
-      <!-- Swap each placeholder for: <img src="images/cats/your-photo.jpg" alt="Describe the photo"> -->
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Frank photo coming soon</span></div>
-      <div class="ph"><svg class="topo"><use href="#topo"/></svg><span>Winnie photo coming soon</span></div>
+      <img src="images/cats/winnie.jpg" alt="Winnie, a fluffy white cat, lying belly up on a pink blanket" loading="lazy">
+      <img src="images/cats/frank-and-winnie.jpg" alt="Frank and Winnie lounging together on a bed" loading="lazy">
+      <img src="images/cats/frank.jpg" alt="Frank, a brown tabby, sunbathing with a banana toy" loading="lazy">
     </div>
     <div class="cat-throwback"><button type="button" data-kind="throwback" aria-label="See the throwback photo larger"><img src="images/cats/thumbs/throwback.jpg" alt="Natalie as a kid with a tabby cat" loading="lazy"></button></div>
     <div class="talk">
@@ -858,7 +864,7 @@ const STORIES = [
     text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built 24 interactive trail maps for Audubon Centers and Sanctuaries, trained staff to collect trail data in ArcGIS Field Maps, wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and built an onboarding deck for new Dangermond Fellows.", images: ["images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-shorebirds.mp4", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
@@ -1065,17 +1071,13 @@ document.addEventListener("click", (e) => {
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "maine", "white-sands", "utah-sunset", "chile-lake",
+const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "acadia-summit", "white-sands", "utah-sunset", "chile-lake",
   "sequoia-lake", "orcas-island", "desolation-2", "acadia-beach", "ghost-ranch", "zion-subway", "chicken",
-  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "zion-camp", "tar-pits", "chile-coast", "desolation",
+  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "tar-pits", "chile-coast", "desolation",
   "oregon-coast", "acadia-tent", "road-trip", "cat-friend"]
   .map((n) => `images/offclock/${n}.jpg`);
-document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p, n) =>
-  `<button type="button" data-kind="offclock" data-n="${n}" aria-label="See photo ${n + 1} larger"><img src="${thumb(p)}" alt="" loading="lazy"></button>`).join("");
-document.addEventListener("click", (e) => {
-  const b = e.target.closest('[data-kind="offclock"]');
-  if (b) openDetail({ title: "Off the clock", images: OFF_CLOCK }, +b.dataset.n);
-});
+document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p) =>
+  `<figure><img src="${thumb(p)}" alt="" loading="lazy"></figure>`).join("");
 
 
 /* Header waves: the contour lines rise and fall like swells rolling to shore */

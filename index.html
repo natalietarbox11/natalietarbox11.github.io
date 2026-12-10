@@ -285,7 +285,7 @@
     .slides .ph, .slides iframe { width: 100%; height: 100%; border: 0; }
 
     /* Groups by organization */
-    .group-label { font: 600 0.95rem var(--sans); letter-spacing: 0.02em; color: var(--kelp); margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--dune); display: inline-block; }
+    .group-label { font: 600 0.95rem var(--sans); letter-spacing: 0.02em; color: var(--kelp); margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--storm); display: inline-block; }
     .group-label:first-child { margin-top: 0; }
 
     /* One hover for every clickable picture: a small zoom */
@@ -425,6 +425,24 @@
     /* About photo: whole picture, same hover as the gallery */
     #panel-about .portrait { aspect-ratio: auto; padding: 0; border: 0; background: none; display: block; width: 100%; }
     #panel-about .portrait img { height: auto; }
+
+    /* Hover: just the title, centered, on a darker wash */
+    .tile-hover { justify-content: center; align-items: center; text-align: center; padding: 24px; background: rgba(31, 42, 49, 0.78); }
+    @media (hover: none) { .tile-hover { background: rgba(31, 42, 49, 0.62); } }
+    .tile-title { font-size: 1.45rem; }
+
+    /* Slideshow */
+    .ss { position: relative; width: 100%; }
+    .ss img { display: block; width: 100%; height: auto; }
+    .lb-img .ss img { max-height: 78vh; width: auto; max-width: 100%; margin: 0 auto; }
+    .ss-prev, .ss-next { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: rgba(245, 241, 232, 0.94); padding: 0; z-index: 2; }
+    .ss-prev { left: 14px; } .ss-next { right: 14px; }
+    .ss-prev::before, .ss-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
+    .ss-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
+    .ss-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
+    .ss-prev:hover, .ss-next:hover { background: var(--shell); border-color: var(--dune); }
+    .ss-count { position: absolute; right: 14px; bottom: 12px; background: rgba(245, 241, 232, 0.94); color: var(--storm); font-size: 0.9rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
+    .slideshow { border: 1px solid var(--line); }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -681,13 +699,13 @@
 
   <!-- ================= ABOUT ================= -->
   <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="-1">
+    <div class="sec-head"><h2>About</h2></div>
     <div class="about">
       <button class="portrait" type="button" data-kind="portrait" aria-label="See the photo larger"><span class="zoom">
         <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
         <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling at a campsite in Zion"></span>
       </button>
       <div>
-        <div class="sec-head"><h2>About</h2></div>
         <div class="prose">
           <p>I'm a GIS and conservation storyteller interested in how people come to care for the natural world, and how access to maps shapes that relationship. I'm a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, building accessible public maps and apps. Before that I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
           <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. I believe lasting conservation is equitable and community-driven, and it starts with real relationships between people, wildlife and the places we share.</p>
@@ -756,12 +774,8 @@
     <h3 class="group-label">Study abroad in Chile</h3>
     <div class="talk">
       <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
-      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about Chilean cats!</p>
-      <div class="slideshow">
-        <img id="slide-img" src="images/cats/pitch-slide-1.jpg" alt="">
-        <button class="lb-prev" type="button" aria-label="Previous slide"></button>
-        <button class="lb-next" type="button" aria-label="Next slide"></button>
-      </div>
+      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about them!</p>
+      <div class="slideshow" id="cat-slides"></div>
     </div>
   </section>
 
@@ -940,7 +954,7 @@ function tile(x, i, kind, cls = "") {
   const pic = x.images.length ? zoomImg(x.images[0], x.title) : `<span class="zoom">${placeholder("")}</span>`;
   return `<button class="tile ${x.images.length ? "" : "no-pic"} ${cls}" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(x.title)}">
     ${pic}
-    <span class="tile-hover"><span class="tile-cat">${metaLine(x)}</span><span class="tile-title">${esc(x.title)}</span></span>
+    <span class="tile-hover"><span class="tile-title">${esc(x.title)}</span></span>
     ${x.images.length > 1 ? `<span class="more">${x.images.length} maps</span>` : ""}
   </button>`;
 }
@@ -957,7 +971,7 @@ function captioned(list) {
       tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "" };
     if (live(x)) items.push({ ...base, embed: x.link, linkText: "Open in a new tab" });
     else if (x.video) items.push({ ...base, src: x.images[0], video: x.video });
-    else (x.images.length ? x.images : [null]).forEach((src, n) => items.push({ ...base, src, sheet: x.images.length > 1 ? `Map ${n + 1} of ${x.images.length}` : "" }));
+    else items.push({ ...base, src: x.images[0] || null, images: x.images });
   });
   return { items, first };
 }
@@ -975,19 +989,32 @@ HL.forEach((x) => { HL_VIEW.first.push(HL_VIEW.items.length); HL_VIEW.items.push
 const HL_WIDE = [];
 document.getElementById("highlight-grid").innerHTML = HL.map((x, i) => tile(x, i, "hl", HL_WIDE.includes(i) ? "wide" : "")).join("");
 
+/* Slideshow: one picture at a time with arrows on the picture. Used for the cat slides and multi-map projects. */
+function slideshow(srcs, alt) {
+  return `<div class="ss" data-n="0" data-slides="${esc(JSON.stringify(srcs))}">
+    <img src="${esc(srcs[0])}" alt="${esc(alt)}">
+    <button class="ss-prev" type="button" aria-label="Previous"></button>
+    <button class="ss-next" type="button" aria-label="Next"></button>
+    <span class="ss-count">1 / ${srcs.length}</span></div>`;
+}
+function ssGo(box, k) {
+  const srcs = JSON.parse(box.dataset.slides), n = (+box.dataset.n + k + srcs.length) % srcs.length;
+  box.dataset.n = n;
+  box.querySelector("img").src = srcs[n];
+  box.querySelector(".ss-count").textContent = `${n + 1} / ${srcs.length}`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".ss-prev, .ss-next");
+  if (!b) return;
+  e.stopPropagation();
+  ssGo(b.closest(".ss"), b.classList.contains("ss-next") ? 1 : -1);
+});
+const preload = (srcs) => srcs.forEach((s) => { new Image().src = s; });
+
 /* Cats */
 const CAT_PHOTOS = ["images/cats/winnie.jpg", "images/cats/frank-and-winnie.jpg", "images/cats/frank.jpg"];
-let slideAt = 0;
-const slideImg = document.getElementById("slide-img");
-function showSlide(n) {
-  slideAt = (n + CAT_SLIDES.length) % CAT_SLIDES.length;
-  slideImg.src = CAT_SLIDES[slideAt];
-  slideImg.alt = `Slide ${slideAt + 1} of Intercultural Lessons From Chilean Cats`;
-  new Image().src = CAT_SLIDES[(slideAt + 1) % CAT_SLIDES.length];
-}
-document.querySelector(".slideshow .lb-prev").addEventListener("click", () => showSlide(slideAt - 1));
-document.querySelector(".slideshow .lb-next").addEventListener("click", () => showSlide(slideAt + 1));
-showSlide(0);
+document.getElementById("cat-slides").innerHTML = slideshow(CAT_SLIDES, "A slide from Intercultural Lessons From Chilean Cats");
+preload(CAT_SLIDES);
 
 /* The viewer. Photos open on their own. Projects open as a full page: title, the map or live app, then the words. */
 const lb = document.getElementById("lightbox");
@@ -996,11 +1023,12 @@ function lbRender() {
   const it = LB[LBi], page = !!it.title;
   lb.classList.toggle("bare", !page);
   lb.classList.remove("full");
-  document.getElementById("lb-head").innerHTML = page ? `<p class="lb-cat">${esc(it.meta || "")}</p><h3>${esc(it.title)}</h3>${it.sheet ? `<p class="meta">${esc(it.sheet)}</p>` : ""}
+  document.getElementById("lb-head").innerHTML = page ? `<p class="lb-cat">${esc(it.meta || "")}</p><h3>${esc(it.title)}</h3>
     ${it.link ? `<a class="go go-top" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}` : "";
   document.getElementById("lb-img").innerHTML = it.embed
     ? `<iframe src="${esc(it.embed)}" title="${esc(it.title)}" loading="lazy" allow="geolocation; fullscreen" allowfullscreen></iframe>`
     : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" autoplay muted loop playsinline></video>`
+    : it.images && it.images.length > 1 ? slideshow(it.images, it.title)
     : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
   document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${it.more || ""}
     ${it.tools ? `<p class="lb-tools"><strong>Tools:</strong> ${esc(it.tools)}</p>` : ""}
@@ -1017,6 +1045,7 @@ function lbRender() {
   document.getElementById("lb-count").textContent = LB.length > 1 ? `${LBi + 1} / ${LB.length}` : "";
   lb.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = LB.length < 2));
   lb.scrollTop = 0;
+  if (it.images && it.images.length > 1) preload(it.images);
   [1, -1].forEach((k) => { const n = LB[(LBi + k + LB.length) % LB.length]; if (n.src) new Image().src = n.src; });
 }
 function openLightbox(items, i = 0) {

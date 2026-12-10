@@ -444,6 +444,10 @@
     .ss-count { position: absolute; right: 14px; bottom: 12px; background: rgba(245, 241, 232, 0.94); color: var(--storm); font-size: 0.9rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
     .slideshow { border: 1px solid var(--line); }
 
+    /* The tabs name each section, so the big headings inside them are hidden */
+    main .sec-head { display: none; }
+    .offclock-sub { margin: 0 0 24px; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -686,10 +690,12 @@
   <div class="tabbar-inner">
     <div role="tablist" aria-label="Portfolio sections">
       <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
+      <button role="tab" id="tab-highlights" aria-controls="panel-highlights" data-tab="highlights">Highlights</button>
       <button role="tab" id="tab-apps" aria-controls="panel-apps" data-tab="apps">Web Apps</button>
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
       <button role="tab" id="tab-experience" aria-controls="panel-experience" data-tab="experience">Experience</button>
       <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
+      <button role="tab" id="tab-offclock" aria-controls="panel-offclock" data-tab="offclock">Off the Clock</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
   </div>
@@ -712,16 +718,17 @@
         </div>
       </div>
     </div>
-    <section class="highlights" aria-labelledby="hl-title">
-      <div class="sec-head"><h2 id="hl-title">Highlights</h2></div>
-      <div class="hl-grid" id="highlight-grid"></div>
-    </section>
+  </section>
 
-    <section class="offclock" aria-labelledby="offclock-title">
-      <div class="sec-head"><h2 id="offclock-title">Off the clock</h2></div>
-      <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
-      <div class="offclock-grid" id="offclock-grid"></div>
-    </section>
+  <!-- ================= HIGHLIGHTS ================= -->
+  <section role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="-1" hidden>
+    <div class="hl-grid" id="highlight-grid"></div>
+  </section>
+
+  <!-- ================= OFF THE CLOCK ================= -->
+  <section role="tabpanel" id="panel-offclock" aria-labelledby="tab-offclock" tabindex="-1" hidden>
+    <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
+    <div class="offclock-grid" id="offclock-grid"></div>
   </section>
 
 

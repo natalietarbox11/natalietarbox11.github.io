@@ -505,9 +505,14 @@
     }
     @media (max-width: 600px) { [role="tablist"] [role="tab"]:first-child { margin-left: 0; } }
 
-    .offclock-grid button { overflow: hidden; border-radius: 3px; }
-    .offclock-grid .zoom { height: 100%; }
-    .offclock-grid .zoom img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Every link is the squiggle purple */
+    a, .tab-intro a, .tab-link, .stop-more a, .prose a, .more-links a, .lb-cap a { color: #8f6c9c; text-decoration-color: #8f6c9c; }
+    .more-links summary { color: #8f6c9c; text-decoration-color: #8f6c9c; }
+    .lb-head .go-top, .lb-cap .go-top { color: #8f6c9c; border-color: #8f6c9c; }
+    footer nav a { color: #8f6c9c; }
+    .story-text a { color: #8f6c9c; text-decoration: underline; text-underline-offset: 3px; }
+    .band p .band-link { color: #cdb8d6; text-decoration: underline; text-decoration-color: #8f6c9c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -744,7 +749,7 @@
   <svg class="topo" id="band-topo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="band-lines"></g></svg>
   <div class="band-inner">
     <h1>Natalie Tarbox</h1>
-    <p>Conservation GIS and cartography</p>
+    <p>Conservation GIS and <a class="band-link" href="#cartography">cartography</a></p>
   </div>
 </header>
 
@@ -774,7 +779,7 @@
       </button>
       <div>
         <div class="prose">
-          <p>Welcome to my website! I'm a GIS and conservation storyteller interested in what compels people to care for the natural world and their communities, and how access to maps and GIS resources shapes those relationships. As a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, I build accessible public maps and apps. Previously, I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
+          <p>Welcome to my website! I'm a GIS and conservation storyteller interested in what compels people to care for the natural world and their communities, and how access to maps and GIS resources shapes those relationships. As a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, I build accessible public maps and apps. Previously, I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making <a href="#apps">web apps</a> and outreach maps for bird conservation and community science.</p>
           <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way, I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. Across all my work, I strive to build equitable and community-driven GIS resources for conservation. I do my best storytelling when starting with relationships built on trust between people, wildlife, and the places we share.</p>
         </div>
       </div>
@@ -1182,10 +1187,10 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. Also teach and mentor five GIS interns.",
+    text: "Building accessible public maps and <a href=\"#apps\">web apps</a> and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. Also teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-team.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
+    text: "Building conservation GIS <a href=\"#apps\">web apps</a> and outreach maps that connect people with birds, public nature centers, and community science initiatives. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-team.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
@@ -1395,22 +1400,34 @@ buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 /* Off the clock photo strip */
 const OFF_CLOCK = ["yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);
-/* Off the Clock: the first row keeps the order above, each next photo goes in the shortest column,
-   then the last photo in each column is trimmed a little so all the bottoms line up */
+/* Off the Clock: whole photos, never cropped. The first row keeps the order above, and the rest
+   are spread across the columns in whatever way leaves the bottoms most even. */
 function layoutOffClock() {
   const box = document.getElementById("offclock-grid");
   const n = innerWidth < 520 ? 2 : innerWidth < 820 ? 3 : 4;
   const colW = ((box.clientWidth || 1176) - 12 * (n - 1)) / n, gap = 12 / colW;
   const ratio = (p) => { const s = IMG_SIZES[thumb(p)]; return s ? s[1] / s[0] : 1.33; };
-  const cols = Array.from({ length: n }, () => ({ items: [], h: 0 }));
-  OFF_CLOCK.forEach((p, i) => {
-    const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
-    c.items.push({ p, i, r: ratio(p) }); c.h += ratio(p) + (c.items.length > 1 ? gap : 0);
-  });
-  const target = cols.reduce((t, c) => t + c.h, 0) / n;
-  cols.forEach((c) => { const last = c.items[c.items.length - 1]; last.r = Math.max(0.6, last.r + target - c.h); });
-  box.innerHTML = cols.map((c) => `<div class="oc-col">${c.items.map(({ p, i, r }) =>
-    `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger" style="aspect-ratio: 1 / ${r.toFixed(4)}"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy"></span></button>`).join("")}</div>`).join("");
+  const items = OFF_CLOCK.map((p, i) => ({ p, i, r: ratio(p) }));
+  const first = items.slice(0, n), rest = items.slice(n);
+  let best = null, bestSpread = Infinity;
+  const total = Math.pow(n, rest.length);
+  for (let code = 0; code < total; code++) {
+    const h = first.map((it) => it.r);
+    let c = code;
+    for (const it of rest) { const k = c % n; c = (c - k) / n; h[k] += gap + it.r; }
+    const spread = Math.max(...h) - Math.min(...h);
+    if (spread < bestSpread - 1e-9) { bestSpread = spread; best = code; }
+  }
+  const cols = first.map((it) => [it]);
+  let c = best;
+  for (const it of rest) { const k = c % n; c = (c - k) / n; cols[k].push(it); }
+  /* Put the longest columns in the middle and the shortest on the outside, so the bottom edge reads as balanced */
+  const height = (col) => col.reduce((t, it, j) => t + it.r + (j ? gap : 0), 0);
+  const sorted = cols.slice().sort((x, y) => height(x) - height(y));
+  const order = n === 4 ? [0, 3, 2, 1] : n === 3 ? [0, 2, 1] : [0, 1];
+  order.forEach((k, pos) => { cols[pos] = sorted[k]; });
+  box.innerHTML = cols.map((col) => `<div class="oc-col">${col.map(({ p, i }) =>
+    `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`).join("")}</div>`).join("");
 }
 layoutOffClock();
 addEventListener("resize", layoutOffClock);

@@ -466,6 +466,10 @@
     .tab-intro a { color: inherit; text-decoration-color: var(--dune); text-underline-offset: 3px; }
     .tab-intro a { color: #8f6c9c; text-decoration-color: #8f6c9c; }
 
+    /* Project pages: text runs the full width */
+    .lb-head, .lb-cap { max-width: none; }
+    .lb-head h3 { max-width: none; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -799,11 +803,7 @@
       <button type="button" data-kind="cat" data-i="2" aria-label="See Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank.jpg" alt="Franklin, a brown tabby, sunbathing with a banana toy" loading="lazy"></span></button>
     </div>
     <h3 class="group-label">Study abroad in Chile</h3>
-    <div class="talk">
-      <h3>Intercultural Lessons From Chilean Cats: Tails of Affection</h3>
-      <p>I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about them!</p>
-      <div class="slideshow" id="cat-slides"></div>
-    </div>
+    <div class="tiles" id="cat-talk"></div>
   </section>
 
 </main>
@@ -979,7 +979,7 @@ function tile(x, i, kind, cls = "") {
   return `<button class="tile ${x.images.length ? "" : "no-pic"} ${cls}" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(x.title)}">
     ${pic}
     <span class="tile-hover"><span class="tile-title">${esc(x.title)}</span></span>
-    ${x.images.length > 1 ? `<span class="more">${x.images.length} maps</span>` : ""}
+    ${x.images.length > 1 ? `<span class="more">${x.images.length} ${x.unit || "maps"}</span>` : ""}
   </button>`;
 }
 document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => tile(m, i, "map"), "tiles");
@@ -1005,11 +1005,12 @@ const MAP_VIEW = captioned(MAPS), APP_VIEW = captioned(APPS);
 const byTitle = (list, t) => list.find((x) => x.title === t);
 const HL = HIGHLIGHTS.map(([k, t]) => {
   if (k === "fire") { const ms = FIRE_MAPS.map((f) => byTitle(MAPS, f));
-    return { group: JPL, title: t, context: JPL, year: "2023 – 2024", images: ms.flatMap((m) => m.images), parts: ms }; }
+    return { group: JPL, title: t, context: JPL, year: "2023 – 2024", images: ms.flatMap((m) => m.images), tools: "QGIS, RStudio",
+      description: "Five wildfire maps from my remote sensing research at NASA JPL, covering New Mexico's Hermit's Peak and Calf Canyon Fire and Arizona's Mangum and Warm fires. Each map's full description is on the Cartography tab." }; }
   return byTitle(k === "app" ? APPS : MAPS, t);
 });
 const HL_VIEW = { items: [], first: [] };
-HL.forEach((x) => { HL_VIEW.first.push(HL_VIEW.items.length); HL_VIEW.items.push(...captioned(x.parts || [x]).items); });
+HL.forEach((x) => { HL_VIEW.first.push(HL_VIEW.items.length); HL_VIEW.items.push(...captioned([x]).items); });
 const HL_WIDE = [];
 document.getElementById("highlight-grid").innerHTML = grouped(HL, (x, i) => tile(x, i, "hl"), "tiles");
 
@@ -1037,8 +1038,9 @@ const preload = (srcs) => srcs.forEach((s) => { new Image().src = s; });
 
 /* Cats */
 const CAT_PHOTOS = ["images/cats/winnie.jpg", "images/cats/frank-and-winnie.jpg", "images/cats/frank.jpg"];
-document.getElementById("cat-slides").innerHTML = slideshow(CAT_SLIDES, "A slide from Intercultural Lessons From Chilean Cats");
-preload(CAT_SLIDES);
+const CAT_TALK = { title: "Intercultural Lessons from Chilean Cats", unit: "slides", images: CAT_SLIDES,
+  description: "I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about them!" };
+document.getElementById("cat-talk").innerHTML = tile(CAT_TALK, 0, "talk");
 
 /* The viewer. Photos open on their own. Projects open as a full page: title, the map or live app, then the words. */
 const lb = document.getElementById("lightbox");
@@ -1082,17 +1084,23 @@ lb.querySelector(".lb-next").addEventListener("click", () => lbStep(1));
 lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
 lb.addEventListener("close", () => { document.body.style.overflow = ""; document.getElementById("lb-img").innerHTML = ""; });
 lb.addEventListener("click", (e) => { if (lb.classList.contains("bare") && (e.target === lb || e.target.matches(".lb-page, .lb-img"))) lb.close(); });
-lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") lbStep(-1); if (e.key === "ArrowRight") lbStep(1); });
+lb.addEventListener("keydown", (e) => {
+  const k = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+  if (!k) return;
+  const ss = lb.querySelector("#lb-img .ss");
+  if (LB.length > 1) lbStep(k); else if (ss) ssGo(ss, k);
+});
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-kind]");
   if (!b) return;
   const i = +b.dataset.i;
-  if (b.dataset.kind === "map") openLightbox(MAP_VIEW.items, MAP_VIEW.first[i]);
-  if (b.dataset.kind === "app") openLightbox(APP_VIEW.items, APP_VIEW.first[i]);
+  if (b.dataset.kind === "map") openLightbox([MAP_VIEW.items[MAP_VIEW.first[i]]]);
+  if (b.dataset.kind === "app") openLightbox([APP_VIEW.items[APP_VIEW.first[i]]]);
   if (b.dataset.kind === "cat") openLightbox(CAT_PHOTOS, i);
   if (b.dataset.kind === "portrait") openLightbox(["images/about/portrait.jpg"]);
-  if (b.dataset.kind === "hl") openLightbox(HL_VIEW.items, HL_VIEW.first[i]);
+  if (b.dataset.kind === "hl") openLightbox([HL_VIEW.items[HL_VIEW.first[i]]]);
+  if (b.dataset.kind === "talk") openLightbox(captioned([CAT_TALK]).items);
 });
 
 /* Tabs: one section at a time, and the address bar remembers which */

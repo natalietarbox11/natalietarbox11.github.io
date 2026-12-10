@@ -14,13 +14,15 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Natalie Tarbox","jobTitle":"GIS Specialist","url":"https://natalietarbox11.github.io/","image":"https://natalietarbox11.github.io/images/about/portrait.jpg","worksFor":{"@type":"GovernmentOrganization","name":"City of Sunnyvale"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"},"sameAs":["https://www.linkedin.com/in/natalie-tarbox-78b8a515b/","https://github.com/natalietarbox11"]}</script>
   <link rel="preload" href="fonts/oooh-baby-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/karla-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/karla-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/karla-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
     /* Fonts live in the fonts folder so they load fast and never flash */
     @font-face { font-family: "Oooh Baby"; src: url("fonts/oooh-baby-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
-    @font-face { font-family: "Karla"; src: url("fonts/karla-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Karla"; src: url("fonts/karla-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-    @font-face { font-family: "Karla"; src: url("fonts/karla-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+    @font-face { font-family: "Karla"; src: url("fonts/karla-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
 
     /* =========================================================
        Coastal palette. Change colors here and they update everywhere.
@@ -470,6 +472,15 @@
     .lb-head, .lb-cap { max-width: none; }
     .lb-head h3 { max-width: none; }
 
+    /* Links to other tabs, same look everywhere */
+    .tab-intro a, .tab-link, .stop-more a { color: #8f6c9c; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; }
+    /* Reserved image space so nothing shifts while loading */
+    .zoom img, .portrait img, .offclock-grid img { height: auto; }
+    .tile .zoom img, .cat-photos .zoom img, .stop-pics .zoom img { height: 100%; }
+
+    .offclock-grid { columns: auto; display: flex; gap: 12px; align-items: flex-start; }
+    .oc-col { flex: 1 1 0; min-width: 0; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -730,8 +741,8 @@
     <div class="sec-head"><h2>About</h2></div>
     <div class="about">
       <button class="portrait" type="button" data-kind="portrait" aria-label="See the photo larger"><span class="zoom">
-        <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
-        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling at a campsite in Zion"></span>
+        <!-- Swap for: <img src="images/about/portrait.jpg" width="1050" height="1400" alt="Describe the photo"> -->
+        <img src="images/about/portrait.jpg" width="1050" height="1400" alt="Natalie Tarbox smiling at a campsite in Zion"></span>
       </button>
       <div>
         <div class="prose">
@@ -798,11 +809,11 @@
     <p class="tab-intro cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own page. Please enjoy their cuteness!</p>
     <h3 class="group-label">Winston and Franklin</h3>
     <div class="cat-photos">
-      <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
-      <button type="button" data-kind="cat" data-i="1" aria-label="See Winston and Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank-and-winnie.jpg" alt="Winston and Franklin lounging together on a bed" loading="lazy"></span></button>
-      <button type="button" data-kind="cat" data-i="2" aria-label="See Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank.jpg" alt="Franklin, a brown tabby, sunbathing with a banana toy" loading="lazy"></span></button>
+      <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" width="525" height="700" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
+      <button type="button" data-kind="cat" data-i="1" aria-label="See Winston and Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank-and-winnie.jpg" width="525" height="700" alt="Winston and Franklin lounging together on a bed" loading="lazy"></span></button>
+      <button type="button" data-kind="cat" data-i="2" aria-label="See Franklin larger"><span class="zoom"><img src="images/cats/thumbs/frank.jpg" width="525" height="700" alt="Franklin, a brown tabby, sunbathing with a banana toy" loading="lazy"></span></button>
     </div>
-    <h3 class="group-label">Study abroad in Chile</h3>
+    <h3 class="group-label">Research abroad in Chile</h3>
     <div class="tiles" id="cat-talk"></div>
   </section>
 
@@ -834,6 +845,7 @@
    Add, remove or reorder entries here. Leave "image" empty
    to show a placeholder until you have a picture.
    ========================================================= */
+const IMG_SIZES = {"images/outreach/thumbs/flyer-overview.jpg":[760,983],"images/outreach/thumbs/sdg-forests.jpg":[760,506],"images/outreach/thumbs/flyer-prevent.jpg":[760,896],"images/outreach/thumbs/sdg-palau.jpg":[760,506],"images/outreach/thumbs/flyer-injured.jpg":[760,943],"images/outreach/thumbs/sdg-tigers.jpg":[760,506],"images/outreach/thumbs/sdg-benin.jpg":[760,506],"images/cats/thumbs/frank.jpg":[525,700],"images/cats/thumbs/pitch-slide-6.jpg":[760,428],"images/cats/thumbs/pitch-slide-2.jpg":[760,428],"images/cats/thumbs/frank-and-winnie.jpg":[525,700],"images/cats/thumbs/pitch-slide-1.jpg":[760,428],"images/cats/thumbs/pitch-slide-5.jpg":[760,428],"images/cats/thumbs/pitch-slide-3.jpg":[760,428],"images/cats/thumbs/throwback.jpg":[700,508],"images/cats/thumbs/pitch-slide-4.jpg":[760,428],"images/cats/thumbs/winnie.jpg":[525,700],"images/maps/thumbs/slurry-seal-b.jpg":[850,1100],"images/maps/thumbs/sunnyvale-parks.jpg":[850,1100],"images/maps/thumbs/grocery-access.jpg":[850,1100],"images/maps/thumbs/slurry-seal-a.jpg":[850,1100],"images/maps/thumbs/tobacco-all.jpg":[850,1100],"images/maps/thumbs/kaibab-inset.jpg":[1093,1100],"images/maps/thumbs/dona-ana-pecans.jpg":[1100,685],"images/maps/thumbs/curry-county.jpg":[1100,796],"images/maps/thumbs/tobacco-1000.jpg":[850,1100],"images/maps/thumbs/dona-ana-crops.jpg":[1100,778],"images/maps/thumbs/constitution-marsh.jpg":[850,1100],"images/maps/thumbs/tobacco-300.jpg":[850,1100],"images/maps/thumbs/salish-sea.jpg":[1100,850],"images/maps/thumbs/mangum-lst.jpg":[1100,459],"images/maps/thumbs/guana-river.jpg":[850,1100],"images/maps/thumbs/chaves-dairy.jpg":[1100,765],"images/maps/thumbs/warm-fire.jpg":[1100,992],"images/maps/thumbs/tobacco-500.jpg":[850,1100],"images/maps/thumbs/hermits-peak.jpg":[1100,604],"images/maps/thumbs/range-ecologists.jpg":[850,1100],"images/maps/thumbs/tobacco-daycare-500.jpg":[850,1100],"images/maps/thumbs/chaves-leases.jpg":[1100,646],"images/maps/thumbs/tobacco-daycare-1000.jpg":[850,1100],"images/maps/thumbs/mangum-et.jpg":[1100,443],"images/apps/thumbs/icm-centers.jpg":[1100,670],"images/apps/thumbs/sunnyvale-hub.jpg":[1100,573],"images/apps/thumbs/trbl-dashboard.jpg":[1100,613],"images/apps/thumbs/gis-newsletter.jpg":[1100,763],"images/apps/thumbs/zoning.jpg":[1100,577],"images/apps/thumbs/bird-friendly-maple.jpg":[1100,812],"images/apps/thumbs/fellowship-storymap.jpg":[1100,576],"images/apps/thumbs/birdability.jpg":[1100,624],"images/apps/thumbs/general-plan.jpg":[1100,577],"images/apps/thumbs/cbc-trends.jpg":[1100,618],"images/apps/thumbs/climate-watch.jpg":[1100,685],"images/about/thumbs/portrait.jpg":[560,700],"images/trail/thumbs/audubon-globe.jpg":[700,525],"images/trail/thumbs/sprout-up.jpg":[700,525],"images/trail/thumbs/copr-plover-chick.jpg":[525,700],"images/trail/thumbs/pct-crew-claws.jpg":[700,525],"images/trail/thumbs/copr-shell.jpg":[525,700],"images/trail/thumbs/pct-pickaxe.jpg":[525,700],"images/trail/thumbs/copr-binoculars.jpg":[525,700],"images/trail/thumbs/chile-chard.jpg":[525,700],"images/trail/thumbs/seagrant-crab.jpg":[525,700],"images/trail/thumbs/copr-pelicans.jpg":[700,525],"images/trail/thumbs/pct-crew.jpg":[525,700],"images/trail/thumbs/chile-araucaria.jpg":[525,700],"images/trail/thumbs/pct-crew-lake.jpg":[700,474],"images/trail/thumbs/audubon-team.jpg":[760,428],"images/trail/thumbs/kids-in-nature.jpg":[525,700],"images/trail/thumbs/copr-docents.jpg":[700,470],"images/trail/thumbs/nwf-crossing.jpg":[525,700],"images/trail/thumbs/audubon-presenting.jpg":[700,323],"images/trail/thumbs/audubon-dangermond.jpg":[700,525],"images/offclock/thumbs/desolation.jpg":[525,700],"images/offclock/thumbs/acadia-tent.jpg":[525,700],"images/offclock/thumbs/road-trip.jpg":[700,525],"images/offclock/thumbs/savannah-kayak.jpg":[700,525],"images/offclock/thumbs/acadia-summit.jpg":[525,700],"images/offclock/thumbs/orcas-island.jpg":[525,700],"images/offclock/thumbs/tar-pits.jpg":[525,700],"images/offclock/thumbs/zion-subway.jpg":[428,760],"images/offclock/thumbs/chile-coast.jpg":[525,700],"images/offclock/thumbs/cat-friend.jpg":[525,700],"images/offclock/thumbs/acadia-beach.jpg":[700,525],"images/offclock/thumbs/chile-lake.jpg":[525,700],"images/offclock/thumbs/sequoia-sunset.jpg":[700,525],"images/offclock/thumbs/ghost-ranch.jpg":[700,525],"images/offclock/thumbs/utah-sunset.jpg":[700,525],"images/offclock/thumbs/oregon-coast.jpg":[525,700],"images/offclock/thumbs/yosemite-river.jpg":[570,760],"images/offclock/thumbs/acadia-forest.jpg":[525,700],"images/offclock/thumbs/sequoia-lake.jpg":[700,525],"images/offclock/thumbs/the-wave.jpg":[525,700],"images/offclock/thumbs/arches.jpg":[525,700],"images/offclock/thumbs/orcas-dog.jpg":[525,700],"images/offclock/thumbs/chicken.jpg":[525,700],"images/offclock/thumbs/desolation-2.jpg":[700,525],"images/offclock/thumbs/white-sands.jpg":[700,467],"images/offclock/thumbs/scotland.jpg":[525,700],"images/offclock/thumbs/point-reyes.jpg":[525,700],"images/offclock/thumbs/grand-canyon.jpg":[570,760],"images/about/portrait.jpg":[1050,1400]};
 /* =========================================================
    YOUR PROJECTS
    Add, remove or reorder entries here. "group" sets the
@@ -970,7 +982,8 @@ function grouped(list, render, wrapClass) {
 
 
 /* Tiles: just the picture. The title shows on hover, and the words live in the viewer */
-const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}" alt="${esc(alt)}" loading="lazy"></span>`;
+const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
+const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
 const moreList = (x) => `<details class="more-links"><summary>See all center maps</summary>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
 const live = () => false;
@@ -1043,7 +1056,10 @@ const CAT_TALK = { title: "Intercultural Lessons from Chilean Cats", unit: "slid
 document.getElementById("cat-talk").innerHTML = tile(CAT_TALK, 0, "talk");
 
 /* The viewer. Photos open on their own. Projects open as a full page: title, the map or live app, then the words. */
+const TAB_IDS = { "About": "about", "Highlights": "highlights", "Web Apps": "apps", "Cartography": "cartography", "Experience": "experience", "Volunteering": "volunteering", "Cats": "cats" };
+const tabLinks = (h) => h.replace(/\b(About|Highlights|Web Apps|Cartography|Experience|Volunteering|Cats) tab/g, (m, t) => `<a class="tab-link" href="#${TAB_IDS[t]}">${t}</a> tab`);
 const lb = document.getElementById("lightbox");
+lb.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) lb.close(); });
 let LB = [], LBi = 0;
 function lbRender() {
   const it = LB[LBi], page = !!it.title;
@@ -1056,7 +1072,7 @@ function lbRender() {
     : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" autoplay muted loop playsinline></video>`
     : it.images && it.images.length > 1 ? slideshow(it.images, it.title)
     : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
-  document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${it.more || ""}
+  document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${tabLinks(esc(it.desc))}</p>` : ""}${it.more || ""}
     ${it.tools ? `<p class="lb-tools"><strong>Tools:</strong> ${esc(it.tools)}</p>` : ""}
     ${it.src ? `<p class="meta lb-hint">Click the ${it.video ? "video" : "image"} to see it full screen.</p>` : ""}` : "";
   const vid = document.querySelector("#lb-img video");
@@ -1300,7 +1316,7 @@ function buildTrail(trail, stops) {
         <p class="when">${s.when}</p>
         <h3>${s.role}</h3><p class="meta">${s.org}</p>
         <p class="story-text">${s.text}</p>
-        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy"></span></button>`).join("")}</div>` : ""}
+        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy" width="72" height="72"></span></button>`).join("")}</div>` : ""}
         ${s.more ? `<p class="stop-more">${s.more}</p>` : ""}
         ${c ? `<div class="egg egg-${s.critter}" aria-hidden="true">${c}</div>` : ""}
       </div></li>`;
@@ -1349,12 +1365,21 @@ document.addEventListener("click", (e) => {
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["sequoia-sunset", "the-wave", "point-reyes", "arches", "white-sands", "utah-sunset", "chile-lake",
-  "orcas-island", "desolation-2", "acadia-beach", "zion-subway", "chicken",
-  "scotland", "savannah-kayak", "orcas-dog", "acadia-forest", "tar-pits", "chile-coast", "desolation", "acadia-tent", "grand-canyon", "yosemite-river"]
+const OFF_CLOCK = ["sequoia-sunset", "yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "utah-sunset",
+  "orcas-island", "desolation-2", "acadia-beach", "zion-subway", "savannah-kayak", "orcas-dog", "chile-coast", "desolation", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);
-document.getElementById("offclock-grid").innerHTML = OFF_CLOCK.map((p, n) =>
-  `<button type="button" data-kind="offclock" data-n="${n}" aria-label="See photo ${n + 1} larger">${zoomImg(p, "")}</button>`).join("");
+/* Photos fill across each row first, so the first few sit along the top */
+function layoutOffClock() {
+  const box = document.getElementById("offclock-grid");
+  const n = innerWidth < 520 ? 2 : innerWidth < 820 ? 3 : 4;
+  if (box.dataset.cols == n) return;
+  box.dataset.cols = n;
+  const cols = Array.from({ length: n }, () => []);
+  OFF_CLOCK.forEach((p, i) => cols[i % n].push(`<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`));
+  box.innerHTML = cols.map((c) => `<div class="oc-col">${c.join("")}</div>`).join("");
+}
+layoutOffClock();
+addEventListener("resize", layoutOffClock);
 document.addEventListener("click", (e) => {
   const b = e.target.closest('[data-kind="offclock"]');
   if (b) openLightbox(OFF_CLOCK, +b.dataset.n);

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Natalie Tarbox | GIS and Conservation Portfolio</title>
-  <meta name="description" content="Natalie Tarbox is a GIS specialist and conservation storyteller in the San Francisco Bay Area. See her web maps, cartography and conservation GIS work for the City of Sunnyvale, the National Audubon Society and NASA JPL.">
+  <meta name="description" content="Natalie Tarbox is a GIS specialist and conservation storyteller in the San Francisco Bay Area. See her conservation GIS, web maps, and cartography for the National Audubon Society, the City of Sunnyvale, and NASA JPL.">
   <link rel="canonical" href="https://natalietarbox11.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Natalie Tarbox | GIS and Conservation Portfolio">
-  <meta property="og:description" content="Web maps, cartography and conservation GIS by Natalie Tarbox.">
+  <meta property="og:description" content="Conservation GIS, web maps, and cartography by Natalie Tarbox.">
   <meta property="og:url" content="https://natalietarbox11.github.io/">
   <meta property="og:image" content="https://natalietarbox11.github.io/images/about/portrait.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Natalie Tarbox","jobTitle":"GIS Specialist","url":"https://natalietarbox11.github.io/","image":"https://natalietarbox11.github.io/images/about/portrait.jpg","worksFor":{"@type":"GovernmentOrganization","name":"City of Sunnyvale"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"},"sameAs":["https://www.linkedin.com/in/natalie-tarbox-78b8a515b/","https://github.com/natalietarbox11"]}</script>
@@ -455,6 +455,17 @@
     .offclock .group-label { margin-top: 0; }
     .offclock-sub { margin: 0 0 20px; }
 
+    /* Organization labels: handwritten like Today and Trailhead, with the purple squiggle */
+    .group-label { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0; color: var(--storm); line-height: 1.1;
+      border-bottom: 0; padding-bottom: 12px; margin: 64px 0 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
+    .group-label:first-child, .tab-intro + .group-label, #highlight-grid > .group-label:first-child { margin-top: 0; }
+    #highlight-grid { display: block; }
+    .offclock .group-label { margin-top: 0; }
+    .tab-intro { max-width: none; }
+    .tab-intro a { color: inherit; text-decoration-color: var(--dune); text-underline-offset: 3px; }
+    footer .sec-head h2 { background: none; padding-bottom: 0; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -720,7 +731,7 @@
       <div>
         <div class="prose">
           <p>I'm a GIS and conservation storyteller interested in how people come to care for the natural world, and how access to maps shapes that relationship. I'm a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, building accessible public maps and apps. Before that I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
-          <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. I believe lasting conservation is equitable and community-driven, and it starts with real relationships between people, wildlife and the places we share.</p>
+          <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. I believe lasting conservation is equitable and community-driven, and it starts with real relationships between people, wildlife, and the places we share.</p>
         </div>
       </div>
     </div>
@@ -733,7 +744,7 @@
 
   <!-- ================= HIGHLIGHTS ================= -->
   <section role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="-1" hidden>
-    <p class="tab-intro">These are the projects I'm most proud of and had the most fun making! They're a handful of favorites pulled from my Web Apps and Cartography tabs.</p>
+    <p class="tab-intro">These are the projects I'm most proud of and had the most fun making! They're a handful of favorites pulled from my <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs.</p>
     <div class="hl-grid" id="highlight-grid"></div>
   </section>
 
@@ -741,7 +752,7 @@
   <!-- ================= EXPERIENCE ================= -->
   <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="-1" hidden>
     <div class="sec-head"><h2>Experience</h2></div>
-    <p class="tab-intro">My path so far, from field crews and research labs to city GIS. Follow the trail from today back to where it all started!</p>
+    <p class="tab-intro">My path so far, from field crews and research labs to conservation and city GIS. Follow the trail from today back to where it all started!</p>
     <div class="trail" data-trail="work">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -753,21 +764,21 @@
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <div class="sec-head"><h2>Web Apps</h2></div>
-    <p class="tab-intro">Interactive maps, dashboards and data hubs I&#39;ve built for the City of Sunnyvale and the National Audubon Society. Click any project to see it in action, the tools I used and a link to the live app.</p>
+    <p class="tab-intro">Interactive maps, dashboards, and data hubs I&#39;ve built for the National Audubon Society and the City of Sunnyvale. Click any project to see it in action, the tools I used, and a link to the live app.</p>
     <div class="apps" id="app-list"></div>
   </section>
 
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cartography</h2></div>
-    <p class="tab-intro">Maps I&#39;ve designed for city decisions, conservation outreach and remote sensing research at NASA JPL. Click any map to see it up close.</p>
+    <p class="tab-intro">Maps I&#39;ve designed for conservation outreach, city decisions, and remote sensing research at NASA JPL. Click any map to see it up close.</p>
     <div id="map-grid"></div>
   </section>
 
   <!-- ================= VOLUNTEERING ================= -->
   <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
     <div class="sec-head"><h2>Volunteering</h2></div>
-    <p class="tab-intro">Sharing the natural world with my community has always been part of my work. Here's where I've volunteered as an educator, gardener and wildlife advocate.</p>
+    <p class="tab-intro">Sharing the natural world with my community has always been part of my work. Here's where I've volunteered as an educator, gardener, and wildlife advocate.</p>
     <div class="trail" data-trail="volunteer">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -833,16 +844,6 @@
 const SV = "City of Sunnyvale", NAS = "National Audubon Society", JPL = "NASA Jet Propulsion Laboratory";
 
 const APPS = [
-  { group: SV, title: "City of Sunnyvale GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
-    link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
-    description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
-  { group: SV, title: "Zoning Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
-    link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: ["images/apps/zoning.jpg"],
-    description: "Rebuilt the city's Zoning map in ArcGIS Online with an ADA-compliant interface." },
-  { group: SV, title: "General Plan Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
-    link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: ["images/apps/general-plan.jpg"],
-    description: "Rebuilt the city's General Plan map in ArcGIS Online with an ADA-compliant interface." },
-
   { group: NAS, title: "Building Skills and Community", context: "Dangermond Fellowship, National Audubon Society", year: "2026", tools: "ArcGIS StoryMaps",
     link: "https://storymaps.arcgis.com/stories/3c078f6d185a4df49440d43a556695e5", linkText: "Open the StoryMap", images: ["images/apps/fellowship-storymap.jpg"],
     description: "Gives an in-depth look at Interactive Centers Mapping, my favorite project, and at my Dangermond Fellowship as a whole. Presented to the Society for Conservation GIS, Audubon staff, and Jack and Laura Dangermond at Esri headquarters." },
@@ -880,7 +881,7 @@ const APPS = [
     description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps, used the OpenAI API to generate feature descriptions automatically, and presented the AI workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple", video: "images/apps/video/bird-friendly-maple.mp4", tools: "Survey123 Connect, ArcGIS Notebooks, Experience Builder, Dashboards, Arcade, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
-    description: "Built this map from the ground up to connect people with maple producers who manage their forests for birds, with two Survey123 surveys, a custom basemap, an embedded dashboard and a daily script that keeps producer photos current." },
+    description: "Built this map from the ground up to connect people with maple producers who manage their forests for birds, with two Survey123 surveys, a custom basemap, an embedded dashboard, and a daily script that keeps producer photos current." },
   { group: NAS, title: "Birdability", video: "images/apps/video/birdability.mp4", tools: "StoryMaps, Survey123 Connect, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/birdability/", images: ["images/apps/birdability.jpg"],
     description: "Redesigned the map for accessibility and usability: fixed filtering and unit errors, made feature tables readable on every screen size, rewrote text for screen readers, and added an at-a-glance summary for each site." },
@@ -895,29 +896,36 @@ const APPS = [
     description: "Built an internal dashboard to track colony trends and statistics for a threatened bird found only in California, supporting Audubon's work with landowners in the Central Valley." },
   { group: NAS, title: "Enterprise GIS Newsletter", tools: "StoryMaps, Dashboards, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, ArcGIS Pro, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: ["images/apps/gis-newsletter.jpg"],
-    description: "Wrote and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." }
+    description: "Wrote and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, covering team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." },
+  { group: SV, title: "City of Sunnyvale GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
+    link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
+    description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
+  { group: SV, title: "Zoning Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
+    link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: ["images/apps/zoning.jpg"],
+    description: "Rebuilt the city's Zoning map in ArcGIS Online with an ADA-compliant interface." },
+  { group: SV, title: "General Plan Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
+    link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: ["images/apps/general-plan.jpg"],
+    description: "Rebuilt the city's General Plan map in ArcGIS Online with an ADA-compliant interface." }
 ];
 
 const MAPS = [
-  { group: SV, title: "Tobacco Retailer Proximity to Schools and Parks", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026",
-    images: ["images/maps/tobacco-all.jpg", "images/maps/tobacco-300.jpg", "images/maps/tobacco-500.jpg", "images/maps/tobacco-1000.jpg", "images/maps/tobacco-daycare-500.jpg", "images/maps/tobacco-daycare-1000.jpg"],
-    description: "Built to inform the city's new tobacco retailer ordinance. Shows all 60 tobacco retailers alongside schools and parks with 300, 500 and 1,000 foot buffers. Two more versions add the city's 100 daycare centers and show where retailer buffers overlap with buffers around schools, parks and daycares." },
-  { group: SV, title: "Slurry Seal 2027", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/slurry-seal-a.jpg", "images/maps/slurry-seal-b.jpg"],
-    description: "Shows the streets and parking lots scheduled for slurry seal in 2027, for public and internal outreach." },
-
-  { group: SV, title: "Sunnyvale Parks and City Facilities", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
-    description: "Shows Sunnyvale's parks, libraries, community centers, Caltrain stations and other city facilities for public outreach." },
-  { group: SV, title: "Grocery Store Access", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
-    description: "Maps the areas within reach of convenience stores, neighborhood markets and supermarkets to help the city prioritize where new grocery stores are needed." },
   { group: NAS, title: "Salish Sea Coasts Outreach Map", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society, Washington Coasts Program", year: "2025", images: ["images/maps/salish-sea.jpg"],
     description: "Highlights key estuaries and Important Bird Areas across the Salish Sea for Audubon's Washington coasts program strategy and species handouts, with an inset placing the region in the Pacific Flyway." },
-  { group: NAS, title: "Constitution Marsh Audubon Center Planned Enhancements", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/constitution-marsh.jpg"],
-    description: "Lays out phased plans for new accessible trails, an improved hillside viewing area and a new floating boardwalk at Constitution Marsh in New York." },
-
-  { group: NAS, title: "Guana River System", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
-    description: "Shows the Guana River system and its waterbodies near Ponte Vedra Beach, Florida, for an outreach event." },
   { group: NAS, title: "Range Ecologist Staff Coverage", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society, Audubon Conservation Ranching", year: "Fall 2025", images: ["images/maps/range-ecologists.jpg"],
     description: "Shows where Audubon Conservation Ranching's 25 range ecologists work across 22 states." },
+  { group: NAS, title: "Constitution Marsh Audubon Center Planned Enhancements", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/constitution-marsh.jpg"],
+    description: "Lays out phased plans for new accessible trails, an improved hillside viewing area, and a new floating boardwalk at Constitution Marsh in New York." },
+  { group: NAS, title: "Guana River System", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
+    description: "Shows the Guana River system and its waterbodies near Ponte Vedra Beach, Florida, for an outreach event." },
+  { group: SV, title: "Tobacco Retailer Proximity to Schools and Parks", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026",
+    images: ["images/maps/tobacco-all.jpg", "images/maps/tobacco-300.jpg", "images/maps/tobacco-500.jpg", "images/maps/tobacco-1000.jpg", "images/maps/tobacco-daycare-500.jpg", "images/maps/tobacco-daycare-1000.jpg"],
+    description: "Built to inform the city's new tobacco retailer ordinance. Shows all 60 tobacco retailers alongside schools and parks with 300, 500, and 1,000 foot buffers. Two more versions add the city's 100 daycare centers and show where retailer buffers overlap with buffers around schools, parks, and daycares." },
+  { group: SV, title: "Slurry Seal 2027", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/slurry-seal-a.jpg", "images/maps/slurry-seal-b.jpg"],
+    description: "Shows the streets and parking lots scheduled for slurry seal in 2027, for public and internal outreach." },
+  { group: SV, title: "Sunnyvale Parks and City Facilities", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/sunnyvale-parks.jpg"],
+    description: "Shows Sunnyvale's parks, libraries, community centers, Caltrain stations, and other city facilities for public outreach." },
+  { group: SV, title: "Grocery Store Access", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "City of Sunnyvale", year: "2026", images: ["images/maps/grocery-access.jpg"],
+    description: "Maps the areas within reach of convenience stores, neighborhood markets, and supermarkets to help the city prioritize where new grocery stores are needed." },
   { group: JPL, title: "Curry County Satellite Data and the US Drought Monitor", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
     description: "Compares ECOSTRESS Evaporative Stress Index with US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
   { group: JPL, title: "Dairy Farms and Rangeland in Chaves County", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
@@ -929,7 +937,7 @@ const MAPS = [
   { group: JPL, title: "North Kaibab Ranger District", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/kaibab-inset.jpg"],
     description: "Locates the 2020 Mangum wildfire and the 2019 J/R West prescribed burn in northern Arizona, the case study for my fire management analysis with the U.S. Forest Service." },
   { group: JPL, title: "Mangum Fire Land Surface Temperature and Vegetation", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-lst.jpg"],
-    description: "Tracks weekly ECOSTRESS land surface temperature before, during and after the Mangum wildfire, next to the vegetation types it burned through." },
+    description: "Tracks weekly ECOSTRESS land surface temperature before, during, and after the Mangum wildfire, next to the vegetation types it burned through." },
   { group: JPL, title: "Mangum Fire Evapotranspiration and Burn Severity", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-et.jpg"],
     description: "Compares ECOSTRESS evapotranspiration with burn severity across the fire. The prescribed burn area stands out as the only patch showing both unburned and greener conditions after the wildfire." },
   { group: JPL, title: "Warm Fire Burn Scar", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/warm-fire.jpg"],
@@ -939,8 +947,8 @@ const MAPS = [
 /* Highlights on the About tab: [tab, title] pairs, in the order shown */
 const HIGHLIGHTS = [
   ["app", "Building Skills and Community"], ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
-  ["map", "Salish Sea Coasts Outreach Map"], ["app", "City of Sunnyvale GIS Open Data Hub"],
-  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire Maps from NASA JPL"], ["app", "Enterprise GIS Newsletter"]
+  ["map", "Salish Sea Coasts Outreach Map"], ["app", "Enterprise GIS Newsletter"],
+  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire Maps from NASA JPL"]
 ];
 const FIRE_MAPS = ["Hermit's Peak and Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire Land Surface Temperature and Vegetation",
   "Mangum Fire Evapotranspiration and Burn Severity", "Warm Fire Burn Scar"];
@@ -996,13 +1004,13 @@ const MAP_VIEW = captioned(MAPS), APP_VIEW = captioned(APPS);
 const byTitle = (list, t) => list.find((x) => x.title === t);
 const HL = HIGHLIGHTS.map(([k, t]) => {
   if (k === "fire") { const ms = FIRE_MAPS.map((f) => byTitle(MAPS, f));
-    return { title: t, context: JPL, year: "2023 – 2024", images: ms.flatMap((m) => m.images), parts: ms }; }
+    return { group: JPL, title: t, context: JPL, year: "2023 – 2024", images: ms.flatMap((m) => m.images), parts: ms }; }
   return byTitle(k === "app" ? APPS : MAPS, t);
 });
 const HL_VIEW = { items: [], first: [] };
 HL.forEach((x) => { HL_VIEW.first.push(HL_VIEW.items.length); HL_VIEW.items.push(...captioned(x.parts || [x]).items); });
 const HL_WIDE = [];
-document.getElementById("highlight-grid").innerHTML = HL.map((x, i) => tile(x, i, "hl", HL_WIDE.includes(i) ? "wide" : "")).join("");
+document.getElementById("highlight-grid").innerHTML = grouped(HL, (x, i) => tile(x, i, "hl"), "tiles");
 
 /* Slideshow: one picture at a time with arrows on the picture. Used for the cat slides and multi-map projects. */
 function slideshow(srcs, alt) {

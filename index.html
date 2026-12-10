@@ -823,14 +823,14 @@ const APPS = [
     description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
   { group: SV, title: "Zoning Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
     link: "https://experience.arcgis.com/experience/91e1679ff3b943ebbffe2288d789145d", images: ["images/apps/zoning.jpg"],
-    description: "Rebuilt the city's public Zoning map in ArcGIS Online with an ADA-compliant interface." },
+    description: "Rebuilt the city's Zoning map in ArcGIS Online with an ADA-compliant interface." },
   { group: SV, title: "General Plan Map", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
     link: "https://experience.arcgis.com/experience/ac037ba839a3418299152e4531db2546", images: ["images/apps/general-plan.jpg"],
-    description: "Rebuilt the city's public General Plan map in ArcGIS Online with an ADA-compliant interface." },
+    description: "Rebuilt the city's General Plan map in ArcGIS Online with an ADA-compliant interface." },
 
   { group: NAS, title: "Building Skills and Community", context: "Dangermond Fellowship, National Audubon Society", year: "2026", tools: "ArcGIS StoryMaps",
     link: "https://storymaps.arcgis.com/stories/3c078f6d185a4df49440d43a556695e5", linkText: "Open the StoryMap", images: ["images/apps/fellowship-storymap.jpg"],
-    description: "An in-depth look at my favorite project, Interactive Centers Mapping, and at my Dangermond Fellowship as a whole. I presented it to the Society for Conservation GIS, to Audubon staff, and to Jack and Laura Dangermond at Esri headquarters." },
+    description: "Gives an in-depth look at Interactive Centers Mapping, my favorite project, and at my Dangermond Fellowship as a whole. Presented to the Society for Conservation GIS, Audubon staff, and Jack and Laura Dangermond at Esri headquarters." },
   { group: NAS, title: "Interactive Centers Mapping", video: "images/apps/video/icm.mp4", tools: "Field Maps, Survey123, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, OpenAI API", context: "National Audubon Society", year: "2025 – 2026",
     noEmbed: true, link: "https://www.audubon.org/spring-creek-prairie/visit", linkText: "Open the Spring Creek Prairie map",
     moreLinks: [
@@ -862,13 +862,13 @@ const APPS = [
       ["Todd Wildlife Sanctuary", "https://www.audubon.org/todd-wildlife"],
       ["Trinity River", "https://www.audubon.org/trinity-river/visit"]
     ], images: ["images/apps/icm-centers.jpg"],
-    description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps and used the OpenAI API to generate feature descriptions automatically. I presented the AI workflow to Esri leadership, including Jack Dangermond." },
+    description: "Built 24 interactive trail maps for Audubon Centers and Sanctuaries, showing trails and visitor features like bathrooms and boat launches. Trained staff to collect data in ArcGIS Field Maps, used the OpenAI API to generate feature descriptions automatically, and presented the AI workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple", video: "images/apps/video/bird-friendly-maple.mp4", tools: "Survey123 Connect, ArcGIS Notebooks, Experience Builder, Dashboards, Arcade, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
-    description: "Built this public map from the ground up to connect people with maple producers who manage their forests for birds. It includes two Survey123 surveys, a custom basemap, an embedded dashboard, and a daily script that keeps producer photos current." },
+    description: "Built this map from the ground up to connect people with maple producers who manage their forests for birds, with two Survey123 surveys, a custom basemap, an embedded dashboard and a daily script that keeps producer photos current." },
   { group: NAS, title: "Birdability", video: "images/apps/video/birdability.mp4", tools: "StoryMaps, Survey123 Connect, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/birdability/", images: ["images/apps/birdability.jpg"],
-    description: "Redesigned the Birdability map for accessibility and usability. I fixed filtering and unit errors, made feature tables readable on every screen size, rewrote text for screen readers, and added an at-a-glance summary for each site." },
+    description: "Redesigned the map for accessibility and usability: fixed filtering and unit errors, made feature tables readable on every screen size, rewrote text for screen readers, and added an at-a-glance summary for each site." },
   { group: NAS, title: "Christmas Bird Count Trends Viewer", video: "images/apps/video/cbc-trends.mp4", tools: "ArcGIS Pro, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://experience.arcgis.com/experience/1c8c150b58cd408aa0ab4e7353e62674", images: ["images/apps/cbc-trends.jpg"],
     description: "Led a data and interface overhaul of the trends viewer for North America's longest-running community science bird survey, turning a messy science dataset into a clean, authoritative layer." },
@@ -947,7 +947,7 @@ function grouped(list, render, wrapClass) {
 
 /* Tiles: just the picture. The title shows on hover, and the words live in the viewer */
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}" alt="${esc(alt)}" loading="lazy"></span>`;
-const moreList = (x) => `<details class="more-links"><summary>See all ${x.moreLinks.length} center maps</summary>
+const moreList = (x) => `<details class="more-links"><summary>See all center maps</summary>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
 const live = () => false;
 function tile(x, i, kind, cls = "") {

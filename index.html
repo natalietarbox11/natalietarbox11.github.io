@@ -448,6 +448,13 @@
     main .sec-head { display: none; }
     .offclock-sub { margin: 0 0 24px; }
 
+    /* Short intro at the top of each tab, in the same style everywhere */
+    .tab-intro { font-size: 1.2rem; color: var(--ink); max-width: 40em; margin: 0 0 32px; line-height: 1.6; }
+    .tab-intro + .group-label { margin-top: 8px; }
+    .offclock { margin-top: 72px; }
+    .offclock .group-label { margin-top: 0; }
+    .offclock-sub { margin: 0 0 20px; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -695,7 +702,6 @@
       <button role="tab" id="tab-cartography" aria-controls="panel-cartography" data-tab="cartography">Cartography</button>
       <button role="tab" id="tab-experience" aria-controls="panel-experience" data-tab="experience">Experience</button>
       <button role="tab" id="tab-volunteering" aria-controls="panel-volunteering" data-tab="volunteering">Volunteering</button>
-      <button role="tab" id="tab-offclock" aria-controls="panel-offclock" data-tab="offclock">Off the Clock</button>
       <button role="tab" id="tab-cats" aria-controls="panel-cats" data-tab="cats">Cats</button>
     </div>
   </div>
@@ -718,23 +724,24 @@
         </div>
       </div>
     </div>
+    <section class="offclock" aria-labelledby="offclock-title">
+      <h3 class="group-label" id="offclock-title">Off the Clock</h3>
+      <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
+      <div class="offclock-grid" id="offclock-grid"></div>
+    </section>
   </section>
 
   <!-- ================= HIGHLIGHTS ================= -->
   <section role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="-1" hidden>
+    <p class="tab-intro">These are the projects I'm most proud of and had the most fun making! They're a handful of favorites pulled from my Web Apps and Cartography tabs.</p>
     <div class="hl-grid" id="highlight-grid"></div>
-  </section>
-
-  <!-- ================= OFF THE CLOCK ================= -->
-  <section role="tabpanel" id="panel-offclock" aria-labelledby="tab-offclock" tabindex="-1" hidden>
-    <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
-    <div class="offclock-grid" id="offclock-grid"></div>
   </section>
 
 
   <!-- ================= EXPERIENCE ================= -->
   <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="-1" hidden>
     <div class="sec-head"><h2>Experience</h2></div>
+    <p class="tab-intro">My path so far, from field crews and research labs to city GIS. Follow the trail from today back to where it all started!</p>
     <div class="trail" data-trail="work">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -746,20 +753,21 @@
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <div class="sec-head"><h2>Web Apps</h2></div>
-    
+    <p class="tab-intro">Interactive maps, dashboards and data hubs I&#39;ve built for the City of Sunnyvale and the National Audubon Society. Click any project to see it in action, the tools I used and a link to the live app.</p>
     <div class="apps" id="app-list"></div>
   </section>
 
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cartography</h2></div>
-    
+    <p class="tab-intro">Maps I&#39;ve designed for city decisions, conservation outreach and remote sensing research at NASA JPL. Click any map to see it up close.</p>
     <div id="map-grid"></div>
   </section>
 
   <!-- ================= VOLUNTEERING ================= -->
   <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
     <div class="sec-head"><h2>Volunteering</h2></div>
+    <p class="tab-intro">Sharing the natural world with my community has always been part of my work. Here's where I've volunteered as an educator, gardener and wildlife advocate.</p>
     <div class="trail" data-trail="volunteer">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -771,7 +779,7 @@
   <!-- ================= CATS ================= -->
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
-    <p class="cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own section. Please enjoy their cuteness!</p>
+    <p class="tab-intro cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own section. Please enjoy their cuteness!</p>
     <h3 class="group-label">Winston and Franklin</h3>
     <div class="cat-photos">
       <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
@@ -907,24 +915,24 @@ const MAPS = [
     description: "Lays out phased plans for new accessible trails, an improved hillside viewing area and a new floating boardwalk at Constitution Marsh in New York." },
 
   { group: NAS, title: "Guana River System", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026", images: ["images/maps/guana-river.jpg"],
-    description: "Shows the Guana River system and its waterbodies near Ponte Vedra Beach, Florida." },
+    description: "Shows the Guana River system and its waterbodies near Ponte Vedra Beach, Florida, for an outreach event." },
   { group: NAS, title: "Range Ecologist Staff Coverage", tools: "ArcGIS Pro, Vector Tile Style Editor", context: "National Audubon Society, Audubon Conservation Ranching", year: "Fall 2025", images: ["images/maps/range-ecologists.jpg"],
     description: "Shows where Audubon Conservation Ranching's 25 range ecologists work across 22 states." },
-  { group: JPL, title: "Curry County: Satellite Data vs. the US Drought Monitor", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
+  { group: JPL, title: "Curry County Satellite Data and the US Drought Monitor", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
     description: "Compares ECOSTRESS Evaporative Stress Index with US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
   { group: JPL, title: "Dairy Farms and Rangeland in Chaves County", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
     description: "Shows plant water stress around dairy farms and active State Land Office agricultural leases in the New Mexico county with the most dairy cattle." },
   { group: JPL, title: "Doña Ana Pecan Fields", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/dona-ana-crops.jpg", "images/maps/dona-ana-pecans.jpg"],
     description: "Breaks down drought by crop type and tracks pecan field water stress season by season through 2022 in the top pecan-producing county in the US." },
-  { group: JPL, title: "Hermit's Peak / Calf Canyon Fire", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/hermits-peak.jpg"],
-    description: "Compares plant water stress in the year before New Mexico's largest wildfire with post-fire soil burn severity, to explore whether ESI can flag fire-prone areas." },
+  { group: JPL, title: "Hermit's Peak and Calf Canyon Fire", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/hermits-peak.jpg"],
+    description: "Compares plant water stress in the year before New Mexico's largest wildfire with post-fire soil burn severity, to explore whether plant water stress can flag fire-prone areas." },
   { group: JPL, title: "North Kaibab Ranger District", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/kaibab-inset.jpg"],
     description: "Locates the 2020 Mangum wildfire and the 2019 J/R West prescribed burn in northern Arizona, the case study for my fire management analysis with the U.S. Forest Service." },
-  { group: JPL, title: "Mangum Fire: Land Surface Temperature and Vegetation", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-lst.jpg"],
+  { group: JPL, title: "Mangum Fire Land Surface Temperature and Vegetation", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-lst.jpg"],
     description: "Tracks weekly ECOSTRESS land surface temperature before, during and after the Mangum wildfire, next to the vegetation types it burned through." },
-  { group: JPL, title: "Mangum Fire: Evapotranspiration and Burn Severity", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-et.jpg"],
+  { group: JPL, title: "Mangum Fire Evapotranspiration and Burn Severity", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/mangum-et.jpg"],
     description: "Compares ECOSTRESS evapotranspiration with burn severity across the fire. The prescribed burn area stands out as the only patch showing both unburned and greener conditions after the wildfire." },
-  { group: JPL, title: "The Warm Fire Burn Scar", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/warm-fire.jpg"],
+  { group: JPL, title: "Warm Fire Burn Scar", tools: "QGIS, RStudio", context: JPL, year: "Spring 2024", images: ["images/maps/warm-fire.jpg"],
     description: "Shows the 2006 Warm Fire scar still visible in evapotranspiration imagery 18 years later, pointing to the next case study for this work." }
 ];
 
@@ -932,10 +940,10 @@ const MAPS = [
 const HIGHLIGHTS = [
   ["app", "Building Skills and Community"], ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
   ["map", "Salish Sea Coasts Outreach Map"], ["app", "City of Sunnyvale GIS Open Data Hub"],
-  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire maps from NASA JPL"], ["app", "Enterprise GIS Newsletter"]
+  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire Maps from NASA JPL"], ["app", "Enterprise GIS Newsletter"]
 ];
-const FIRE_MAPS = ["Hermit's Peak / Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire: Land Surface Temperature and Vegetation",
-  "Mangum Fire: Evapotranspiration and Burn Severity", "The Warm Fire Burn Scar"];
+const FIRE_MAPS = ["Hermit's Peak and Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire Land Surface Temperature and Vegetation",
+  "Mangum Fire Evapotranspiration and Burn Severity", "Warm Fire Burn Scar"];
 
 const CAT_SLIDES = [1, 2, 3, 4, 5, 6].map((n) => `images/cats/pitch-slide-${n}.jpg`);
 
@@ -1113,26 +1121,26 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. I rebuilt the city's public Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. I also teach and mentor five GIS interns.",
+    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. Also teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. I built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries, developed community science and public outreach maps and apps, and trained staff to leverage ArcGIS as both developers and end-users. I wrote issues of Audubon's quarterly Enterprise GIS Newsletter, and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-team.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-team.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. I shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories. Onboarded additional GIS research assistants to expand the project team." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
-    text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. I mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer, then studied how a 2020 wildfire and an earlier prescribed burn shaped forest recovery in Arizona's North Kaibab Ranger District.",
+    text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. Mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer, then studied how a 2020 wildfire and an earlier prescribed burn shaped forest recovery in Arizona's North Kaibab Ranger District.",
     more: 'See the drought and fire maps on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
-    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem. The work centered on laboratory studies of the parasites and animal husbandry training.", images: ["images/trail/seagrant-crab.jpg"] },
+    text: "Studying how parasitic barnacles affect local crab species and the ripple effects through their ecosystem. The work centered on laboratory studies of the parasites and caring for the crabs.", images: ["images/trail/seagrant-crab.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve to support oak tree resilience research. The field data helped evaluate the burn's ecological impacts." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
     text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail near Sonora Pass to improve ecological health. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-crew-claws.jpg"] },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
-    text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions. Our team gathered migration data around campus buildings to propose bird-safe retrofits, and I designed three flyers: a project overview, how to prevent collisions at home, and what to do when you find an injured bird.",
+    text: "Collecting seasonal bird-window collision data at UCSB and turning it into a public flyer series on preventing collisions. Gathered migration data with my team around campus buildings to propose bird-safe retrofits, and designed three flyers: a project overview, how to prevent collisions at home, and what to do when you find an injured bird.",
     images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
   { when: "Jun 2021 – Nov 2021", role: "Environmental Outreach Intern", org: "NASA", critter: "globe",
     text: "Writing and designing one-pagers on NASA Applied Sciences projects advancing the UN Sustainable Development Goals across 14 countries. The series covered Ecological Forecasting projects from aquaculture siting in Palau and invasive water hyacinth in Benin to tiger habitat mapping and semi-arid forest resiliency in the western US.",
@@ -1142,13 +1150,13 @@ const STORIES = [
 /* Volunteer roles get their own trail on the Volunteering tab */
 const VOLUNTEERING = [
   { when: "Feb 2025 – Oct 2025", role: "Wildlife and Habitat Connectivity Volunteer", org: "National Wildlife Federation", critter: "paws",
-    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day. I studied the crossing and Southern California land connectivity so I could share the project with the public.", images: ["images/trail/nwf-crossing.jpg"] },
+    text: "Sharing the story of the Wallis Annenberg Wildlife Crossing at community events like P-22 Day. Studied the crossing and Southern California land connectivity to share the project with the public.", images: ["images/trail/nwf-crossing.jpg"] },
   { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
     text: "Leading hands-on environmental science and civic engagement lessons for elementary students to build young stewardship. Designed lesson plans, managed classroom logistics, and supervised a team of volunteer educators throughout the school year.", images: ["images/trail/sprout-up.jpg"] },
   { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
-    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Through my coursework, I worked with Indigenous communities on place-based conservation, and with five classmates studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners.", images: ["images/trail/chile-chard.jpg", "images/trail/chile-araucaria.jpg"] },
+    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Through coursework, worked with Indigenous communities on place-based conservation and, with five classmates, studied how community gardens are sustained in the Toltén River Basin, including participatory mapping with Mapuche women gardeners.", images: ["images/trail/chile-chard.jpg", "images/trail/chile-araucaria.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
-    text: "Designing and leading outdoor marine science lessons built on curiosity, exploration, and questions, so students learned through direct experience. Developed lesson plans on topics including coastal dune plant adaptations and oil rig decommissioning strategies in Santa Barbara.", images: ["images/trail/kids-in-nature.jpg"] },
+    text: "Designing and leading outdoor marine science lessons for 5th grade students. Developed lesson plans on topics including coastal dune plant adaptations and oil rig decommissioning strategies in Santa Barbara.", images: ["images/trail/kids-in-nature.jpg"] },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the Western Snowy Plover." }
 ];

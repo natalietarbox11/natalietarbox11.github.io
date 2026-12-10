@@ -409,7 +409,7 @@
     /* About fits on one screen */
     main { padding-top: 40px; }
     #panel-about .about { gap: 44px; align-items: center; }
-    .sec-head h2, footer h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
+    .sec-head h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
     #panel-about .prose p { font-size: 1.08rem; line-height: 1.6; margin-bottom: 0.9em; }
     #panel-about .about { grid-template-columns: minmax(200px, 300px) 1fr; }
     #panel-about .sec-head { margin-bottom: 12px; }
@@ -464,7 +464,7 @@
     .offclock .group-label { margin-top: 0; }
     .tab-intro { max-width: none; }
     .tab-intro a { color: inherit; text-decoration-color: var(--dune); text-underline-offset: 3px; }
-    footer .sec-head h2 { background: none; padding-bottom: 0; }
+    .tab-intro a { color: #8f6c9c; text-decoration-color: #8f6c9c; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -644,7 +644,8 @@
       align-items: baseline;
     }
     footer .sec-head { margin: 0; }
-    footer h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
+    footer .sec-head h2 { font-size: 1.9rem; color: var(--storm); line-height: 1.1; padding-bottom: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
+    footer nav a { color: var(--storm); text-decoration: none; padding-bottom: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 120px 9px repeat-x; }
     footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
 
     /* ---------- Map detail dialog ---------- */
@@ -730,14 +731,14 @@
       </button>
       <div>
         <div class="prose">
-          <p>I'm a GIS and conservation storyteller interested in how people come to care for the natural world, and how access to maps shapes that relationship. I'm a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, building accessible public maps and apps. Before that I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
-          <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. I believe lasting conservation is equitable and community-driven, and it starts with real relationships between people, wildlife, and the places we share.</p>
+          <p>Welcome to my website! I'm a GIS and conservation storyteller interested in what compels people to care for the natural world and their communities, and how access to maps and GIS resources shapes that relationship. As a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, I build accessible public maps and apps. Previously, I was a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, making web apps and outreach maps for bird conservation and community science.</p>
+          <p>I grew up in the Bay Area and studied Environmental Studies and Spatial Science at UC Santa Barbara. Along the way, I mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve. Across all my work, I strive to build equitable and community-driven GIS resources for conservation. I do my best storytelling when starting with relationships built on trust between people, wildlife, and the places we share.</p>
         </div>
       </div>
     </div>
     <section class="offclock" aria-labelledby="offclock-title">
       <h3 class="group-label" id="offclock-title">Off the Clock</h3>
-      <p class="offclock-sub">Like many conservation GIS folk, I spend my free time outside and exploring!</p>
+      <p class="offclock-sub">When I'm off the clock, you'll find me outside and exploring!</p>
       <div class="offclock-grid" id="offclock-grid"></div>
     </section>
   </section>
@@ -752,7 +753,7 @@
   <!-- ================= EXPERIENCE ================= -->
   <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="-1" hidden>
     <div class="sec-head"><h2>Experience</h2></div>
-    <p class="tab-intro">My path so far, from field crews and research labs to conservation and city GIS. Follow the trail from today back to where it all started!</p>
+    <p class="tab-intro">My path so far, from backcountry field crews and environmental research endeavors to conservation and city GIS. Follow the trail from today back to where it all started!</p>
     <div class="trail" data-trail="work">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -764,21 +765,21 @@
   <!-- ================= WEB APPS ================= -->
   <section role="tabpanel" id="panel-apps" aria-labelledby="tab-apps" tabindex="-1" hidden>
     <div class="sec-head"><h2>Web Apps</h2></div>
-    <p class="tab-intro">Interactive maps, dashboards, and data hubs I&#39;ve built for the National Audubon Society and the City of Sunnyvale. Click any project to see it in action, the tools I used, and a link to the live app.</p>
+    <p class="tab-intro">Interactive maps, dashboards, and data hubs I&#39;ve built and managed. Click any project to see it in action, the tools I used, and a link to the live app.</p>
     <div class="apps" id="app-list"></div>
   </section>
 
   <!-- ================= CARTOGRAPHY ================= -->
   <section role="tabpanel" id="panel-cartography" aria-labelledby="tab-cartography" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cartography</h2></div>
-    <p class="tab-intro">Maps I&#39;ve designed for conservation outreach, city decisions, and remote sensing research at NASA JPL. Click any map to see it up close.</p>
+    <p class="tab-intro">Maps I&#39;ve designed for conservation outreach, city decisions, and remote sensing research. Click any map to see it up close.</p>
     <div id="map-grid"></div>
   </section>
 
   <!-- ================= VOLUNTEERING ================= -->
   <section role="tabpanel" id="panel-volunteering" aria-labelledby="tab-volunteering" tabindex="-1" hidden>
     <div class="sec-head"><h2>Volunteering</h2></div>
-    <p class="tab-intro">Sharing the natural world with my community has always been part of my work. Here's where I've volunteered as an educator, gardener, and wildlife advocate.</p>
+    <p class="tab-intro">Building community resilience and shared knowledge through volunteer work as an educator, gardener, and wildlife advocate.</p>
     <div class="trail" data-trail="volunteer">
       <svg class="trail-line" aria-hidden="true"><path/></svg>
       <p class="trail-end">Today</p>
@@ -790,7 +791,7 @@
   <!-- ================= CATS ================= -->
   <section role="tabpanel" id="panel-cats" aria-labelledby="tab-cats" tabindex="-1" hidden>
     <div class="sec-head"><h2>Cats</h2></div>
-    <p class="tab-intro cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own section. Please enjoy their cuteness!</p>
+    <p class="tab-intro cat-intro">My cats Winston (fluffy white) and Franklin (brown tabby) are very important to me, so of course they get their own page. Please enjoy their cuteness!</p>
     <h3 class="group-label">Winston and Franklin</h3>
     <div class="cat-photos">
       <button type="button" data-kind="cat" data-i="0" aria-label="See Winston larger"><span class="zoom"><img src="images/cats/thumbs/winnie.jpg" alt="Winston, a fluffy white cat, lying belly up on a pink blanket" loading="lazy"></span></button>
@@ -948,7 +949,7 @@ const MAPS = [
 const HIGHLIGHTS = [
   ["app", "Building Skills and Community"], ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
   ["map", "Salish Sea Coasts Outreach Map"], ["app", "Enterprise GIS Newsletter"],
-  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "Wildfire Maps from NASA JPL"]
+  ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "New Mexico and Arizona Wildfire Maps"]
 ];
 const FIRE_MAPS = ["Hermit's Peak and Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire Land Surface Temperature and Vegetation",
   "Mangum Fire Evapotranspiration and Burn Severity", "Warm Fire Burn Scar"];

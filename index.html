@@ -505,6 +505,10 @@
     }
     @media (max-width: 600px) { [role="tablist"] [role="tab"]:first-child { margin-left: 0; } }
 
+    .offclock-grid button { overflow: hidden; border-radius: 3px; }
+    .offclock-grid .zoom { height: 100%; }
+    .offclock-grid .zoom img { width: 100%; height: 100%; object-fit: cover; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -1391,15 +1395,22 @@ buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 /* Off the clock photo strip */
 const OFF_CLOCK = ["yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "desolation", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);
-/* Photos fill across each row first, so the first few sit along the top */
+/* Off the Clock: the first row keeps the order above, each next photo goes in the shortest column,
+   then the last photo in each column is trimmed a little so all the bottoms line up */
 function layoutOffClock() {
   const box = document.getElementById("offclock-grid");
   const n = innerWidth < 520 ? 2 : innerWidth < 820 ? 3 : 4;
-  if (box.dataset.cols == n) return;
-  box.dataset.cols = n;
-  const cols = Array.from({ length: n }, () => []);
-  OFF_CLOCK.forEach((p, i) => cols[i % n].push(`<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`));
-  box.innerHTML = cols.map((c) => `<div class="oc-col">${c.join("")}</div>`).join("");
+  const colW = ((box.clientWidth || 1176) - 12 * (n - 1)) / n, gap = 12 / colW;
+  const ratio = (p) => { const s = IMG_SIZES[thumb(p)]; return s ? s[1] / s[0] : 1.33; };
+  const cols = Array.from({ length: n }, () => ({ items: [], h: 0 }));
+  OFF_CLOCK.forEach((p, i) => {
+    const c = cols.reduce((a, b) => (b.h < a.h ? b : a));
+    c.items.push({ p, i, r: ratio(p) }); c.h += ratio(p) + (c.items.length > 1 ? gap : 0);
+  });
+  const target = cols.reduce((t, c) => t + c.h, 0) / n;
+  cols.forEach((c) => { const last = c.items[c.items.length - 1]; last.r = Math.max(0.6, last.r + target - c.h); });
+  box.innerHTML = cols.map((c) => `<div class="oc-col">${c.items.map(({ p, i, r }) =>
+    `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger" style="aspect-ratio: 1 / ${r.toFixed(4)}"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy"></span></button>`).join("")}</div>`).join("");
 }
 layoutOffClock();
 addEventListener("resize", layoutOffClock);

@@ -363,7 +363,7 @@
     .lb-bar > * { pointer-events: auto; }
     #lb-count { font-size: 0.95rem; color: var(--slate); background: rgba(245, 241, 232, 0.94); padding: 2px 10px; border-radius: 999px; }
     #lb-count:empty { display: none; }
-    .lb-prev, .lb-next { position: fixed; }
+    .lightbox .lb-prev, .lightbox .lb-next { position: fixed; }
     .lb-page { max-width: 1240px; margin: 0 auto; padding: 56px 88px 72px; }
     .lb-head { margin-bottom: 22px; max-width: 62ch; }
     .lb-cat { margin: 0 0 4px; color: var(--kelp); font-weight: 500; }
@@ -421,6 +421,10 @@
     .lb-img video { display: block; max-width: 100%; max-height: 78vh; }
     .lb-tools { padding-top: 12px; border-top: 1px solid var(--line); color: var(--slate); }
     .lb-img video { cursor: zoom-in; }
+
+    /* About photo: whole picture, same hover as the gallery */
+    #panel-about .portrait { aspect-ratio: auto; padding: 0; border: 0; background: none; display: block; width: 100%; }
+    #panel-about .portrait img { height: auto; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -678,10 +682,10 @@
   <!-- ================= ABOUT ================= -->
   <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="-1">
     <div class="about">
-      <div class="portrait">
+      <button class="portrait" type="button" data-kind="portrait" aria-label="See the photo larger"><span class="zoom">
         <!-- Swap for: <img src="images/about/portrait.jpg" alt="Describe the photo"> -->
-        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling at a campsite in Zion">
-      </div>
+        <img src="images/about/portrait.jpg" alt="Natalie Tarbox smiling at a campsite in Zion"></span>
+      </button>
       <div>
         <div class="sec-head"><h2>About</h2></div>
         <div class="prose">
@@ -1034,6 +1038,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.kind === "map") openLightbox(MAP_VIEW.items, MAP_VIEW.first[i]);
   if (b.dataset.kind === "app") openLightbox(APP_VIEW.items, APP_VIEW.first[i]);
   if (b.dataset.kind === "cat") openLightbox(CAT_PHOTOS, i);
+  if (b.dataset.kind === "portrait") openLightbox(["images/about/portrait.jpg"]);
   if (b.dataset.kind === "hl") openLightbox(HL_VIEW.items, HL_VIEW.first[i]);
 });
 

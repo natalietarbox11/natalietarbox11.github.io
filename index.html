@@ -1408,6 +1408,18 @@ function layoutOffClock() {
   const colW = ((box.clientWidth || 1176) - 12 * (n - 1)) / n, gap = 12 / colW;
   const ratio = (p) => { const s = IMG_SIZES[thumb(p)]; return s ? s[1] / s[0] : 1.33; };
   const items = OFF_CLOCK.map((p, i) => ({ p, i, r: ratio(p) }));
+  /* On a full-width screen, a hand-picked mosaic: column tops of different heights, longest columns in the middle */
+  if (n === 4) {
+    const at = (name) => items.find((it) => it.p.endsWith("/" + name + ".jpg"));
+    const plan = [["savannah-kayak", "chicken", "point-reyes"], ["the-wave", "arches", "acadia-tent"],
+      ["zion-subway", "white-sands", "orcas-island"], ["yosemite-river", "orcas-dog", "desolation-2"]];
+    const used = plan.flat();
+    if (used.every((x) => at(x)) && items.every((it) => used.some((x) => it.p.endsWith("/" + x + ".jpg")))) {
+      box.innerHTML = plan.map((col) => `<div class="oc-col">${col.map((x) => { const { p, i } = at(x);
+        return `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`; }).join("")}</div>`).join("");
+      return;
+    }
+  }
   const first = items.slice(0, n), rest = items.slice(n);
   let best = null, bestSpread = Infinity;
   const total = Math.pow(n, rest.length);

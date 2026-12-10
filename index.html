@@ -1389,8 +1389,7 @@ document.addEventListener("click", (e) => {
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["sequoia-sunset", "yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "utah-sunset",
-  "orcas-island", "desolation-2", "acadia-beach", "zion-subway", "savannah-kayak", "orcas-dog", "chile-coast", "desolation", "acadia-tent"]
+const OFF_CLOCK = ["yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "desolation", "acadia-tent"]
   .map((n) => `images/offclock/${n}.jpg`);
 /* Photos fill across each row first, so the first few sit along the top */
 function layoutOffClock() {

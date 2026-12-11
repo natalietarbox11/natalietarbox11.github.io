@@ -1208,7 +1208,7 @@ const STORIES = [
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
     text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. Mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer, and performed case studies on how wildfire and prescribed burning shaped forest recovery in Arizona's North Kaibab Ranger District.",
     images: ["images/trail/jpl-team.jpg"],
-    more: 'See the drought and fire maps on the <a href="#cartography">Cartography</a> tab' },
+    more: 'See my work on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
     text: "Studying how parasitic barnacles affect local crab species and the ecological ripple effects across their range along the California coast. Developed laboratory techniques for parasite dissection and classification as well as caring for the affected crabs.", images: ["images/trail/seagrant-crab.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
@@ -1369,7 +1369,22 @@ function buildTrail(trail, stops) {
   }).join("");
 
   const line = trail.querySelector(".trail-line path");
+  /* Cards on the two sides overlap: each one starts a short step below the card before it,
+     but never closer than a small gap to the card above it on its own side */
+  function packStops() {
+    const stops = [...trail.querySelectorAll(".stop")];
+    stops.forEach((st) => { st.style.marginTop = ""; st.style.marginBottom = ""; });
+    if (window.matchMedia("(max-width: 820px)").matches || stops.length < 2) return;
+    const h = stops.map((st) => st.offsetHeight), t = [0], STEP = 150, GAP = 36;
+    for (let i = 1; i < stops.length; i++) t[i] = Math.max(t[i - 1] + STEP, i > 1 ? t[i - 2] + h[i - 2] + GAP : 0);
+    const end = Math.max(...stops.map((_, i) => t[i] + h[i]));
+    stops.forEach((st, i) => {
+      st.style.marginTop = i ? `${t[i] - (t[i - 1] + h[i - 1])}px` : "0px";
+      st.style.marginBottom = i === stops.length - 1 ? `${end - (t[i] + h[i])}px` : "0px";
+    });
+  }
   function drawLine() {
+    packStops();
     const box = trail.getBoundingClientRect();
     const ends = [...trail.querySelectorAll(".trail-end")].map((e) => e.getBoundingClientRect());
     const marks = [...trail.querySelectorAll(".marker")].map((m) => m.getBoundingClientRect());

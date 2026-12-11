@@ -1411,8 +1411,8 @@ function layoutOffClock() {
   /* On a full-width screen, a hand-picked mosaic: column tops of different heights, longest columns in the middle */
   if (n === 4) {
     const at = (name) => items.find((it) => it.p.endsWith("/" + name + ".jpg"));
-    const plan = [["savannah-kayak", "chicken", "point-reyes"], ["the-wave", "arches", "acadia-tent"],
-      ["zion-subway", "white-sands", "orcas-island"], ["yosemite-river", "orcas-dog", "desolation-2"]];
+    const plan = [["savannah-kayak", "chicken", "yosemite-river"], ["the-wave", "acadia-tent", "arches"],
+      ["zion-subway", "desolation-2", "orcas-island"], ["point-reyes", "orcas-dog", "white-sands"]];
     const used = plan.flat();
     if (used.every((x) => at(x)) && items.every((it) => used.some((x) => it.p.endsWith("/" + x + ".jpg")))) {
       box.innerHTML = plan.map((col) => `<div class="oc-col">${col.map((x) => { const { p, i } = at(x);

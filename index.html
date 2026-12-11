@@ -8,12 +8,18 @@
   <link rel="canonical" href="https://natalietarbox11.github.io/">
   <meta property="og:type" content="website">
   <meta name="google-site-verification" content="K7w5Shth5ufFeHDNNd3vpZabaw6itYs_Yd4xwtXDSPE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:site_name" content="Natalie Tarbox">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Natalie Tarbox | GIS and Conservation Portfolio">
   <meta property="og:description" content="Conservation GIS, web apps, and cartography by Natalie Tarbox.">
   <meta property="og:url" content="https://natalietarbox11.github.io/">
-  <meta property="og:image" content="https://natalietarbox11.github.io/images/about/portrait.jpg">
+  <meta property="og:image" content="https://natalietarbox11.github.io/images/about/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Natalie Tarbox, conservation GIS and cartography">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Natalie Tarbox","jobTitle":"GIS Specialist","url":"https://natalietarbox11.github.io/","image":"https://natalietarbox11.github.io/images/about/portrait.jpg","worksFor":{"@type":"GovernmentOrganization","name":"City of Sunnyvale"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"},"sameAs":["https://www.linkedin.com/in/natalie-tarbox-78b8a515b/","https://github.com/natalietarbox11"]}</script>
   <link rel="preload" href="fonts/oooh-baby-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/karla-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +38,7 @@
        ========================================================= */
     :root {
       --storm:      #2f4a3a;  /* stormy blue: header band, headings */
-      --slate:      #526a5a;  /* softer storm: secondary text */
+      --slate:      #4d6455;  /* softer storm: secondary text */
       --foam:       #c6d5c3;  /* sea foam: header contours */
       --dune:       #c4975a;  /* dune gold: active tab, focus */
       --tide:       #8fa393;  /* page contours */
@@ -469,14 +475,14 @@
     .offclock .group-label { margin-top: 0; }
     .tab-intro { max-width: none; }
     .tab-intro a { color: inherit; text-decoration-color: var(--dune); text-underline-offset: 3px; }
-    .tab-intro a { color: #8f6c9c; text-decoration-color: #8f6c9c; }
+    .tab-intro a { color: #6e4f7a; text-decoration-color: #8f6c9c; }
 
     /* Project pages: text runs the full width */
     .lb-head, .lb-cap { max-width: none; }
     .lb-head h3 { max-width: none; }
 
     /* Links to other tabs, same look everywhere */
-    .tab-intro a, .tab-link, .stop-more a { color: #8f6c9c; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; }
+    .tab-intro a, .tab-link, .stop-more a { color: #6e4f7a; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; }
     /* Reserved image space so nothing shifts while loading */
     .zoom img, .portrait img, .offclock-grid img { height: auto; }
     .tile .zoom img, .cat-photos .zoom img, .stop-pics .zoom img { height: 100%; }
@@ -510,19 +516,30 @@
 
 
     /* Every link is the squiggle purple */
-    a, .tab-intro a, .tab-link, .stop-more a, .prose a, .more-links a, .lb-cap a { color: #8f6c9c; text-decoration-color: #8f6c9c; }
-    .more-links summary { color: #8f6c9c; text-decoration-color: #8f6c9c; }
-    .lb-head .go-top, .lb-cap .go-top { color: #8f6c9c; border-color: #8f6c9c; }
-    footer nav a { color: #8f6c9c; }
-    .story-text a { color: #8f6c9c; text-decoration: underline; text-underline-offset: 3px; }
+    a, .tab-intro a, .tab-link, .stop-more a, .prose a, .more-links a, .lb-cap a { color: #6e4f7a; text-decoration-color: #8f6c9c; }
+    .more-links summary { color: #6e4f7a; text-decoration-color: #8f6c9c; }
+    .lb-head .go-top, .lb-cap .go-top { color: #6e4f7a; border-color: #8f6c9c; }
+    footer nav a { color: #6e4f7a; }
+    .story-text a { color: #6e4f7a; text-decoration: underline; text-underline-offset: 3px; }
     .band p .band-link { color: #cdb8d6; text-decoration: underline; text-decoration-color: #8f6c9c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
     .more-links .more-title { margin: 0; font-weight: 600; color: var(--storm); }
-    .rel-link { background: none; border: 0; padding: 0; font: inherit; color: #8f6c9c; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; cursor: pointer; }
+    .rel-link { background: none; border: 0; padding: 0; font: inherit; color: #6e4f7a; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; cursor: pointer; }
 
     .stop-pics button { position: relative; }
     .play-badge { position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border-radius: 50%; background: rgba(245, 241, 232, 0.92); pointer-events: none; }
     .play-badge::after { content: ""; position: absolute; left: 10px; top: 7px; border-left: 9px solid var(--storm); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+
+    /* Accessibility: darker focus ring, hidden headings, one-line date ranges */
+    :focus-visible { outline: 3px solid #6e4f7a; outline-offset: 3px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    /* Phones: tabs in one row you can swipe sideways */
+    @media (max-width: 600px) {
+      [role="tablist"] { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+      [role="tablist"]::-webkit-scrollbar { display: none; }
+      [role="tab"] { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+      [role="tablist"] { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 28px; }
+    }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -578,10 +595,10 @@
     /* ---------- Critters ----------
        One small character per stop, each doing one simple thing.
        They reset when the note leaves the screen and play again on return. */
-    .egg { position: absolute; bottom: calc(100% + 2px); pointer-events: none; }
-    .stop:nth-of-type(odd) .egg { left: 14px; }
-    .stop:nth-of-type(even) .egg { right: 14px; }
-    .egg svg { display: block; overflow: visible; }
+    /* Each critter sits inside its own card, in the top corner, so it never runs into another card */
+    .egg { position: absolute; top: 16px; right: 18px; width: 64px; height: 44px; pointer-events: none; display: flex; align-items: center; justify-content: flex-end; }
+    .egg svg { display: block; overflow: visible; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .note .when, .note h3, .note .meta { padding-right: 76px; }
     .egg [class] { transform-box: fill-box; }
 
     /* pin drops in */
@@ -622,7 +639,7 @@
     .play .sat-orbit { animation: orbit 2.6s cubic-bezier(.45,.05,.4,1) 0.2s; }
 
     /* crab scuttles in sideways */
-    .scuttle { opacity: 0; transform: translateX(70px); }
+    .scuttle { opacity: 0; transform: translateX(18px); }
     .scuttle .legs { transform-origin: 50% 0; }
     .play .scuttle { animation: scuttle 1.3s ease-out 0.2s forwards; }
     .play .scuttle .legs { animation: legs 0.14s linear 0.2s 9 alternate; }
@@ -663,13 +680,13 @@
     @keyframes toss { 0%,100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-34px) rotate(200deg); } 80% { transform: translateY(0) rotate(360deg); } }
     @keyframes unroll { to { transform: scaleX(1); } }
     @keyframes orbit { to { transform: rotate(360deg); } }
-    @keyframes scuttle { from { opacity: 1; transform: translateX(70px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes scuttle { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
     @keyframes legs { to { transform: rotate(10deg); } }
     @keyframes blow {
-      0% { opacity: 0; transform: translate(-90px, -26px) rotate(-70deg); }
+      0% { opacity: 0; transform: translate(-34px, -10px) rotate(-60deg); }
       15% { opacity: 1; }
-      40% { transform: translate(-55px, -8px) rotate(25deg); }
-      65% { transform: translate(-22px, -16px) rotate(-18deg); }
+      40% { transform: translate(-22px, -3px) rotate(22deg); }
+      65% { transform: translate(-9px, -6px) rotate(-14deg); }
       85% { transform: translate(-5px, -3px) rotate(8deg); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0); }
     }
@@ -688,6 +705,11 @@
       .grow, .unroll, .spin, .wave-in { transform: none; }
       .play *, .play { animation: none !important; }
     }
+
+    /* drifts up into place */
+    .rise { opacity: 0; transform: translateY(10px); }
+    .play .rise { animation: rise 0.8s cubic-bezier(.2,.8,.3,1) 0.2s forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
 
     /* ---------- Footer ---------- */
     footer {
@@ -790,7 +812,7 @@
       <div>
         <div class="prose">
           <p>Welcome and hello! I'm a GIS and conservation storyteller interested in what drives people to care for the natural world and their communities, and how access to maps and GIS resources shapes those relationships. As a GIS Specialist at the <a href="https://www.sunnyvale.ca.gov/" target="_blank" rel="noopener">City of Sunnyvale</a>, I build accessible public maps and apps. Previously, as a <a href="https://experience.arcgis.com/experience/4822a971c57f47df8ca862ea670f40bb/page/The-Dangermond-Fellowship/" target="_blank" rel="noopener">Dangermond Fellow</a> at the <a href="https://www.audubon.org/" target="_blank" rel="noopener">National Audubon Society</a>, I built web apps and outreach maps for bird conservation and community science. Across my work, I strive to build equitable resources for community resilience and conservation. I do my best storytelling when starting with relationships built on trust between people, wildlife, and the places we share.</p>
-          <p>I grew up in the Bay Area, California, and studied Environmental Studies and Spatial Science at UC Santa Barbara. Across my academic and professional careers, I've explored conservation GIS, ecological field research, and environmental justice and education. I've mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve in Santa Barbara. Thanks for visiting my page!</p>
+          <p>I grew up in the Bay Area, California, and studied Environmental Studies and Spatial Science at UC Santa Barbara. Through my studies and work, I've explored conservation GIS, ecological field research, and environmental justice and education. I've mapped drought and wildfire at NASA JPL, worked with Indigenous communities on place-based conservation in southern Chile, and spent three years protecting shorebirds at Coal Oil Point Reserve in Santa Barbara. Thanks for visiting my page!</p>
         </div>
       </div>
     </div>
@@ -803,6 +825,7 @@
 
   <!-- ================= HIGHLIGHTS ================= -->
   <section role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="-1" hidden>
+    <h2 class="visually-hidden">Highlights</h2>
     <p class="tab-intro">These are the projects I'm most proud of and had the most fun making. They're a handful of favorites pulled from my <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs.</p>
     <div class="hl-grid" id="highlight-grid"></div>
   </section>
@@ -931,7 +954,7 @@ const APPS = [
       ["Todd Wildlife Sanctuary", "https://www.audubon.org/todd-wildlife"],
       ["Trinity River", "https://www.audubon.org/trinity-river/visit"]
     ], images: ["images/apps/icm-centers.jpg"],
-    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three more from an earlier pilot phase. Maps feature trails and visitor features including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with training sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
+    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three more from an earlier pilot phase. Maps show trails and visitor amenities including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with hands-on sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple Experience Builder & Dashboard", video: "images/apps/video/bird-friendly-maple.mp4", tools: "Survey123 Connect, ArcGIS Notebooks, Experience Builder, Dashboards, Arcade, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
     description: "Built to connect people with maple producers who manage their sugarbush forests using bird-friendly practices across Vermont, New York, Maine, Wisconsin, and Connecticut. Designed a staff survey and a producer survey that feed a public site with a custom basemap, an embedded dashboard, and a daily script that swaps a scarlet tanager placeholder for producer photos as they come in." },
@@ -953,7 +976,7 @@ const APPS = [
   { group: NAS, title: "Climate Watch Experience Builder & Dashboard", video: "images/apps/video/climate-watch.mp4", tools: "ArcGIS Pro, Experience Builder, Dashboards", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
     description: "Updated the 2025 dataset for Climate Watch, Audubon's community science program where volunteers survey 12 bird species twice a year to track how birds respond to climate change, and managed the program's data reviewer dashboard and app." },
-  { group: SV, title: "City of Sunnyvale GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
+  { group: SV, title: "GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
     link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
     description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
   { group: SV, title: "Zoning Experience Builder", tools: "Experience Builder, ArcGIS Pro", context: "City of Sunnyvale, Community Development", year: "2026",
@@ -1047,7 +1070,7 @@ function captioned(list) {
   const items = [], first = [];
   list.forEach((x) => {
     first.push(items.length);
-    const base = { title: x.title, meta: [x.context, x.year].filter(Boolean).join(", "), desc: x.description,
+    const base = { title: x.title, meta: [x.context, (x.year || "").replace(/ – /g, "\u00a0–\u00a0")].filter(Boolean).join(", "), desc: x.description,
       tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "", related: x.related || "" };
     if (live(x)) items.push({ ...base, embed: x.link, linkText: "Open in a new tab" });
     else if (x.video) items.push({ ...base, src: x.images[0], video: x.video });
@@ -1101,6 +1124,7 @@ document.getElementById("cat-talk").innerHTML = tile(CAT_TALK, 0, "talk");
 /* The viewer. Photos open on their own. Projects open as a full page: title, the map or live app, then the words. */
 const TAB_IDS = { "About": "about", "Highlights": "highlights", "Web Apps": "apps", "Cartography": "cartography", "Experience": "experience", "Volunteering": "volunteering", "Cats": "cats" };
 const tabLinks = (h) => h.replace(/\b(About|Highlights|Web Apps|Cartography|Experience|Volunteering|Cats) tab/g, (m, t) => `<a class="tab-link" href="#${TAB_IDS[t]}">${t}</a> tab`);
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lb = document.getElementById("lightbox");
 lb.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) lb.close(); });
 let LB = [], LBi = 0;
@@ -1112,14 +1136,14 @@ function lbRender() {
     ${it.link ? `<a class="go go-top" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}` : "";
   document.getElementById("lb-img").innerHTML = it.embed
     ? `<iframe src="${esc(it.embed)}" title="${esc(it.title)}" loading="lazy" allow="geolocation; fullscreen" allowfullscreen></iframe>`
-    : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" autoplay muted loop playsinline></video>`
+    : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" ${REDUCED ? "" : "autoplay "}muted loop playsinline controls></video>`
     : it.images && it.images.length > 1 ? slideshow(it.images, it.title)
-    : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
+    : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || it.alt || "")}">` : placeholder("Image coming soon");
   document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${tabLinks(esc(it.desc))}</p>` : ""}${it.related ? `<p class="lb-related">Related project: <button type="button" class="rel-link" data-rel="${esc(it.related)}">${esc(it.related)}</button></p>` : ""}${it.more || ""}
     ${it.tools ? `<p class="lb-tools"><strong>Tools:</strong> ${esc(it.tools)}</p>` : ""}
-    ${it.src ? `<p class="meta lb-hint">Click the ${it.video ? "video" : "image"} to see it full screen.</p>` : ""}` : "";
+    ${it.src ? `<p class="meta lb-hint">${it.video ? "Use the video controls to pause it or see it full screen." : "Click the image to see it full screen."}</p>` : ""}` : "";
   const vid = document.querySelector("#lb-img video");
-  if (vid) vid.addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else if (vid.requestFullscreen) vid.requestFullscreen(); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); });
+
   const im = document.querySelector("#lb-img img");
   if (im && page) im.addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -1164,6 +1188,17 @@ document.addEventListener("click", (e) => {
   if (b.dataset.kind === "talk") openLightbox(captioned([CAT_TALK]).items);
 });
 
+/* Phones: keep the chosen tab in view in the swipeable tab row */
+function showActiveTab() {
+  const list = document.querySelector('[role="tablist"]'), t = list && list.querySelector('[aria-selected="true"]');
+  if (!t || list.scrollWidth <= list.clientWidth) return;
+  const left = t.offsetLeft - list.offsetLeft, right = left + t.offsetWidth;
+  if (left < list.scrollLeft || right > list.scrollLeft + list.clientWidth - 28) list.scrollLeft = Math.max(0, right - list.clientWidth + 40);
+}
+document.querySelectorAll('[role="tab"]').forEach((t) => t.addEventListener("click", () => requestAnimationFrame(showActiveTab)));
+window.addEventListener("hashchange", () => requestAnimationFrame(showActiveTab));
+window.addEventListener("load", showActiveTab);
+
 /* Tabs: one section at a time, and the address bar remembers which */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const tabbar = document.querySelector(".tabbar");
@@ -1199,13 +1234,13 @@ show(location.hash.slice(1));
    ========================================================= */
 const STORIES = [
   { when: "Aug 2026 – Present", role: "GIS Specialist", org: "City of Sunnyvale", critter: "pin",
-    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. Teach and mentor five GIS interns.",
+    text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and made a map series to inform a new tobacco retailer ordinance. Teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS online environment of over 850 users and served as primary GIS Helpdesk contact. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-dangermond.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-team.jpg"],
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS Online environment of over 850 users and served as primary GIS Helpdesk contact. Built a system of 24 interactive visitor maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-dangermond.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-team.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development. Lead tours and educational groups around the reserve to build community knowledge of threatened shorebird species and protection efforts.", images: ["images/trail/copr-pelicans.jpg", "images/trail/copr-plover-chick.jpg", "images/trail/copr-binoculars.jpg", "images/trail/video/copr-plover.mp4"] },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development. Led tours and educational groups around the reserve to build community knowledge of threatened shorebird species and protection efforts.", images: ["images/trail/copr-pelicans.jpg", "images/trail/copr-plover-chick.jpg", "images/trail/copr-binoculars.jpg", "images/trail/video/copr-plover.mp4"] },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories. Onboarded additional GIS research assistants to expand the project team. Produced an authoritative GIS dataset used to study governmental land-use exploitation within Mapuche communities." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
@@ -1213,14 +1248,14 @@ const STORIES = [
     images: ["images/trail/jpl-team.jpg"],
     more: 'See my work on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
-    text: "Studying how parasitic barnacles affect local crab species and the ecological ripple effects across their range along the California coast. Developed laboratory techniques for parasite dissection and classification as well as caring for the affected crabs.", images: ["images/trail/seagrant-crab.jpg"] },
+    text: "Studying how parasitic barnacles affect local crab species and the ecological ripple effects across their range along the California coast. Developed laboratory techniques for parasite dissection and classification and cared for the affected crabs.", images: ["images/trail/seagrant-crab.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     images: ["images/trail/sedgwick-oaks.jpg"],
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve, California, to support oak tree resilience research. Field data was used to evaluate the burn's ecological impacts within the oak tree forest and identify future prescribed burn sites." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail in California to improve ecological health and safe recreation practices. U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-claws.jpg"] },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail in California to improve ecological health and safe recreation practices. The U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-claws.jpg"] },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
-    text: "Collecting migrational bird-window collision data on UC Santa Barbara campus to propose bird-safe retrofits to university leadership. Produced a public flyer series to raise awareness of our project and bird-window collisions, how to prevent collisions at home, and what to do if you find an injured bird.",
+    text: "Collecting migrational bird-window collision data on the UC Santa Barbara campus to propose bird-safe retrofits to university leadership. Produced a public flyer series to raise awareness of our project and bird-window collisions, how to prevent collisions at home, and what to do if you find an injured bird.",
     images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
   { when: "Jun 2021 – Nov 2021", role: "Environmental Outreach Intern", org: "NASA", critter: "globe",
     text: "Writing and designing public outreach one-pagers on NASA Applied Sciences projects advancing the UN Sustainable Development Goals across 14 countries to provide non-technical insight into project statuses. The series covered project topics including ecological forecasting, aquaculture siting, invasive plant management, habitat mapping, and forest resilience.",
@@ -1238,7 +1273,7 @@ const VOLUNTEERING = [
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
     text: "Designing and leading outdoor marine science lessons for fifth grade students. Developed lesson plans on topics including coastal dune plant adaptations and oil rig decommissioning strategies in Santa Barbara.", images: ["images/trail/kids-in-nature.jpg"] },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Transitioned into a paid employee after first volunteering." }
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Transitioned into a paid role after first volunteering." }
 ];
 
 /* ---------- Critters ----------
@@ -1250,15 +1285,9 @@ const CRITTERS = {
     <ellipse class="shadow" cx="22" cy="55" rx="8" ry="2.6" fill="rgba(47,74,58,.22)"/>
     <g class="drop"><path d="M22 54 C15 43 8 36 8 24 A14 14 0 1 1 36 24 C36 36 29 43 22 54Z" fill="${P}"/><circle cx="22" cy="24" r="5.5" fill="${SHELL}"/></g></svg>`,
 
-  bird: `<svg width="56" height="44" viewBox="0 0 56 44"><g class="fly">
-    <path d="M40 24 L52 20 L48 28Z" fill="#1e2a22"/>
-    <ellipse cx="30" cy="26" rx="13" ry="9" fill="#c8382c"/>
-    <ellipse cx="27" cy="29" rx="8" ry="5" fill="#d4483a"/>
-    <circle cx="18" cy="19" r="7" fill="#c8382c"/>
-    <circle cx="16" cy="18" r="1.6" fill="#1e2a22"/><circle cx="15.6" cy="17.5" r=".5" fill="${SHELL}"/>
-    <path d="M11 19 L6 20.5 L11 22Z" fill="#b9b2a4"/>
-    <path class="wing" d="M26 22 Q34 14 42 20 Q34 24 26 24Z" fill="#1e2a22"/>
-    <path d="M27 35 L26 41 M33 35 L34 41" stroke="#5b5f62" stroke-width="1.6" stroke-linecap="round"/></g></svg>`,
+  bird: `<svg width="60" height="40" viewBox="0 0 60 40"><g class="seq" fill="${S}">
+    <path style="--i:0" d="M6 24 Q13 15 21 22 Q29 15 36 24 Q28 20 21 27 Q14 20 6 24Z"/>
+    <path style="--i:1" d="M34 12 Q39 6 45 11 Q51 6 56 12 Q50 9 45 14 Q40 9 34 12Z"/></g></svg>`,
 
   paws: `<svg width="140" height="38" viewBox="0 0 140 38"><g class="seq" fill="${S}" opacity=".8">${[[12,26],[44,14],[78,26],[112,14]].map(([x,y],n) =>
     `<g style="--i:${n}" transform="translate(${x} ${y}) rotate(90)"><ellipse cx="0" cy="3" rx="5.5" ry="4.5"/><circle cx="-6" cy="-4" r="2"/><circle cx="-2" cy="-7" r="2"/><circle cx="2.5" cy="-7" r="2"/><circle cx="6.5" cy="-4" r="2"/></g>`).join("")}</g></svg>`,
@@ -1269,39 +1298,17 @@ const CRITTERS = {
     <path class="grow late" d="M25 35 Q13 34 11 23 Q22 23 25 35Z" fill="#8bb174"/>
     <path class="grow later" d="M25 29 Q28 17 40 16 Q39 28 25 29Z" fill="#8bb174"/></svg>`,
 
-  plover: `<svg width="66" height="48" viewBox="0 0 66 48"><g class="walk">
-    <g class="leg-a"><path d="M31 35 L30 46" stroke="#3a3f42" stroke-width="2" stroke-linecap="round"/></g>
-    <g class="leg-b"><path d="M37 35 L38 46" stroke="#3a3f42" stroke-width="2" stroke-linecap="round"/></g>
-    <path d="M50 26 L63 24 L54 31Z" fill="#b2a690"/>
-    <ellipse cx="37" cy="28" rx="15" ry="9.5" fill="${SHELL}"/>
-    <path d="M23 23 C29 15 46 15 56 24 C47 27 35 27 23 26Z" fill="#c9bda9"/>
-    <path d="M33 22 C40 20 48 21 54 24" stroke="#a69a85" stroke-width="1" fill="none"/>
-    <circle cx="20" cy="18" r="9" fill="${SHELL}"/>
-    <path d="M12 15 C13 8 26 7 29 14 C24 12 17 12 12 15Z" fill="#c9bda9"/>
-    <path d="M13 13.5 C16 11 21 10.6 24.5 12 L24 14.2 C20 13.2 16.5 13.6 13.6 15.6Z" fill="#1e2a22"/>
-    <path d="M19 17.5 L27.5 16.5 L26.5 20.5 L20 20.5Z" fill="#1e2a22"/>
-    <circle cx="18" cy="19" r="2" fill="#1e2a22"/><circle cx="17.4" cy="18.4" r=".5" fill="${SHELL}"/>
-    <path d="M25 23 C28.5 25 28.5 30 25 32.5 C22.5 30 22.5 26 25 23Z" fill="#1e2a22"/>
-    <path d="M11.5 19 L3.5 20.1 L11.5 21.2Z" fill="#1e2a22"/></g></svg>`,
+  plover: `<svg width="110" height="34" viewBox="0 0 110 34"><g class="seq" stroke="${S}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85">${[[12,22],[38,12],[64,22],[90,12]].map(([x,y],n) =>
+    `<g style="--i:${n}" transform="translate(${x} ${y}) rotate(90)"><path d="M0 3 L0 -6 M0 -1 L-5 -6 M0 -1 L5 -6"/></g>`).join("")}</g></svg>`,
 
-  cap: `<svg width="56" height="52" viewBox="0 0 56 52"><g class="toss">
-    <path d="M14 26 L14 34 Q28 41 42 34 L42 26Z" fill="#2f4a3a"/>
-    <path d="M28 12 L54 22 L28 32 L2 22Z" fill="#3c5a45"/>
-    <circle cx="28" cy="22" r="1.8" fill="${D}"/>
-    <path d="M28 22 L44 27 L44 37" stroke="${D}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <path d="M42 37 L46 37 L45 43 L43 43Z" fill="${D}"/></g></svg>`,
 
-  scroll: `<svg width="64" height="48" viewBox="0 0 64 48">
-    <g class="unroll"><rect x="8" y="8" width="50" height="34" rx="2" fill="#efe3c8"/>
-      <path d="M14 34 C22 26 28 32 34 24 S48 18 52 14" fill="none" stroke="${P}" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>
-      <path d="M47 30 L51 34 M51 30 L47 34" stroke="${S}" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M14 14 L24 14 M14 18 L20 18" stroke="#b9a27d" stroke-width="1.4" stroke-linecap="round"/></g>
-    <rect x="4" y="6" width="8" height="38" rx="4" fill="#d9c7a4"/></svg>`,
+  scroll: `<svg width="60" height="44" viewBox="0 0 60 44"><g class="unroll">
+    <path d="M4 8 L20 4 L20 38 L4 42Z" fill="#d8c3a0"/><path d="M20 4 L38 8 L38 42 L20 38Z" fill="#e8dcc3"/><path d="M38 8 L56 4 L56 38 L38 42Z" fill="#d8c3a0"/>
+    <path d="M9 32 C16 26 22 30 28 22 S42 16 50 12" fill="none" stroke="${P}" stroke-width="1.8" stroke-dasharray="1 4" stroke-linecap="round"/></g></svg>`,
 
-  satellite: `<svg width="60" height="60" viewBox="0 0 60 60">
-    <ellipse cx="30" cy="30" rx="23" ry="23" fill="none" stroke="${P}" stroke-width="1.3" stroke-dasharray="1 4" stroke-linecap="round"/>
-    <circle cx="30" cy="30" r="10" fill="#8fa393"/><path d="M24 26 Q28 22 32 25 Q35 29 31 31 Q27 34 24 31Z M33 33 Q37 32 37 36 Q34 38 33 35Z" fill="#a3b18a"/>
-    <g class="sat-orbit"><g transform="translate(46 12) rotate(30)"><rect x="-3" y="-3" width="6" height="6" rx="1" fill="${D}"/><rect x="-12" y="-2" width="7" height="4" fill="${S}"/><rect x="5" y="-2" width="7" height="4" fill="${S}"/></g></g></svg>`,
+  satellite: `<svg width="60" height="44" viewBox="0 0 60 44"><g class="rise"><g transform="rotate(-18 30 22)">
+    <rect x="4" y="16" width="16" height="12" rx="1" fill="${S}"/><rect x="40" y="16" width="16" height="12" rx="1" fill="${S}"/>
+    <path d="M20 22 L40 22" stroke="${S}" stroke-width="2"/><rect x="24" y="14" width="12" height="16" rx="2" fill="${D}"/></g></g></svg>`,
 
   araucaria: `<svg width="56" height="64" viewBox="0 0 56 64"><g class="grow" stroke-linecap="round" fill="none">
     <path d="M28 62 L28 16" stroke="#7a5a3a" stroke-width="3"/>
@@ -1310,22 +1317,17 @@ const CRITTERS = {
     <path d="M16 17 C20 19 25 18 28 14 C31 18 36 19 40 17" stroke="${G}" stroke-width="3"/>
     <g fill="${G}"><circle cx="5" cy="35" r="2"/><circle cx="51" cy="35" r="2"/><circle cx="10" cy="25" r="1.8"/><circle cx="46" cy="25" r="1.8"/><circle cx="28" cy="10" r="2.6"/></g></g></svg>`,
 
-  crab: `<svg width="60" height="40" viewBox="0 0 60 40"><g class="scuttle">
-    <g stroke="#9c5a40" stroke-width="2" stroke-linecap="round" fill="none">
-      <g class="legs"><path d="M20 26 L11 30 M20 29 L12 35 M22 31 L16 38 M40 26 L49 30 M40 29 L48 35 M38 31 L44 38"/></g>
-      <path d="M25 18 L23 10 M35 18 L37 10 M21 20 L15 14 M39 20 L45 14"/></g>
-    <circle cx="13" cy="11" r="5" fill="#cf7a5a"/><circle cx="47" cy="11" r="5" fill="#cf7a5a"/>
-    <ellipse cx="30" cy="25" rx="13" ry="9" fill="#cf7a5a"/>
-    <circle cx="23" cy="9" r="2.4" fill="#1e2a22"/><circle cx="37" cy="9" r="2.4" fill="#1e2a22"/>
-    <path d="M26 28 Q30 31 34 28" stroke="#8f3f2a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg>`,
+  crab: `<svg width="60" height="40" viewBox="0 0 60 40"><g class="scuttle" fill="#b9805f" stroke="#b9805f" stroke-linecap="round">
+    <path d="M19 26 L11 31 M20 30 L13 36 M41 26 L49 31 M40 30 L47 36 M24 19 L16 12 M36 19 L44 12" stroke-width="2.2" fill="none"/>
+    <circle cx="14" cy="10" r="5" stroke="none"/><circle cx="46" cy="10" r="5" stroke="none"/>
+    <path d="M17 26 A13 9 0 0 1 43 26 Z" stroke="none"/></g></svg>`,
 
   leaf: `<svg width="48" height="48" viewBox="0 0 48 48"><g class="blow">
     <path d="M24 4 C28 5 26 10 30 11 C35 11 33 17 30 18 C35 19 35 25 30 26 C33 30 28 34 25 36 L24 44 L23 36 C20 34 15 30 18 26 C13 25 13 19 18 18 C15 17 13 11 18 11 C22 10 20 5 24 4Z" fill="${G}"/>
     <path d="M24 8 L24 42" stroke="#58704f" stroke-width="1.3" stroke-linecap="round"/></g></svg>`,
 
   seastar: `<svg width="52" height="52" viewBox="0 0 52 52"><g class="spin">
-    <path d="M26 3 C29 14 31 17 49 19 C35 27 34 30 39 47 C29 37 23 37 13 47 C18 30 17 27 3 19 C21 17 23 14 26 3Z" fill="#e08a5f"/>
-    <g fill="#f6c7a8"><circle cx="26" cy="14" r="1.4"/><circle cx="37" cy="22" r="1.4"/><circle cx="33" cy="36" r="1.4"/><circle cx="19" cy="36" r="1.4"/><circle cx="15" cy="22" r="1.4"/><circle cx="26" cy="26" r="2"/></g></g></svg>`,
+    <path d="M26 3 C29 14 31 17 49 19 C35 27 34 30 39 47 C29 37 23 37 13 47 C18 30 17 27 3 19 C21 17 23 14 26 3Z" fill="#c9926a"/></g></svg>`,
 
   sign: `<svg width="60" height="60" viewBox="0 0 60 60"><g class="grow">
     <rect x="27" y="20" width="6" height="38" rx="1.5" fill="#8a6a4a"/>
@@ -1337,20 +1339,13 @@ const CRITTERS = {
     <path d="M28 6 L28 50 M6 28 L50 28" stroke="${S}" stroke-width="2.2"/>
     <g class="seq-fast" fill="${P}">${[11,17,23,33,39,45].flatMap((x) => [11,17,23,33,39,45].map((y) => [x, y])).map(([x,y],n) => `<circle style="--i:${n % 6 + Math.floor(n / 6)}" cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g></svg>`,
 
-  shell: `<svg width="70" height="48" viewBox="0 0 70 48">
-    <path class="wave-in" d="M4 42 C14 36 22 46 32 41 S50 36 66 42" fill="none" stroke="#8fa393" stroke-width="2" stroke-linecap="round"/>
-    <g class="wash"><g transform="translate(36 30)">
-      <path d="M0 -18 C-10 -18 -17 -8 -15 4 L15 4 C17 -8 10 -18 0 -18Z" fill="#f0c9b4"/>
-      <path d="M0 -18 L-9 4 M0 -18 L-3 4 M0 -18 L3 4 M0 -18 L9 4" stroke="#d99a85" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M-6 4 L6 4 L4 9 L-4 9Z" fill="#e7b49f"/></g></g></svg>`,
+  shell: `<svg width="52" height="46" viewBox="0 0 52 46"><g class="grow">
+    <path d="M26 4 C14 4 6 15 8 30 L44 30 C46 15 38 4 26 4Z" fill="#d6ad92"/>
+    <path d="M26 6 L15 30 M26 6 L22 30 M26 6 L30 30 M26 6 L37 30" stroke="#bf8f72" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M19 30 L33 30 L31 36 L21 36Z" fill="#bf8f72"/></g></svg>`,
 
-  globe: `<svg width="56" height="56" viewBox="0 0 56 56">
-    <defs><clipPath id="globe-clip"><circle cx="28" cy="28" r="20"/></clipPath></defs>
-    <circle cx="28" cy="28" r="20" fill="#8fa393"/>
-    <g clip-path="url(#globe-clip)"><g class="turn" fill="#a3b18a">
-      <path d="M10 18 Q16 12 22 16 Q24 22 18 26 Q12 26 10 18Z M26 30 Q32 28 34 34 Q32 42 28 44 Q24 38 26 30Z M36 14 Q44 12 46 20 Q42 24 38 22Z"/>
-      <path transform="translate(40 0)" d="M10 18 Q16 12 22 16 Q24 22 18 26 Q12 26 10 18Z M26 30 Q32 28 34 34 Q32 42 28 44 Q24 38 26 30Z M36 14 Q44 12 46 20 Q42 24 38 22Z"/></g></g>
-    <circle cx="28" cy="28" r="20" fill="none" stroke="${S}" stroke-width="1.6"/></svg>`
+  globe: `<svg width="52" height="52" viewBox="0 0 52 52"><g class="rise" fill="none" stroke="${S}" stroke-width="2">
+    <circle cx="26" cy="26" r="20" fill="#dbe6d6"/><ellipse cx="26" cy="26" rx="9" ry="20"/><path d="M6 26 L46 26 M9.5 16 L42.5 16 M9.5 36 L42.5 36"/></g></svg>`
 };
 
 /* ---------- Trails ---------- */
@@ -1432,6 +1427,8 @@ buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 /* Off the clock photo strip */
 const OFF_CLOCK = ["the-wave", "chicken", "point-reyes", "arches", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "acadia-tent", "chile-araucaria"]
   .map((n) => `images/offclock/${n}.jpg`);
+const OC_ALT = {"savannah-kayak": "Kayaking near Savannah, GA", "chicken": "Holding a chicken on Orcas Island, WA", "arches": "Hiking in Arches National Park, UT", "point-reyes": "Hiking in Point Reyes National Seashore, CA", "chile-araucaria": "Hiking near Villarrica, Chile", "acadia-tent": "In my tent at Acadia National Park, ME", "desolation-2": "Backpacking in Desolation Wilderness, CA", "the-wave": "Hiking The Wave, UT", "orcas-island": "Hiking in Turtleback Mountain Preserve, WA", "zion-subway": "Hiking in Zion National Park, UT", "orcas-dog": "Hiking in Turtleback Mountain Preserve, WA, with the dog I was dogsitting"};
+const ocAlt = (p) => OC_ALT[p.split("/").pop().replace(".jpg", "")] || "";
 /* Off the Clock: whole photos, never cropped. The first row keeps the order above, and the rest
    are spread across the columns in whatever way leaves the bottoms most even. */
 function layoutOffClock() {
@@ -1448,7 +1445,7 @@ function layoutOffClock() {
     const used = plan.flat();
     if (used.every((x) => at(x)) && items.every((it) => used.some((x) => it.p.endsWith("/" + x + ".jpg")))) {
       box.innerHTML = plan.map((col) => `<div class="oc-col">${col.map((x) => { const { p, i } = at(x);
-        return `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`; }).join("")}</div>`).join("");
+        return `<button type="button" data-kind="offclock" data-n="${i}" aria-label="${esc(ocAlt(p))}, see larger">${zoomImg(p, ocAlt(p))}</button>`; }).join("")}</div>`).join("");
       return;
     }
   }
@@ -1471,13 +1468,13 @@ function layoutOffClock() {
   const order = n === 4 ? [0, 3, 2, 1] : n === 3 ? [0, 2, 1] : [0, 1];
   order.forEach((k, pos) => { cols[pos] = sorted[k]; });
   box.innerHTML = cols.map((col) => `<div class="oc-col">${col.map(({ p, i }) =>
-    `<button type="button" data-kind="offclock" data-n="${i}" aria-label="See photo ${i + 1} larger">${zoomImg(p, "")}</button>`).join("")}</div>`).join("");
+    `<button type="button" data-kind="offclock" data-n="${i}" aria-label="${esc(ocAlt(p))}, see larger">${zoomImg(p, ocAlt(p))}</button>`).join("")}</div>`).join("");
 }
 layoutOffClock();
 addEventListener("resize", layoutOffClock);
 document.addEventListener("click", (e) => {
   const b = e.target.closest('[data-kind="offclock"]');
-  if (b) openLightbox(OFF_CLOCK, +b.dataset.n);
+  if (b) openLightbox(OFF_CLOCK.map((p) => ({ src: p, alt: ocAlt(p) })), +b.dataset.n);
 });
 
 

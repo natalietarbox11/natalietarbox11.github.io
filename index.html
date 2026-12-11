@@ -1369,14 +1369,15 @@ function buildTrail(trail, stops) {
   }).join("");
 
   const line = trail.querySelector(".trail-line path");
-  /* Cards on the two sides overlap: each one starts a short step below the card before it,
-     but never closer than a small gap to the card above it on its own side */
+  /* Cards on the two sides overlap a little: each one starts past the middle of the card
+     before it, so the order stays easy to follow, and never closer than a small gap to the
+     card above it on its own side */
   function packStops() {
     const stops = [...trail.querySelectorAll(".stop")];
     stops.forEach((st) => { st.style.marginTop = ""; st.style.marginBottom = ""; });
     if (window.matchMedia("(max-width: 820px)").matches || stops.length < 2) return;
-    const h = stops.map((st) => st.offsetHeight), t = [0], STEP = 150, GAP = 36;
-    for (let i = 1; i < stops.length; i++) t[i] = Math.max(t[i - 1] + STEP, i > 1 ? t[i - 2] + h[i - 2] + GAP : 0);
+    const h = stops.map((st) => st.offsetHeight), t = [0], GAP = 36;
+    for (let i = 1; i < stops.length; i++) t[i] = Math.max(t[i - 1] + h[i - 1] * 0.6, i > 1 ? t[i - 2] + h[i - 2] + GAP : 0);
     const end = Math.max(...stops.map((_, i) => t[i] + h[i]));
     stops.forEach((st, i) => {
       st.style.marginTop = i ? `${t[i] - (t[i - 1] + h[i - 1])}px` : "0px";

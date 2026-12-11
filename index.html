@@ -28,17 +28,17 @@
        Coastal palette. Change colors here and they update everywhere.
        ========================================================= */
     :root {
-      --storm:      #2e4250;  /* stormy blue: header band, headings */
-      --slate:      #4a6170;  /* softer storm: secondary text */
-      --foam:       #bcd0d6;  /* sea foam: header contours */
+      --storm:      #2f4a3a;  /* stormy blue: header band, headings */
+      --slate:      #526a5a;  /* softer storm: secondary text */
+      --foam:       #c6d5c3;  /* sea foam: header contours */
       --dune:       #c4975a;  /* dune gold: active tab, focus */
-      --tide:       #8a9ea6;  /* page contours */
-      --kelp:       #3b5563;  /* links, small labels */
+      --tide:       #8fa393;  /* page contours */
+      --kelp:       #3c5a45;  /* links, small labels */
       --sand:       #e8dfcf;  /* page background */
       --shell:      #f5f1e8;  /* cards, frames */
       --wet-sand:   #d9ccb4;  /* placeholders */
-      --ink:        #1f2a31;  /* body text */
-      --line:       rgba(46, 66, 80, 0.16);
+      --ink:        #1e2a22;  /* body text */
+      --line:       rgba(47, 74, 58, 0.16);
 
       --display: "Oooh Baby", "Segoe Script", cursive;  /* handwritten headings */
       --sans:    "Karla", "Helvetica Neue", Arial, sans-serif;
@@ -57,7 +57,7 @@
       -webkit-font-smoothing: antialiased;
     }
     /* Sand dollar cursor. It turns slightly and darkens over anything clickable. */
-    html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Crect x='21.5' y='33' width='5' height='12' rx='1.2' fill='%238a6a4a' stroke='%23f5f1e8' stroke-width='1.2'/%3E%3Cpath d='M24 3 L33 17 H28.5 L36 28 H31 L39 39 H9 L17 28 H12 L19.5 17 H15 Z' fill='%233b5563' stroke='%23f5f1e8' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 16 2, auto; }
+    html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Crect x='21.5' y='33' width='5' height='12' rx='1.2' fill='%238a6a4a' stroke='%23f5f1e8' stroke-width='1.2'/%3E%3Cpath d='M24 3 L33 17 H28.5 L36 28 H31 L39 39 H9 L17 28 H12 L19.5 17 H15 Z' fill='%233c5a45' stroke='%23f5f1e8' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 16 2, auto; }
     a, button, label, summary, [role="tab"], .map-card, .map-card * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Crect x='21.5' y='33' width='5' height='12' rx='1.2' fill='%238a6a4a' stroke='%23f5f1e8' stroke-width='1.2'/%3E%3Cpath d='M24 3 L33 17 H28.5 L36 28 H31 L39 39 H9 L17 28 H12 L19.5 17 H15 Z' fill='%238f6c9c' stroke='%23f5f1e8' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 16 2, pointer; }
     img { max-width: 100%; display: block; }
     a { color: var(--kelp); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -154,7 +154,7 @@
     [role="tab"] { position: relative; }
     [role="tab"][aria-selected="true"]::after {
       content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 9px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left center / 170px 9px repeat-x;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C30 3 70 3.5 100 8 S170 12.5 200 8 S268 4 300 8 S370 13 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left center / 170px 9px repeat-x;
     }
 
     /* ---------- Panels ---------- */
@@ -174,7 +174,7 @@
       position: relative;
       margin: 0;
       padding-bottom: 10px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 260px 14px repeat-x;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C30 3 70 3.5 100 8 S170 12.5 200 8 S268 4 300 8 S370 13 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 260px 14px repeat-x;
     }
     h3 {
       font-family: var(--sans);
@@ -310,12 +310,12 @@
     .tile .zoom .ph { height: 100%; }
     .tile .zoom .ph span { display: none; }
     .tile-hover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 22px 20px;
-      background: linear-gradient(to top, rgba(31, 42, 49, 0.86), rgba(31, 42, 49, 0.55) 55%, rgba(31, 42, 49, 0.2));
+      background: linear-gradient(to top, rgba(30, 42, 34, 0.86), rgba(30, 42, 34, 0.55) 55%, rgba(30, 42, 34, 0.2));
       opacity: 0; transition: opacity .3s ease; }
     .tile:hover .tile-hover, .tile:focus-visible .tile-hover, .tile.no-pic .tile-hover { opacity: 1; }
     .tile.no-pic .tile-hover { background: none; }
     .tile.no-pic .tile-title { color: var(--storm); } .tile.no-pic .tile-cat { color: var(--slate); }
-    @media (hover: none) { .tile-hover { opacity: 1; background: linear-gradient(to top, rgba(31, 42, 49, 0.8), transparent 60%); } }
+    @media (hover: none) { .tile-hover { opacity: 1; background: linear-gradient(to top, rgba(30, 42, 34, 0.8), transparent 60%); } }
     .tile-cat { font-size: 0.9rem; color: var(--foam); margin-bottom: 4px; }
     .tile-title { font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--shell); }
     .tile .more { position: absolute; right: 12px; top: 12px; background: var(--shell); color: var(--storm); font-size: 0.85rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
@@ -360,7 +360,7 @@
 
     /* The viewer */
     .lightbox { border: 0; padding: 0; margin: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: var(--sand); color: var(--ink); overflow-y: auto; }
-    .lightbox::backdrop { background: rgba(31, 42, 49, 0.9); }
+    .lightbox::backdrop { background: rgba(30, 42, 34, 0.9); }
     .lb-bar { position: fixed; top: 0; right: 0; left: 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 16px 18px; z-index: 3; pointer-events: none; }
     .lb-bar > * { pointer-events: auto; }
     #lb-count { font-size: 0.95rem; color: var(--slate); background: rgba(245, 241, 232, 0.94); padding: 2px 10px; border-radius: 999px; }
@@ -429,8 +429,8 @@
     #panel-about .portrait img { height: auto; }
 
     /* Hover: just the title, centered, on a darker wash */
-    .tile-hover { justify-content: center; align-items: center; text-align: center; padding: 24px; background: rgba(31, 42, 49, 0.78); }
-    @media (hover: none) { .tile-hover { background: rgba(31, 42, 49, 0.62); } }
+    .tile-hover { justify-content: center; align-items: center; text-align: center; padding: 24px; background: rgba(30, 42, 34, 0.78); }
+    @media (hover: none) { .tile-hover { background: rgba(30, 42, 34, 0.62); } }
     .tile-title { font-size: 1.45rem; }
 
     /* Slideshow */
@@ -460,7 +460,7 @@
     /* Organization labels: handwritten like Today and Trailhead, with the purple squiggle */
     .group-label { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0; color: var(--storm); line-height: 1.1;
       border-bottom: 0; padding-bottom: 12px; margin: 64px 0 18px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C30 3 70 3.5 100 8 S170 12.5 200 8 S268 4 300 8 S370 13 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
     .group-label:first-child, .tab-intro + .group-label, #highlight-grid > .group-label:first-child { margin-top: 0; }
     #highlight-grid { display: block; }
     .offclock .group-label { margin-top: 0; }
@@ -500,7 +500,7 @@
     }
     /* Phones and tablets: titles sit on a band at the bottom so the picture still shows */
     @media (hover: none) {
-      .tile-hover { justify-content: flex-end; padding: 14px 16px; background: linear-gradient(to top, rgba(31, 42, 49, 0.88), rgba(31, 42, 49, 0) 60%); }
+      .tile-hover { justify-content: flex-end; padding: 14px 16px; background: linear-gradient(to top, rgba(30, 42, 34, 0.88), rgba(30, 42, 34, 0) 60%); }
       .tile-title { font-size: 1.1rem; }
     }
     @media (max-width: 600px) { [role="tablist"] [role="tab"]:first-child { margin-left: 0; } }
@@ -516,6 +516,10 @@
 
     .more-links .more-title { margin: 0; font-weight: 600; color: var(--storm); }
     .rel-link { background: none; border: 0; padding: 0; font: inherit; color: #8f6c9c; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; cursor: pointer; }
+
+    .stop-pics button { position: relative; }
+    .play-badge { position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border-radius: 50%; background: rgba(245, 241, 232, 0.92); pointer-events: none; }
+    .play-badge::after { content: ""; position: absolute; left: 10px; top: 7px; border-left: 9px solid var(--storm); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
@@ -695,8 +699,8 @@
       align-items: baseline;
     }
     footer .sec-head { margin: 0; }
-    footer .sec-head h2 { font-size: 1.9rem; color: var(--storm); line-height: 1.1; padding-bottom: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
-    footer nav a { color: var(--storm); text-decoration: none; padding-bottom: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C17 3.5 32 3 48 7.5 S76 13 92 9 S118 2.5 141 7 S170 12.5 187 10 S214 4 236 6 S262 12 286 9 S312 4.5 331 7 S366 11.5 384 9.5 S396 9.5 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 120px 9px repeat-x; }
+    footer .sec-head h2 { font-size: 1.9rem; color: var(--storm); line-height: 1.1; padding-bottom: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C30 3 70 3.5 100 8 S170 12.5 200 8 S268 4 300 8 S370 13 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 200px 12px repeat-x; }
+    footer nav a { color: var(--storm); text-decoration: none; padding-bottom: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C30 3 70 3.5 100 8 S170 12.5 200 8 S268 4 300 8 S370 13 400 8' fill='none' stroke='%238f6c9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 120px 9px repeat-x; }
     footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
 
     /* ---------- Map detail dialog ---------- */
@@ -709,7 +713,7 @@
       color: var(--ink);
       border-radius: 4px;
     }
-    dialog::backdrop { background: rgba(31, 42, 49, 0.8); }
+    dialog::backdrop { background: rgba(30, 42, 34, 0.8); }
     .dlg { display: grid; grid-template-columns: 3fr 2fr; max-height: 92vh; }
     .dlg-img { background: var(--wet-sand); display: grid; place-items: center; min-height: 360px; }
     .dlg-img img { max-height: 92vh; width: 100%; object-fit: contain; }
@@ -881,7 +885,7 @@
    Add, remove or reorder entries here. Leave "image" empty
    to show a placeholder until you have a picture.
    ========================================================= */
-const IMG_SIZES = {"images/outreach/thumbs/flyer-overview.jpg":[760,983],"images/outreach/thumbs/sdg-forests.jpg":[760,506],"images/outreach/thumbs/flyer-prevent.jpg":[760,896],"images/outreach/thumbs/sdg-palau.jpg":[760,506],"images/outreach/thumbs/flyer-injured.jpg":[760,943],"images/outreach/thumbs/sdg-tigers.jpg":[760,506],"images/outreach/thumbs/sdg-benin.jpg":[760,506],"images/cats/thumbs/frank.jpg":[525,700],"images/cats/thumbs/pitch-slide-6.jpg":[760,428],"images/cats/thumbs/pitch-slide-2.jpg":[760,428],"images/cats/thumbs/frank-and-winnie.jpg":[525,700],"images/cats/thumbs/pitch-slide-1.jpg":[760,428],"images/cats/thumbs/pitch-slide-5.jpg":[760,428],"images/cats/thumbs/pitch-slide-3.jpg":[760,428],"images/cats/thumbs/throwback.jpg":[700,508],"images/cats/thumbs/pitch-slide-4.jpg":[760,428],"images/cats/thumbs/winnie.jpg":[525,700],"images/maps/thumbs/slurry-seal-b.jpg":[850,1100],"images/maps/thumbs/sunnyvale-parks.jpg":[850,1100],"images/maps/thumbs/grocery-access.jpg":[850,1100],"images/maps/thumbs/slurry-seal-a.jpg":[850,1100],"images/maps/thumbs/tobacco-all.jpg":[850,1100],"images/maps/thumbs/kaibab-inset.jpg":[1093,1100],"images/maps/thumbs/dona-ana-pecans.jpg":[1100,685],"images/maps/thumbs/curry-county.jpg":[1100,796],"images/maps/thumbs/tobacco-1000.jpg":[850,1100],"images/maps/thumbs/dona-ana-crops.jpg":[1100,778],"images/maps/thumbs/constitution-marsh.jpg":[850,1100],"images/maps/thumbs/tobacco-300.jpg":[850,1100],"images/maps/thumbs/salish-sea.jpg":[1100,850],"images/maps/thumbs/mangum-lst.jpg":[1100,459],"images/maps/thumbs/guana-river.jpg":[850,1100],"images/maps/thumbs/chaves-dairy.jpg":[1100,765],"images/maps/thumbs/warm-fire.jpg":[1100,992],"images/maps/thumbs/tobacco-500.jpg":[850,1100],"images/maps/thumbs/hermits-peak.jpg":[1100,604],"images/maps/thumbs/range-ecologists.jpg":[850,1100],"images/maps/thumbs/tobacco-daycare-500.jpg":[850,1100],"images/maps/thumbs/chaves-leases.jpg":[1100,646],"images/maps/thumbs/tobacco-daycare-1000.jpg":[850,1100],"images/maps/thumbs/mangum-et.jpg":[1100,443],"images/apps/thumbs/icm-centers.jpg":[1100,670],"images/apps/thumbs/sunnyvale-hub.jpg":[1100,573],"images/apps/thumbs/trbl-dashboard.jpg":[1100,613],"images/apps/thumbs/gis-newsletter.jpg":[1100,763],"images/apps/thumbs/zoning.jpg":[1100,577],"images/apps/thumbs/bird-friendly-maple.jpg":[1100,812],"images/apps/thumbs/fellowship-storymap.jpg":[1100,576],"images/apps/thumbs/birdability.jpg":[1100,624],"images/apps/thumbs/general-plan.jpg":[1100,577],"images/apps/thumbs/cbc-trends.jpg":[1100,618],"images/apps/thumbs/climate-watch.jpg":[1100,685],"images/about/thumbs/portrait.jpg":[560,700],"images/trail/thumbs/audubon-globe.jpg":[700,525],"images/trail/thumbs/sprout-up.jpg":[700,525],"images/trail/thumbs/copr-plover-chick.jpg":[525,700],"images/trail/thumbs/pct-crew-claws.jpg":[700,525],"images/trail/thumbs/copr-shell.jpg":[525,700],"images/trail/thumbs/pct-pickaxe.jpg":[525,700],"images/trail/thumbs/copr-binoculars.jpg":[525,700],"images/trail/thumbs/chile-chard.jpg":[525,700],"images/trail/thumbs/seagrant-crab.jpg":[525,700],"images/trail/thumbs/copr-pelicans.jpg":[700,525],"images/trail/thumbs/pct-crew.jpg":[525,700],"images/trail/thumbs/chile-araucaria.jpg":[525,700],"images/trail/thumbs/pct-crew-lake.jpg":[700,474],"images/trail/thumbs/audubon-team.jpg":[760,428],"images/trail/thumbs/kids-in-nature.jpg":[525,700],"images/trail/thumbs/copr-docents.jpg":[700,470],"images/trail/thumbs/nwf-crossing.jpg":[525,700],"images/trail/thumbs/audubon-presenting.jpg":[700,323],"images/trail/thumbs/audubon-dangermond.jpg":[700,525],"images/offclock/thumbs/desolation.jpg":[525,700],"images/offclock/thumbs/acadia-tent.jpg":[525,700],"images/offclock/thumbs/road-trip.jpg":[700,525],"images/offclock/thumbs/savannah-kayak.jpg":[700,525],"images/offclock/thumbs/acadia-summit.jpg":[525,700],"images/offclock/thumbs/orcas-island.jpg":[525,700],"images/offclock/thumbs/tar-pits.jpg":[525,700],"images/offclock/thumbs/zion-subway.jpg":[428,760],"images/offclock/thumbs/chile-coast.jpg":[525,700],"images/offclock/thumbs/cat-friend.jpg":[525,700],"images/offclock/thumbs/acadia-beach.jpg":[700,525],"images/offclock/thumbs/chile-lake.jpg":[525,700],"images/offclock/thumbs/sequoia-sunset.jpg":[700,525],"images/offclock/thumbs/ghost-ranch.jpg":[700,525],"images/offclock/thumbs/utah-sunset.jpg":[700,525],"images/offclock/thumbs/oregon-coast.jpg":[525,700],"images/offclock/thumbs/yosemite-river.jpg":[570,760],"images/offclock/thumbs/acadia-forest.jpg":[525,700],"images/offclock/thumbs/sequoia-lake.jpg":[700,525],"images/offclock/thumbs/the-wave.jpg":[525,700],"images/offclock/thumbs/arches.jpg":[525,700],"images/offclock/thumbs/orcas-dog.jpg":[525,700],"images/offclock/thumbs/chicken.jpg":[525,700],"images/offclock/thumbs/desolation-2.jpg":[700,525],"images/offclock/thumbs/white-sands.jpg":[700,467],"images/offclock/thumbs/scotland.jpg":[525,700],"images/offclock/thumbs/point-reyes.jpg":[525,700],"images/offclock/thumbs/grand-canyon.jpg":[570,760],"images/about/portrait.jpg":[1050,1400]};
+const IMG_SIZES = {"images/outreach/thumbs/flyer-overview.jpg":[760,983],"images/outreach/thumbs/sdg-forests.jpg":[760,506],"images/outreach/thumbs/flyer-prevent.jpg":[760,896],"images/outreach/thumbs/sdg-palau.jpg":[760,506],"images/outreach/thumbs/flyer-injured.jpg":[760,943],"images/outreach/thumbs/sdg-tigers.jpg":[760,506],"images/outreach/thumbs/sdg-benin.jpg":[760,506],"images/cats/thumbs/frank.jpg":[525,700],"images/cats/thumbs/pitch-slide-6.jpg":[760,428],"images/cats/thumbs/pitch-slide-2.jpg":[760,428],"images/cats/thumbs/frank-and-winnie.jpg":[525,700],"images/cats/thumbs/pitch-slide-1.jpg":[760,428],"images/cats/thumbs/pitch-slide-5.jpg":[760,428],"images/cats/thumbs/pitch-slide-3.jpg":[760,428],"images/cats/thumbs/throwback.jpg":[700,508],"images/cats/thumbs/pitch-slide-4.jpg":[760,428],"images/cats/thumbs/winnie.jpg":[525,700],"images/maps/thumbs/slurry-seal-b.jpg":[850,1100],"images/maps/thumbs/sunnyvale-parks.jpg":[850,1100],"images/maps/thumbs/grocery-access.jpg":[850,1100],"images/maps/thumbs/slurry-seal-a.jpg":[850,1100],"images/maps/thumbs/tobacco-all.jpg":[850,1100],"images/maps/thumbs/kaibab-inset.jpg":[1093,1100],"images/maps/thumbs/dona-ana-pecans.jpg":[1100,685],"images/maps/thumbs/curry-county.jpg":[1100,796],"images/maps/thumbs/tobacco-1000.jpg":[850,1100],"images/maps/thumbs/dona-ana-crops.jpg":[1100,778],"images/maps/thumbs/constitution-marsh.jpg":[850,1100],"images/maps/thumbs/tobacco-300.jpg":[850,1100],"images/maps/thumbs/salish-sea.jpg":[1100,850],"images/maps/thumbs/mangum-lst.jpg":[1100,459],"images/maps/thumbs/guana-river.jpg":[850,1100],"images/maps/thumbs/chaves-dairy.jpg":[1100,765],"images/maps/thumbs/warm-fire.jpg":[1100,992],"images/maps/thumbs/tobacco-500.jpg":[850,1100],"images/maps/thumbs/hermits-peak.jpg":[1100,604],"images/maps/thumbs/range-ecologists.jpg":[850,1100],"images/maps/thumbs/tobacco-daycare-500.jpg":[850,1100],"images/maps/thumbs/chaves-leases.jpg":[1100,646],"images/maps/thumbs/tobacco-daycare-1000.jpg":[850,1100],"images/maps/thumbs/mangum-et.jpg":[1100,443],"images/apps/thumbs/icm-centers.jpg":[1100,670],"images/apps/thumbs/sunnyvale-hub.jpg":[1100,573],"images/apps/thumbs/trbl-dashboard.jpg":[1100,613],"images/apps/thumbs/gis-newsletter.jpg":[1100,763],"images/apps/thumbs/zoning.jpg":[1100,577],"images/apps/thumbs/bird-friendly-maple.jpg":[1100,812],"images/apps/thumbs/fellowship-storymap.jpg":[1100,576],"images/apps/thumbs/birdability.jpg":[1100,624],"images/apps/thumbs/general-plan.jpg":[1100,577],"images/apps/thumbs/cbc-trends.jpg":[1100,618],"images/apps/thumbs/climate-watch.jpg":[1100,685],"images/about/thumbs/portrait.jpg":[560,700],"images/trail/thumbs/audubon-globe.jpg":[700,525],"images/trail/thumbs/sprout-up.jpg":[700,525],"images/trail/thumbs/copr-plover-chick.jpg":[525,700],"images/trail/thumbs/pct-crew-claws.jpg":[700,525],"images/trail/thumbs/copr-plover.jpg":[427,760],"images/trail/thumbs/pct-pickaxe.jpg":[525,700],"images/trail/thumbs/copr-binoculars.jpg":[525,700],"images/trail/thumbs/chile-chard.jpg":[525,700],"images/trail/thumbs/seagrant-crab.jpg":[525,700],"images/trail/thumbs/copr-pelicans.jpg":[700,525],"images/trail/thumbs/pct-crew.jpg":[525,700],"images/trail/thumbs/pct-crew-lake.jpg":[700,474],"images/trail/thumbs/audubon-team.jpg":[760,428],"images/trail/thumbs/kids-in-nature.jpg":[525,700],"images/trail/thumbs/copr-docents.jpg":[700,470],"images/trail/thumbs/jpl-team.jpg":[760,570],"images/trail/thumbs/nwf-crossing.jpg":[525,700],"images/trail/thumbs/audubon-presenting.jpg":[700,323],"images/trail/thumbs/audubon-dangermond.jpg":[700,525],"images/offclock/thumbs/desolation.jpg":[525,700],"images/offclock/thumbs/acadia-tent.jpg":[525,700],"images/offclock/thumbs/road-trip.jpg":[700,525],"images/offclock/thumbs/savannah-kayak.jpg":[700,525],"images/offclock/thumbs/acadia-summit.jpg":[525,700],"images/offclock/thumbs/orcas-island.jpg":[525,700],"images/offclock/thumbs/tar-pits.jpg":[525,700],"images/offclock/thumbs/zion-subway.jpg":[428,760],"images/offclock/thumbs/chile-coast.jpg":[525,700],"images/offclock/thumbs/cat-friend.jpg":[525,700],"images/offclock/thumbs/acadia-beach.jpg":[700,525],"images/offclock/thumbs/chile-lake.jpg":[525,700],"images/offclock/thumbs/sequoia-sunset.jpg":[700,525],"images/offclock/thumbs/ghost-ranch.jpg":[700,525],"images/offclock/thumbs/utah-sunset.jpg":[700,525],"images/offclock/thumbs/chile-araucaria.jpg":[570,760],"images/offclock/thumbs/oregon-coast.jpg":[525,700],"images/offclock/thumbs/acadia-forest.jpg":[525,700],"images/offclock/thumbs/sequoia-lake.jpg":[700,525],"images/offclock/thumbs/the-wave.jpg":[525,700],"images/offclock/thumbs/arches.jpg":[525,700],"images/offclock/thumbs/orcas-dog.jpg":[525,700],"images/offclock/thumbs/chicken.jpg":[525,700],"images/offclock/thumbs/desolation-2.jpg":[700,525],"images/offclock/thumbs/scotland.jpg":[525,700],"images/offclock/thumbs/point-reyes.jpg":[525,700],"images/offclock/thumbs/grand-canyon.jpg":[570,760],"images/about/portrait.jpg":[1050,1400]};
 /* =========================================================
    YOUR PROJECTS
    Add, remove or reorder entries here. "group" sets the
@@ -931,21 +935,21 @@ const APPS = [
   { group: NAS, title: "Birdability Experience Builder & StoryMap", video: "images/apps/video/birdability.mp4", tools: "StoryMaps, Survey123 Connect, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/birdability/", images: ["images/apps/birdability.jpg"],
     description: "Redesigned the map for accessibility and usability by addressing filtering and unit errors, making feature tables readable on every screen size, rewriting text for screen readers, and adding an at-a-glance summary for each site. Set up a daily script that converts units and fills in the state and country for every new site submitted through the survey." },
-  { group: NAS, title: "Christmas Bird Count Trends Experience Builder", video: "images/apps/video/cbc-trends.mp4", tools: "ArcGIS Pro, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://experience.arcgis.com/experience/1c8c150b58cd408aa0ab4e7353e62674", images: ["images/apps/cbc-trends.jpg"],
-    description: "Led a data and interface overhaul of the trends viewer for North America's longest-running community science bird survey, building a clean, authoritative layer and workflow for data updates." },
-  { group: NAS, title: "Climate Watch Experience Builder & Dashboard", video: "images/apps/video/climate-watch.mp4", tools: "ArcGIS Pro, Experience Builder, Dashboards", context: "National Audubon Society", year: "2025 – 2026",
-    link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
-    description: "Updated the 2025 dataset for Climate Watch, Audubon's community science program where volunteers survey 12 bird species twice a year to track how birds respond to climate change, and managed the program's data reviewer dashboard and app." },
-  { group: NAS, title: "California Tricolored Blackbird Dashboard", video: "images/apps/video/trbl.mp4", tools: "Dashboards, Arcade", context: "National Audubon Society", year: "2026",
-    link: "", images: ["images/apps/trbl-dashboard.jpg"],
-    description: "Built an internal dashboard to track colony trends and statistics for the threatened California tricolored blackbird species, supporting Audubon's work with landowners in the Central Valley. Wrote Arcade expressions to analyze field data in a variety of ways and chart colony behaviors by week. Wrote an SOP so the California team can swap in each new season's data." },
   { group: NAS, title: "Enterprise GIS Newsletter StoryMaps", tools: "StoryMaps, Dashboards, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, ArcGIS Pro, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: ["images/apps/gis-newsletter.jpg"],
     description: "Wrote, edited, and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, built in ArcGIS StoryMaps and covering ArcGIS updates, team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." },
   { group: NAS, title: "Building Skills and Community StoryMap", related: "Interactive Centers Mapping", context: "Dangermond Fellowship, National Audubon Society", year: "2026", tools: "ArcGIS StoryMaps",
     link: "https://storymaps.arcgis.com/stories/3c078f6d185a4df49440d43a556695e5", linkText: "Open the StoryMap", images: ["images/apps/fellowship-storymap.jpg"],
     description: "Gives an in-depth look at Interactive Centers Mapping, my favorite and most complex project, and at my Dangermond Fellowship as a whole. Presented to the Society for Conservation GIS, Audubon staff, and Jack and Laura Dangermond at Esri headquarters." },
+  { group: NAS, title: "California Tricolored Blackbird Dashboard", video: "images/apps/video/trbl.mp4", tools: "Dashboards, Arcade", context: "National Audubon Society", year: "2026",
+    link: "", images: ["images/apps/trbl-dashboard.jpg"],
+    description: "Built an internal dashboard to track colony trends and statistics for the threatened California tricolored blackbird species, supporting Audubon's work with landowners in the Central Valley. Wrote Arcade expressions to analyze field data in a variety of ways and chart colony behaviors by week. Wrote an SOP so the California team can swap in each new season's data." },
+  { group: NAS, title: "Christmas Bird Count Trends Experience Builder", video: "images/apps/video/cbc-trends.mp4", tools: "ArcGIS Pro, Experience Builder, Arcade", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://experience.arcgis.com/experience/1c8c150b58cd408aa0ab4e7353e62674", images: ["images/apps/cbc-trends.jpg"],
+    description: "Led a data and interface overhaul of the trends viewer for North America's longest-running community science bird survey, building a clean, authoritative layer and workflow for data updates." },
+  { group: NAS, title: "Climate Watch Experience Builder & Dashboard", video: "images/apps/video/climate-watch.mp4", tools: "ArcGIS Pro, Experience Builder, Dashboards", context: "National Audubon Society", year: "2025 – 2026",
+    link: "https://experience.arcgis.com/experience/df8e63644679430ba8777d67ec0618c9", images: ["images/apps/climate-watch.jpg"],
+    description: "Updated the 2025 dataset for Climate Watch, Audubon's community science program where volunteers survey 12 bird species twice a year to track how birds respond to climate change, and managed the program's data reviewer dashboard and app." },
   { group: SV, title: "City of Sunnyvale GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
     link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
     description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
@@ -977,9 +981,9 @@ const MAPS = [
     description: "Shows the areas within reach of convenience stores, neighborhood markets, and supermarkets to help the city prioritize where new grocery stores are needed." },
   { group: JPL, title: "Curry County Satellite Data and the US Drought Monitor Map", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/curry-county.jpg"],
     description: "Compares ECOSTRESS Evaporative Stress Index with US Drought Monitor categories through 2022, showing how much more detail the satellite data captures for grain and corn fields." },
-  { group: JPL, title: "Dairy Farms and Rangeland in Chaves County Map", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
+  { group: JPL, title: "Dairy Farms and Rangeland in Chaves County Maps", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/chaves-dairy.jpg", "images/maps/chaves-leases.jpg"],
     description: "Shows plant water stress around dairy farms and active State Land Office agricultural leases in the New Mexico county with the most dairy cattle." },
-  { group: JPL, title: "Doña Ana Pecan Fields Map", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/dona-ana-crops.jpg", "images/maps/dona-ana-pecans.jpg"],
+  { group: JPL, title: "Doña Ana Pecan Fields Maps", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/dona-ana-crops.jpg", "images/maps/dona-ana-pecans.jpg"],
     description: "Breaks down drought by crop type and tracks pecan field water stress season by season through 2022 in the top pecan-producing county in the US." },
   { group: JPL, title: "Hermit's Peak and Calf Canyon Fire Map", tools: "QGIS, RStudio", context: JPL, year: "Summer 2023", images: ["images/maps/hermits-peak.jpg"],
     description: "Compares plant water stress in the year before New Mexico's largest wildfire with post-fire soil burn severity, to explore whether plant water stress can flag fire-prone areas." },
@@ -1087,7 +1091,7 @@ const preload = (srcs) => srcs.forEach((s) => { new Image().src = s; });
 
 /* Cats */
 const CAT_PHOTOS = ["images/cats/winnie.jpg", "images/cats/frank-and-winnie.jpg", "images/cats/frank.jpg"];
-const CAT_TALK = { title: "Intercultural Lessons from Chilean Cats", unit: "slides", images: CAT_SLIDES,
+const CAT_TALK = { title: "Intercultural Lessons from Chilean Cats Presentation", unit: "slides", images: CAT_SLIDES,
   description: "I was very fortunate to live with three cats in my Chilean homestay, and they made my experience so special that I made a whole presentation about them!" };
 document.getElementById("cat-talk").innerHTML = tile(CAT_TALK, 0, "talk");
 
@@ -1195,21 +1199,22 @@ const STORIES = [
     text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and make maps that inform city decisions, like a series for a new tobacco retailer ordinance. Teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS online environment of over 850 users and served as primary GIS Helpdesk contact. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-team.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-dangermond.jpg"],
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS online environment of over 850 users and served as primary GIS Helpdesk contact. Built a system of 24 interactive trail maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-dangermond.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-team.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
-    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development. Lead tours and educational groups around the reserve to build community knowledge of threatened shorebird species and protection efforts.", images: ["images/trail/copr-plover-chick.jpg", "images/trail/copr-shell.jpg", "images/trail/copr-binoculars.jpg", "images/trail/copr-pelicans.jpg"] },
+    text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development. Lead tours and educational groups around the reserve to build community knowledge of threatened shorebird species and protection efforts.", images: ["images/trail/copr-pelicans.jpg", "images/trail/copr-plover-chick.jpg", "images/trail/copr-binoculars.jpg", "images/trail/video/copr-plover.mp4"] },
   { when: "Feb 2024 – May 2024", role: "GIS Research Assistant", org: "Environmental Markets Lab (emLab), UC Santa Barbara", critter: "scroll",
     text: "Digitizing hand-drawn historical maps of Chile to inform land-use research in Mapuche Indigenous territories. Onboarded additional GIS research assistants to expand the project team. Produced an authoritative GIS dataset used to study governmental land-use exploitation within Mapuche communities." },
   { when: "Jun 2023 – Aug 2023, Jan 2024 – May 2024", role: "GIS Research Intern", org: "NASA Jet Propulsion Laboratory", critter: "satellite",
     text: "Analyzing NASA remote sensing data to support agricultural drought research in low-income communities and wildfire and prescribed burn research for the U.S. Forest Service. Mapped drought in New Mexico's top three farming counties with ECOSTRESS data for the New Mexico Office of the State Engineer, and performed case studies on how wildfire and prescribed burning shaped forest recovery in Arizona's North Kaibab Ranger District.",
+    images: ["images/trail/jpl-team.jpg"],
     more: 'See the drought and fire maps on the <a href="#cartography">Cartography</a> tab' },
   { when: "Mar 2023 – Jun 2023", role: "Marine Research Assistant", org: "California Sea Grant", critter: "crab",
     text: "Studying how parasitic barnacles affect local crab species and the ecological ripple effects across their range along the California coast. Developed laboratory techniques for parasite dissection and classification as well as caring for the affected crabs.", images: ["images/trail/seagrant-crab.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Prescribed Burn Research Assistant", org: "Bren School of Environmental Science & Management, UC Santa Barbara", critter: "leaf",
     text: "Assessing oak tree health before a CAL FIRE-funded prescribed burn at Sedgwick Reserve, California, to support oak tree resilience research. Field data was used to evaluate the burn's ecological impacts within the oak tree forest and identify future prescribed burn sites." },
   { when: "Jun 2022 – Aug 2022", role: "Trail Restoration Crew Member", org: "AmeriCorps", critter: "sign",
-    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail in California to improve ecological health and safe recreation practices. U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-crew-claws.jpg"] },
+    text: "Backpacking in national forest wilderness to restore degraded stretches of the Pacific Crest Trail in California to improve ecological health and safe recreation practices. U.S. Forest Service made a mini documentary about our crew's work, funded by the Great American Outdoors Act Legacy Restoration Fund.", more: '<a href="https://www.youtube.com/watch?v=USH_YgL8ZCk" target="_blank" rel="noopener">Watch the Forest Service documentary</a>', images: ["images/trail/pct-crew-lake.jpg", "images/trail/pct-crew.jpg", "images/trail/pct-pickaxe.jpg", "images/trail/pct-crew-claws.jpg"] },
   { when: "Feb 2021 – Jun 2022", role: "Bird Collisions Research Intern", org: "UCSB Geography", critter: "window",
     text: "Collecting migrational bird-window collision data on UC Santa Barbara campus to propose bird-safe retrofits to university leadership. Produced a public flyer series to raise awareness of our project and bird-window collisions, how to prevent collisions at home, and what to do if you find an injured bird.",
     images: ["images/outreach/flyer-overview.jpg", "images/outreach/flyer-prevent.jpg", "images/outreach/flyer-injured.jpg"] },
@@ -1225,7 +1230,7 @@ const VOLUNTEERING = [
   { when: "Mar 2022 – Jun 2024", role: "Lead Environmental Educator", org: "Sprout Up", critter: "sprout",
     text: "Leading hands-on environmental science and civic engagement lessons for elementary students to build young stewardship. Designed lesson plans, managed classroom logistics, and supervised a team of volunteer educators throughout the school year.", images: ["images/trail/sprout-up.jpg"] },
   { when: "Sep 2023 – Dec 2023", role: "Gardener", org: "Pontificia Universidad Católica de Chile", critter: "araucaria",
-    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Worked with Indigenous communities on place-based conservation and studied community gardens as sources of shared resilience through participatory mapping, gardening, and interviews with Mapuche women gardeners.", images: ["images/trail/chile-chard.jpg", "images/trail/chile-araucaria.jpg"] },
+    text: "Volunteering as a gardener while studying social-ecological sustainability in Chile. Worked with Indigenous communities on place-based conservation and studied community gardens as sources of shared resilience through participatory mapping, gardening, and interviews with Mapuche women gardeners.", images: ["images/trail/chile-chard.jpg"] },
   { when: "Sep 2022 – Dec 2022", role: "Civic Science Educator", org: "Kids in Nature", critter: "seastar",
     text: "Designing and leading outdoor marine science lessons for fifth grade students. Developed lesson plans on topics including coastal dune plant adaptations and oil rig decommissioning strategies in Santa Barbara.", images: ["images/trail/kids-in-nature.jpg"] },
   { when: "Sep 2021 – Dec 2021", role: "Coastal Conservation Volunteer", org: "Coal Oil Point Reserve", critter: "shell",
@@ -1234,21 +1239,21 @@ const VOLUNTEERING = [
 
 /* ---------- Critters ----------
    One small, cute character per stop, each doing one simple thing. */
-const S = "#4a6170", P = "#8f6c9c", G = "#6f8a68", D = "#c4975a", SAND = "#d8c3a0", SHELL = "#fdfbf8";
+const S = "#526a5a", P = "#8f6c9c", G = "#6f8a68", D = "#c4975a", SAND = "#d8c3a0", SHELL = "#fdfbf8";
 
 const CRITTERS = {
   pin: `<svg width="44" height="60" viewBox="0 0 44 60">
-    <ellipse class="shadow" cx="22" cy="55" rx="8" ry="2.6" fill="rgba(46,66,80,.22)"/>
+    <ellipse class="shadow" cx="22" cy="55" rx="8" ry="2.6" fill="rgba(47,74,58,.22)"/>
     <g class="drop"><path d="M22 54 C15 43 8 36 8 24 A14 14 0 1 1 36 24 C36 36 29 43 22 54Z" fill="${P}"/><circle cx="22" cy="24" r="5.5" fill="${SHELL}"/></g></svg>`,
 
   bird: `<svg width="56" height="44" viewBox="0 0 56 44"><g class="fly">
-    <path d="M40 24 L52 20 L48 28Z" fill="#1f2a31"/>
+    <path d="M40 24 L52 20 L48 28Z" fill="#1e2a22"/>
     <ellipse cx="30" cy="26" rx="13" ry="9" fill="#c8382c"/>
     <ellipse cx="27" cy="29" rx="8" ry="5" fill="#d4483a"/>
     <circle cx="18" cy="19" r="7" fill="#c8382c"/>
-    <circle cx="16" cy="18" r="1.6" fill="#1f2a31"/><circle cx="15.6" cy="17.5" r=".5" fill="${SHELL}"/>
+    <circle cx="16" cy="18" r="1.6" fill="#1e2a22"/><circle cx="15.6" cy="17.5" r=".5" fill="${SHELL}"/>
     <path d="M11 19 L6 20.5 L11 22Z" fill="#b9b2a4"/>
-    <path class="wing" d="M26 22 Q34 14 42 20 Q34 24 26 24Z" fill="#1f2a31"/>
+    <path class="wing" d="M26 22 Q34 14 42 20 Q34 24 26 24Z" fill="#1e2a22"/>
     <path d="M27 35 L26 41 M33 35 L34 41" stroke="#5b5f62" stroke-width="1.6" stroke-linecap="round"/></g></svg>`,
 
   paws: `<svg width="140" height="38" viewBox="0 0 140 38"><g class="seq" fill="${S}" opacity=".8">${[[12,26],[44,14],[78,26],[112,14]].map(([x,y],n) =>
@@ -1269,15 +1274,15 @@ const CRITTERS = {
     <path d="M33 22 C40 20 48 21 54 24" stroke="#a69a85" stroke-width="1" fill="none"/>
     <circle cx="20" cy="18" r="9" fill="${SHELL}"/>
     <path d="M12 15 C13 8 26 7 29 14 C24 12 17 12 12 15Z" fill="#c9bda9"/>
-    <path d="M13 13.5 C16 11 21 10.6 24.5 12 L24 14.2 C20 13.2 16.5 13.6 13.6 15.6Z" fill="#1f2a31"/>
-    <path d="M19 17.5 L27.5 16.5 L26.5 20.5 L20 20.5Z" fill="#1f2a31"/>
-    <circle cx="18" cy="19" r="2" fill="#1f2a31"/><circle cx="17.4" cy="18.4" r=".5" fill="${SHELL}"/>
-    <path d="M25 23 C28.5 25 28.5 30 25 32.5 C22.5 30 22.5 26 25 23Z" fill="#1f2a31"/>
-    <path d="M11.5 19 L3.5 20.1 L11.5 21.2Z" fill="#1f2a31"/></g></svg>`,
+    <path d="M13 13.5 C16 11 21 10.6 24.5 12 L24 14.2 C20 13.2 16.5 13.6 13.6 15.6Z" fill="#1e2a22"/>
+    <path d="M19 17.5 L27.5 16.5 L26.5 20.5 L20 20.5Z" fill="#1e2a22"/>
+    <circle cx="18" cy="19" r="2" fill="#1e2a22"/><circle cx="17.4" cy="18.4" r=".5" fill="${SHELL}"/>
+    <path d="M25 23 C28.5 25 28.5 30 25 32.5 C22.5 30 22.5 26 25 23Z" fill="#1e2a22"/>
+    <path d="M11.5 19 L3.5 20.1 L11.5 21.2Z" fill="#1e2a22"/></g></svg>`,
 
   cap: `<svg width="56" height="52" viewBox="0 0 56 52"><g class="toss">
-    <path d="M14 26 L14 34 Q28 41 42 34 L42 26Z" fill="#2e4250"/>
-    <path d="M28 12 L54 22 L28 32 L2 22Z" fill="#3b5563"/>
+    <path d="M14 26 L14 34 Q28 41 42 34 L42 26Z" fill="#2f4a3a"/>
+    <path d="M28 12 L54 22 L28 32 L2 22Z" fill="#3c5a45"/>
     <circle cx="28" cy="22" r="1.8" fill="${D}"/>
     <path d="M28 22 L44 27 L44 37" stroke="${D}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     <path d="M42 37 L46 37 L45 43 L43 43Z" fill="${D}"/></g></svg>`,
@@ -1291,7 +1296,7 @@ const CRITTERS = {
 
   satellite: `<svg width="60" height="60" viewBox="0 0 60 60">
     <ellipse cx="30" cy="30" rx="23" ry="23" fill="none" stroke="${P}" stroke-width="1.3" stroke-dasharray="1 4" stroke-linecap="round"/>
-    <circle cx="30" cy="30" r="10" fill="#8a9ea6"/><path d="M24 26 Q28 22 32 25 Q35 29 31 31 Q27 34 24 31Z M33 33 Q37 32 37 36 Q34 38 33 35Z" fill="#a3b18a"/>
+    <circle cx="30" cy="30" r="10" fill="#8fa393"/><path d="M24 26 Q28 22 32 25 Q35 29 31 31 Q27 34 24 31Z M33 33 Q37 32 37 36 Q34 38 33 35Z" fill="#a3b18a"/>
     <g class="sat-orbit"><g transform="translate(46 12) rotate(30)"><rect x="-3" y="-3" width="6" height="6" rx="1" fill="${D}"/><rect x="-12" y="-2" width="7" height="4" fill="${S}"/><rect x="5" y="-2" width="7" height="4" fill="${S}"/></g></g></svg>`,
 
   araucaria: `<svg width="56" height="64" viewBox="0 0 56 64"><g class="grow" stroke-linecap="round" fill="none">
@@ -1307,7 +1312,7 @@ const CRITTERS = {
       <path d="M25 18 L23 10 M35 18 L37 10 M21 20 L15 14 M39 20 L45 14"/></g>
     <circle cx="13" cy="11" r="5" fill="#cf7a5a"/><circle cx="47" cy="11" r="5" fill="#cf7a5a"/>
     <ellipse cx="30" cy="25" rx="13" ry="9" fill="#cf7a5a"/>
-    <circle cx="23" cy="9" r="2.4" fill="#1f2a31"/><circle cx="37" cy="9" r="2.4" fill="#1f2a31"/>
+    <circle cx="23" cy="9" r="2.4" fill="#1e2a22"/><circle cx="37" cy="9" r="2.4" fill="#1e2a22"/>
     <path d="M26 28 Q30 31 34 28" stroke="#8f3f2a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg>`,
 
   leaf: `<svg width="48" height="48" viewBox="0 0 48 48"><g class="blow">
@@ -1324,12 +1329,12 @@ const CRITTERS = {
     <text x="27" y="24.5" text-anchor="middle" font-family="Karla, sans-serif" font-weight="600" font-size="11" fill="${SHELL}">PCT</text></g></svg>`,
 
   window: `<svg width="56" height="56" viewBox="0 0 56 56">
-    <rect x="6" y="6" width="44" height="44" rx="2" fill="#d6e3e7" stroke="${S}" stroke-width="2.2"/>
+    <rect x="6" y="6" width="44" height="44" rx="2" fill="#dbe6d6" stroke="${S}" stroke-width="2.2"/>
     <path d="M28 6 L28 50 M6 28 L50 28" stroke="${S}" stroke-width="2.2"/>
     <g class="seq-fast" fill="${P}">${[11,17,23,33,39,45].flatMap((x) => [11,17,23,33,39,45].map((y) => [x, y])).map(([x,y],n) => `<circle style="--i:${n % 6 + Math.floor(n / 6)}" cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g></svg>`,
 
   shell: `<svg width="70" height="48" viewBox="0 0 70 48">
-    <path class="wave-in" d="M4 42 C14 36 22 46 32 41 S50 36 66 42" fill="none" stroke="#8a9ea6" stroke-width="2" stroke-linecap="round"/>
+    <path class="wave-in" d="M4 42 C14 36 22 46 32 41 S50 36 66 42" fill="none" stroke="#8fa393" stroke-width="2" stroke-linecap="round"/>
     <g class="wash"><g transform="translate(36 30)">
       <path d="M0 -18 C-10 -18 -17 -8 -15 4 L15 4 C17 -8 10 -18 0 -18Z" fill="#f0c9b4"/>
       <path d="M0 -18 L-9 4 M0 -18 L-3 4 M0 -18 L3 4 M0 -18 L9 4" stroke="#d99a85" stroke-width="1.4" stroke-linecap="round"/>
@@ -1337,7 +1342,7 @@ const CRITTERS = {
 
   globe: `<svg width="56" height="56" viewBox="0 0 56 56">
     <defs><clipPath id="globe-clip"><circle cx="28" cy="28" r="20"/></clipPath></defs>
-    <circle cx="28" cy="28" r="20" fill="#8a9ea6"/>
+    <circle cx="28" cy="28" r="20" fill="#8fa393"/>
     <g clip-path="url(#globe-clip)"><g class="turn" fill="#a3b18a">
       <path d="M10 18 Q16 12 22 16 Q24 22 18 26 Q12 26 10 18Z M26 30 Q32 28 34 34 Q32 42 28 44 Q24 38 26 30Z M36 14 Q44 12 46 20 Q42 24 38 22Z"/>
       <path transform="translate(40 0)" d="M10 18 Q16 12 22 16 Q24 22 18 26 Q12 26 10 18Z M26 30 Q32 28 34 34 Q32 42 28 44 Q24 38 26 30Z M36 14 Q44 12 46 20 Q42 24 38 22Z"/></g></g>
@@ -1345,6 +1350,8 @@ const CRITTERS = {
 };
 
 /* ---------- Trails ---------- */
+const isVid = (p) => /\.mp4$/.test(p);
+const posterOf = (p) => (isVid(p) ? p.replace(/video\/([^/]+)\.mp4$/, "$1.jpg") : p);
 function buildTrail(trail, stops) {
   const ol = trail.querySelector(".trail-stops");
   ol.innerHTML = stops.map((s, i) => {
@@ -1354,7 +1361,7 @@ function buildTrail(trail, stops) {
         <p class="when">${s.when}</p>
         <h3>${s.role}</h3><p class="meta">${s.org}</p>
         <p class="story-text">${s.text}</p>
-        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} image ${n + 1} larger"><span class="zoom"><img src="${thumb(p)}" alt="" loading="lazy" width="72" height="72"></span></button>`).join("")}</div>` : ""}
+        ${s.images ? `<div class="stop-pics">${s.images.map((p, n) => `<button type="button" data-kind="trail" data-trail="${trail.dataset.trail}" data-i="${i}" data-n="${n}" aria-label="See ${s.role} ${isVid(p) ? "video" : "image"} ${n + 1} larger"><span class="zoom"><img src="${thumb(posterOf(p))}" alt="" loading="lazy" width="72" height="72"></span>${isVid(p) ? `<span class="play-badge" aria-hidden="true"></span>` : ""}</button>`).join("")}</div>` : ""}
         ${s.more ? `<p class="stop-more">${s.more}</p>` : ""}
         ${c ? `<div class="egg egg-${s.critter}" aria-hidden="true">${c}</div>` : ""}
       </div></li>`;
@@ -1398,12 +1405,12 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest('[data-kind="trail"]');
   if (!b) return;
   const s = TRAILS[b.dataset.trail][+b.dataset.i];
-  openLightbox(s.images, +b.dataset.n);
+  openLightbox(s.images.map((p) => (isVid(p) ? { src: posterOf(p), video: p } : p)), +b.dataset.n);
 });
 buildTrail(document.querySelector('[data-trail="volunteer"]'), VOLUNTEERING);
 
 /* Off the clock photo strip */
-const OFF_CLOCK = ["yosemite-river", "the-wave", "chicken", "point-reyes", "arches", "white-sands", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "acadia-tent"]
+const OFF_CLOCK = ["the-wave", "chicken", "point-reyes", "arches", "orcas-island", "desolation-2", "zion-subway", "savannah-kayak", "orcas-dog", "acadia-tent", "chile-araucaria"]
   .map((n) => `images/offclock/${n}.jpg`);
 /* Off the Clock: whole photos, never cropped. The first row keeps the order above, and the rest
    are spread across the columns in whatever way leaves the bottoms most even. */
@@ -1416,8 +1423,8 @@ function layoutOffClock() {
   /* On a full-width screen, a hand-picked mosaic: column tops of different heights, longest columns in the middle */
   if (n === 4) {
     const at = (name) => items.find((it) => it.p.endsWith("/" + name + ".jpg"));
-    const plan = [["savannah-kayak", "chicken", "yosemite-river"], ["the-wave", "acadia-tent", "arches"],
-      ["zion-subway", "desolation-2", "orcas-island"], ["point-reyes", "orcas-dog", "white-sands"]];
+    const plan = [["savannah-kayak", "chicken", "arches"], ["point-reyes", "chile-araucaria", "acadia-tent"],
+      ["desolation-2", "the-wave", "orcas-island"], ["zion-subway", "orcas-dog"]];
     const used = plan.flat();
     if (used.every((x) => at(x)) && items.every((it) => used.some((x) => it.p.endsWith("/" + x + ".jpg")))) {
       box.innerHTML = plan.map((col) => `<div class="oc-col">${col.map((x) => { const { p, i } = at(x);

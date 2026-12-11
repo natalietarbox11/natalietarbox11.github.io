@@ -514,6 +514,9 @@
     .story-text a { color: #8f6c9c; text-decoration: underline; text-underline-offset: 3px; }
     .band p .band-link { color: #cdb8d6; text-decoration: underline; text-decoration-color: #8f6c9c; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
+    .more-links .more-title { margin: 0; font-weight: 600; color: var(--storm); }
+    .rel-link { background: none; border: 0; padding: 0; font: inherit; color: #8f6c9c; text-decoration: underline; text-decoration-color: #8f6c9c; text-underline-offset: 3px; cursor: pointer; }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -890,10 +893,7 @@ const IMG_SIZES = {"images/outreach/thumbs/flyer-overview.jpg":[760,983],"images
 const SV = "City of Sunnyvale", NAS = "National Audubon Society", JPL = "NASA Jet Propulsion Laboratory";
 
 const APPS = [
-  { group: NAS, title: "Building Skills and Community", context: "Dangermond Fellowship, National Audubon Society", year: "2026", tools: "ArcGIS StoryMaps",
-    link: "https://storymaps.arcgis.com/stories/3c078f6d185a4df49440d43a556695e5", linkText: "Open the StoryMap", images: ["images/apps/fellowship-storymap.jpg"],
-    description: "Gives an in-depth look at Interactive Centers Mapping, my favorite project, and at my Dangermond Fellowship as a whole. Presented to the Society for Conservation GIS, Audubon staff, and Jack and Laura Dangermond at Esri headquarters." },
-  { group: NAS, title: "Interactive Centers Mapping", video: "images/apps/video/icm.mp4", tools: "Field Maps, Survey123, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, OpenAI API", context: "National Audubon Society", year: "2025 – 2026",
+  { group: NAS, title: "Interactive Centers Mapping", related: "Building Skills and Community", video: "images/apps/video/icm.mp4", tools: "Field Maps, Survey123, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, OpenAI API", context: "National Audubon Society", year: "2025 – 2026",
     noEmbed: true, link: "https://www.audubon.org/spring-creek-prairie/visit", linkText: "Open the Spring Creek Prairie map",
     moreLinks: [
       ["Aullwood", "https://www.audubon.org/aullwood/visit"],
@@ -943,6 +943,9 @@ const APPS = [
   { group: NAS, title: "Enterprise GIS Newsletter", tools: "StoryMaps, Dashboards, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, ArcGIS Pro, Arcade", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://data-library-audubon.hub.arcgis.com/pages/gis-newsletters", linkText: "Read the newsletters", images: ["images/apps/gis-newsletter.jpg"],
     description: "Wrote, edited, and published Volume 5 of Audubon's quarterly Enterprise GIS Newsletter (issues 5.1 to 5.5) with my fellowship cohort, built in ArcGIS StoryMaps and covering ArcGIS updates, team highlights, trainings, and tips like working with x,y coordinates and dashboard grouping." },
+  { group: NAS, title: "Building Skills and Community", related: "Interactive Centers Mapping", context: "Dangermond Fellowship, National Audubon Society", year: "2026", tools: "ArcGIS StoryMaps",
+    link: "https://storymaps.arcgis.com/stories/3c078f6d185a4df49440d43a556695e5", linkText: "Open the StoryMap", images: ["images/apps/fellowship-storymap.jpg"],
+    description: "Gives an in-depth look at Interactive Centers Mapping, my favorite project, and at my Dangermond Fellowship as a whole. Presented to the Society for Conservation GIS, Audubon staff, and Jack and Laura Dangermond at Esri headquarters." },
   { group: SV, title: "City of Sunnyvale GIS Open Data Hub", tools: "ArcGIS Hub, ArcGIS Pro", context: "City of Sunnyvale", year: "2026",
     link: "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/", images: ["images/apps/sunnyvale-hub.jpg"],
     description: "Led major updates to the city's open data hub, refreshing the interface and datasets and making the site ADA-compliant." },
@@ -992,8 +995,8 @@ const MAPS = [
 
 /* Highlights on the About tab: [tab, title] pairs, in the order shown */
 const HIGHLIGHTS = [
-  ["app", "Building Skills and Community"], ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
-  ["map", "Salish Sea Coasts Outreach Map"], ["app", "Enterprise GIS Newsletter"],
+  ["app", "Interactive Centers Mapping"], ["app", "Bird-Friendly Maple"], ["app", "Birdability"],
+  ["map", "Salish Sea Coasts Outreach Map"], ["app", "Enterprise GIS Newsletter"], ["app", "Building Skills and Community"],
   ["map", "Tobacco Retailer Proximity to Schools and Parks"], ["fire", "New Mexico and Arizona Wildfire Maps"]
 ];
 const FIRE_MAPS = ["Hermit's Peak and Calf Canyon Fire", "North Kaibab Ranger District", "Mangum Fire Land Surface Temperature and Vegetation",
@@ -1017,15 +1020,15 @@ function grouped(list, render, wrapClass) {
 /* Tiles: just the picture. The title shows on hover, and the words live in the viewer */
 const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
-const moreList = (x) => `<details class="more-links"><summary>See all center maps</summary>
-  <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
+const moreList = (x) => `<div class="more-links"><p class="more-title">All ${x.moreLinks.length} center maps</p>
+  <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>`;
 const live = () => false;
 function tile(x, i, kind, cls = "") {
   const pic = x.images.length ? zoomImg(x.images[0], x.title) : `<span class="zoom">${placeholder("")}</span>`;
   return `<button class="tile ${x.images.length ? "" : "no-pic"} ${cls}" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(x.title)}">
     ${pic}
     <span class="tile-hover"><span class="tile-title">${esc(x.title)}</span></span>
-    ${x.images.length > 1 ? `<span class="more">${x.images.length} ${x.unit || "maps"}</span>` : ""}
+    ${x.moreLinks ? `<span class="more">${x.moreLinks.length} maps</span>` : x.images.length > 1 ? `<span class="more">${x.images.length} ${x.unit || "maps"}</span>` : ""}
   </button>`;
 }
 document.getElementById("map-grid").innerHTML = grouped(MAPS, (m, i) => tile(m, i, "map"), "tiles");
@@ -1038,7 +1041,7 @@ function captioned(list) {
   list.forEach((x) => {
     first.push(items.length);
     const base = { title: x.title, meta: [x.context, x.year].filter(Boolean).join(", "), desc: x.description,
-      tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "" };
+      tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "", related: x.related || "" };
     if (live(x)) items.push({ ...base, embed: x.link, linkText: "Open in a new tab" });
     else if (x.video) items.push({ ...base, src: x.images[0], video: x.video });
     else items.push({ ...base, src: x.images[0] || null, images: x.images });
@@ -1105,7 +1108,7 @@ function lbRender() {
     : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" autoplay muted loop playsinline></video>`
     : it.images && it.images.length > 1 ? slideshow(it.images, it.title)
     : it.src ? `<img src="${esc(it.src)}" alt="${esc(it.title || "")}">` : placeholder("Image coming soon");
-  document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${tabLinks(esc(it.desc))}</p>` : ""}${it.more || ""}
+  document.getElementById("lb-cap").innerHTML = page ? `${it.desc ? `<p>${tabLinks(esc(it.desc))}</p>` : ""}${it.related ? `<p class="lb-related">Related project: <button type="button" class="rel-link" data-rel="${esc(it.related)}">${esc(it.related)}</button></p>` : ""}${it.more || ""}
     ${it.tools ? `<p class="lb-tools"><strong>Tools:</strong> ${esc(it.tools)}</p>` : ""}
     ${it.src ? `<p class="meta lb-hint">Click the ${it.video ? "video" : "image"} to see it full screen.</p>` : ""}` : "";
   const vid = document.querySelector("#lb-img video");
@@ -1141,6 +1144,8 @@ lb.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("click", (e) => {
+  const r = e.target.closest("[data-rel]");
+  if (r) { const j = APPS.findIndex((a) => a.title === r.dataset.rel); if (j > -1) openLightbox([APP_VIEW.items[APP_VIEW.first[j]]]); return; }
   const b = e.target.closest("[data-kind]");
   if (!b) return;
   const i = +b.dataset.i;

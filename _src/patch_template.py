@@ -34,8 +34,8 @@ s=s[:a]+'''<dialog id="lightbox" class="lightbox" aria-label="Project viewer">
   <button class="lb-prev" type="button" aria-label="Previous"></button>
   <button class="lb-next" type="button" aria-label="Next"></button>
 </dialog>'''+s[b:]
-rep('<title>Natalie Tarbox | GIS portfolio</title>','<title>Natalie Tarbox | GIS and Conservation Portfolio</title>')
-rep('<meta name="description" content="GIS portfolio of Natalie Tarbox">','''<meta name="description" content="Natalie Tarbox is a GIS specialist and conservation storyteller in the San Francisco Bay Area. See her conservation GIS, web apps, and cartography for the National Audubon Society, the City of Sunnyvale, and NASA JPL.">
+rep('<title>Natalie Tarbox | GIS portfolio</title>','<title>Natalie Tarbox | GIS and Cartography</title>')
+rep('<meta name="description" content="GIS portfolio of Natalie Tarbox">','''<meta name="description" content="Natalie Tarbox is a GIS specialist and conservation storyteller in the San Francisco Bay Area. See her GIS, web apps, and cartography for the National Audubon Society, the City of Sunnyvale, and NASA JPL.">
   <link rel="canonical" href="https://natalietarbox11.github.io/">
   <meta property="og:type" content="website">
   <meta name="google-site-verification" content="K7w5Shth5ufFeHDNNd3vpZabaw6itYs_Yd4xwtXDSPE">
@@ -44,7 +44,7 @@ rep('<meta name="description" content="GIS portfolio of Natalie Tarbox">','''<me
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:site_name" content="Natalie Tarbox">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:title" content="Natalie Tarbox | GIS and Conservation Portfolio">
+  <meta property="og:title" content="Natalie Tarbox | GIS and Cartography">
   <meta property="og:description" content="Conservation GIS, web apps, and cartography by Natalie Tarbox.">
   <meta property="og:url" content="https://natalietarbox11.github.io/">
   <meta property="og:image" content="https://natalietarbox11.github.io/images/about/share-card.jpg">

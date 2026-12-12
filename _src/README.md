@@ -10,6 +10,8 @@ sh _src/build.sh
 
 This refreshes the photo size map, assembles every piece, and writes `index.html` in the repo root. Commit and push to publish.
 
+Start with `NOTES.md` for decisions, writing rules, and open ideas.
+
 ## Where things live
 
 - `about.html`: the About text

@@ -167,3 +167,15 @@
     .rise { opacity: 0; transform: translateY(10px); }
     .play .rise { animation: rise 0.8s cubic-bezier(.2,.8,.3,1) 0.2s forwards; }
     @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+    /* birds fly in from the left, one after the other */
+    .fly-in { opacity: 0; transform: translate(-26px, 12px); }
+    .play .fly-in { animation: fly-in-soft 1.1s cubic-bezier(.25,.7,.35,1) forwards; animation-delay: calc(var(--i, 0) * 0.35s + 0.2s); }
+    @keyframes fly-in-soft { 0% { opacity: 0; transform: translate(-26px, 12px); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0); } }
+    /* satellite swings into place */
+    .tilt-in { opacity: 0; transform-origin: 50% 50%; transform: rotate(-70deg) scale(0.7); }
+    .play .tilt-in { animation: tilt-in 1.1s cubic-bezier(.2,.8,.3,1.2) 0.2s forwards; }
+    @keyframes tilt-in { to { opacity: 1; transform: rotate(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .fly-in, .tilt-in, .rise { opacity: 1; transform: none; }
+    }

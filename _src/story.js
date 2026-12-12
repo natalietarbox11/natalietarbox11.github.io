@@ -56,9 +56,9 @@ const CRITTERS = {
     <ellipse class="shadow" cx="22" cy="55" rx="8" ry="2.6" fill="rgba(47,74,58,.22)"/>
     <g class="drop"><path d="M22 54 C15 43 8 36 8 24 A14 14 0 1 1 36 24 C36 36 29 43 22 54Z" fill="${P}"/><circle cx="22" cy="24" r="5.5" fill="${SHELL}"/></g></svg>`,
 
-  bird: `<svg width="60" height="40" viewBox="0 0 60 40"><g class="seq" fill="${S}">
-    <path style="--i:0" d="M6 24 Q13 15 21 22 Q29 15 36 24 Q28 20 21 27 Q14 20 6 24Z"/>
-    <path style="--i:1" d="M34 12 Q39 6 45 11 Q51 6 56 12 Q50 9 45 14 Q40 9 34 12Z"/></g></svg>`,
+  bird: `<svg width="60" height="40" viewBox="0 0 60 40"><g fill="${S}">
+    <path class="fly-in" style="--i:0" d="M6 24 Q13 15 21 22 Q29 15 36 24 Q28 20 21 27 Q14 20 6 24Z"/>
+    <path class="fly-in" style="--i:1" d="M34 12 Q39 6 45 11 Q51 6 56 12 Q50 9 45 14 Q40 9 34 12Z"/></g></svg>`,
 
   paws: `<svg width="64" height="46" viewBox="0 0 64 46"><g class="seq" fill="${S}" opacity=".85">${[[11,32],[31,14],[53,30]].map(([x,y],n) =>
     `<g style="--i:${n}" transform="translate(${x} ${y}) rotate(70)"><ellipse cx="0" cy="3" rx="5.5" ry="4.5"/><circle cx="-6" cy="-4" r="2"/><circle cx="-2" cy="-7" r="2"/><circle cx="2.5" cy="-7" r="2"/><circle cx="6.5" cy="-4" r="2"/></g>`).join("")}</g></svg>`,
@@ -77,7 +77,7 @@ const CRITTERS = {
     <path d="M4 8 L20 4 L20 38 L4 42Z" fill="#d8c3a0"/><path d="M20 4 L38 8 L38 42 L20 38Z" fill="#e8dcc3"/><path d="M38 8 L56 4 L56 38 L38 42Z" fill="#d8c3a0"/>
     <path d="M9 32 C16 26 22 30 28 22 S42 16 50 12" fill="none" stroke="${P}" stroke-width="1.8" stroke-dasharray="1 4" stroke-linecap="round"/></g></svg>`,
 
-  satellite: `<svg width="60" height="44" viewBox="0 0 60 44"><g class="rise"><g transform="rotate(-18 30 22)">
+  satellite: `<svg width="60" height="44" viewBox="0 0 60 44"><g class="tilt-in"><g transform="rotate(-18 30 22)">
     <rect x="4" y="16" width="16" height="12" rx="1" fill="${S}"/><rect x="40" y="16" width="16" height="12" rx="1" fill="${S}"/>
     <path d="M20 22 L40 22" stroke="${S}" stroke-width="2"/><rect x="24" y="14" width="12" height="16" rx="2" fill="${D}"/></g></g></svg>`,
 
@@ -91,8 +91,11 @@ const CRITTERS = {
   crab: `<svg width="60" height="42" viewBox="0 0 60 42"><g class="scuttle">
     <g fill="none" stroke="#b9805f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
       <path d="M24 26 L13 28 L9 33 M25 28.5 L15 32.5 L12 38 M36 26 L47 28 L51 33 M35 28.5 L45 32.5 L48 38"/>
-      <path d="M24 21 L16 14.5 M36 21 L44 14.5" stroke-width="2.8"/></g>
-    <g fill="#b9805f"><circle cx="14" cy="11" r="5"/><circle cx="46" cy="11" r="5"/><ellipse cx="30" cy="25" rx="13" ry="8"/></g></g></svg>`,
+      <path d="M24 21 L16 14.5 M36 21 L44 14.5" stroke-width="2.8"/>
+      <path d="M27 18 L26 13 M33 18 L34 13" stroke-width="1.8"/></g>
+    <g fill="#b9805f"><circle cx="14" cy="11" r="5"/><circle cx="46" cy="11" r="5"/><ellipse cx="30" cy="25" rx="13" ry="8"/></g>
+    <g fill="#3d2f27"><circle cx="26" cy="12.5" r="1.7"/><circle cx="34" cy="12.5" r="1.7"/></g>
+    <g fill="#e2b58f"><circle cx="24.5" cy="24" r="1.3"/><circle cx="30" cy="21.5" r="1.3"/><circle cx="35.5" cy="24" r="1.3"/></g></g></svg>`,
 
   leaf: `<svg width="48" height="48" viewBox="0 0 48 48"><g class="blow">
     <path d="M24 4 C28 5 26 10 30 11 C35 11 33 17 30 18 C35 19 35 25 30 26 C33 30 28 34 25 36 L24 44 L23 36 C20 34 15 30 18 26 C13 25 13 19 18 18 C15 17 13 11 18 11 C22 10 20 5 24 4Z" fill="${G}"/>
@@ -113,7 +116,7 @@ const CRITTERS = {
     <g class="seq-fast" fill="${P}">${[11,17,23,33,39,45].flatMap((x) => [11,17,23,33,39,45].map((y) => [x, y])).map(([x,y],n) => `<circle style="--i:${n % 6 + Math.floor(n / 6)}" cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g></svg>`,
 
 
-  globe: `<svg width="52" height="52" viewBox="0 0 52 52"><g class="rise" fill="none" stroke="${S}" stroke-width="2">
+  globe: `<svg width="52" height="52" viewBox="0 0 52 52"><g class="spin" fill="none" stroke="${S}" stroke-width="2">
     <circle cx="26" cy="26" r="20" fill="#dbe6d6"/><ellipse cx="26" cy="26" rx="9" ry="20"/><path d="M6 26 L46 26 M9.5 16 L42.5 16 M9.5 36 L42.5 36"/></g></svg>`
 };
 

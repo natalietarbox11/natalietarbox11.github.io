@@ -24,7 +24,7 @@ Technical notes for picking the site back up. Last updated December 11, 2026.
 - Fonts: Oooh Baby (handwritten labels) and Karla (body).
 - Cursor: green pine tree (purple on clickable things). The favicon is the same tree.
 - Tabs: About, Highlights, Web Apps, Cartography, Experience, Volunteering, Cats. Off the Clock sits at the bottom of About. On phones, the tab row swipes sideways.
-- Project tiles show only the picture, with the title on hover. Each project opens as its own page with no arrows between projects. Photo galleries and slideshows have arrows.
+- Project tiles show only the picture, with the title on hover. Each project opens as its own page, with arrows (and arrow keys) to move between the projects on that tab. When a project has a slideshow, the arrow keys move through its slides.
 - Off the Clock is a staggered four-column mosaic with a hand-picked plan in `story.js`. Photos are never cropped.
 - Trail cards overlap gently: each card starts past about 72% of the card before it, with a 52px gap on the same side (`packStops` in `story.js`).
 - Critters sit inside each card's top corner. They're flat, muted, and simple, with one easy motion each.

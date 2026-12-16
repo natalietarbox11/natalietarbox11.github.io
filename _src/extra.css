@@ -245,5 +245,8 @@
 
     .more-links .more-note { margin: 4px 0 10px; color: var(--slate); }
 
-    .lb-linknote { margin: 8px 0 0; color: var(--slate); font-size: 0.95rem; max-width: 60ch; }
+    .lb-linknote { margin: 8px 0 0; color: var(--slate); font-size: 0.95rem; }
     @media (max-width: 600px) { .lightbox .lb-page { padding-bottom: 96px; } }
+
+    .lb-close { transition: border-color .15s, background .15s; }
+    .lb-close:hover { background: var(--shell); border-color: #8f6c9c; }

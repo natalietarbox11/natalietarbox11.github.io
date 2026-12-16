@@ -242,3 +242,5 @@
       [role="tab"] { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
       [role="tablist"] { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 28px; }
     }
+
+    .more-links .more-note { margin: 4px 0 10px; color: var(--slate); }

@@ -138,6 +138,7 @@ function grouped(list, render, wrapClass) {
 const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
 const moreList = (x) => `<div class="more-links"><p class="more-title">All ${x.moreLinks.length} center maps</p>
+  <p class="more-note">To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Map” button.</p>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>`;
 const live = () => false;
 function tile(x, i, kind, cls = "") {

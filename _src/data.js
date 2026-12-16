@@ -15,25 +15,25 @@ const APPS = [
     moreLinks: [
       ["Aullwood", "https://www.audubon.org/aullwood/visit"],
       ["Beidler Forest", "https://www.audubon.org/beidler-forest/visit"],
-      ["Brigham Sanctuary", "https://www.audubon.org/brigham-sanctuary"],
-      ["Corkscrew Swamp Sanctuary", "https://www.audubon.org/corkscrew"],
+      ["Corkscrew Swamp", "https://www.audubon.org/corkscrew"],
       ["Debs Park", "https://www.audubon.org/debs-park/explore#navigation_2"],
       ["The Discovery Center", "https://www.audubon.org/discovery/visit"],
       ["Dogwood Canyon", "https://www.audubon.org/dogwood-canyon/visit"],
+      ["Edwin M. Brigham III Sanctuary", "https://www.audubon.org/brigham-sanctuary"],
       ["Grange Insurance Audubon Center", "https://www.audubon.org/grange/visit"],
       ["Green Mountain", "https://www.audubon.org/green-mountain/visit"],
-      ["Hog Island", "https://www.audubon.org/hog-island"],
+      ["Hog Island Audubon Camp", "https://www.audubon.org/hog-island"],
+      ["Iain Nicolson Audubon Center at Rowe Sanctuary", "https://www.audubon.org/rowe/visit"],
       ["John James Audubon Center at Mill Grove", "https://www.audubon.org/john-james/visit"],
       ["Little Rock", "https://www.audubon.org/little-rock/visit"],
       ["Mitchell Lake", "https://www.audubon.org/mitchell-lake/visit"],
       ["Montezuma", "https://www.audubon.org/montezuma/visit"],
       ["Pascagoula River", "https://www.audubon.org/pascagoula-river/visit"],
-      ["Pine Island Sanctuary", "https://www.audubon.org/pine-island/visit"],
+      ["Pine Island", "https://www.audubon.org/pine-island/visit"],
       ["Randall Davey", "https://www.audubon.org/randall-davey/visit"],
       ["Richardson Bay", "https://www.audubon.org/richardson-bay/visit"],
       ["Rio Salado", "https://www.audubon.org/rio-salado/visit"],
-      ["Rowe Sanctuary", "https://www.audubon.org/rowe/visit"],
-      ["Sabal Palm Sanctuary", "https://www.audubon.org/sabal-palm"],
+      ["Sabal Palm", "https://www.audubon.org/sabal-palm"],
       ["Seward Park", "https://www.audubon.org/seward-park/visit"],
       ["Silver Bluff", "https://www.audubon.org/silver-bluff/visit"],
       ["Spring Creek Prairie", "https://www.audubon.org/spring-creek-prairie/visit"],
@@ -41,7 +41,7 @@ const APPS = [
       ["Todd Wildlife Sanctuary", "https://www.audubon.org/todd-wildlife"],
       ["Trinity River", "https://www.audubon.org/trinity-river/visit"]
     ], images: ["images/apps/icm-centers.jpg"],
-    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three more from an earlier pilot phase. Maps show trails and visitor amenities including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with hands-on sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
+    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three of the 13 maps from an earlier pilot phase, for a system of 37 maps in all. Maps show trails and visitor amenities including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with hands-on sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple Experience Builder & Dashboard", video: "images/apps/video/bird-friendly-maple.mp4", tools: "Survey123 Connect, ArcGIS Notebooks, Experience Builder, Dashboards, Arcade, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
     description: "Built to connect people with maple producers who manage their sugarbush forests using bird-friendly practices across Vermont, New York, Maine, Wisconsin, and Connecticut. Designed a staff survey and a producer survey that feed a public site with a custom basemap, an embedded dashboard, and a daily script that swaps a scarlet tanager placeholder for producer photos as they come in." },
@@ -137,7 +137,7 @@ function grouped(list, render, wrapClass) {
 /* Tiles: just the picture. The title shows on hover, and the words live in the viewer */
 const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
-const moreList = (x) => `<div class="more-links"><p class="more-title">All ${x.moreLinks.length} center maps</p>
+const moreList = (x) => `<div class="more-links"><p class="more-title">${x.moreLinks.length} center maps built or updated</p>
   <p class="more-note">To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Center Map” button.</p>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>`;
 const live = () => false;

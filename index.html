@@ -360,7 +360,7 @@
     .lb-prev::before, .lb-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
     .lb-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
     .lb-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
-    .lb-prev:hover, .lb-next:hover { background: var(--shell); border-color: var(--dune); }
+    .lb-prev:hover, .lb-next:hover { background: var(--shell); border-color: #8f6c9c; }
     .lb-prev[hidden], .lb-next[hidden] { display: none; }
     .lb-close { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(245, 241, 232, 0.94); padding: 0; }
     .lb-close::before, .lb-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 2.5px; background: var(--storm); }
@@ -450,7 +450,7 @@
     .ss-prev::before, .ss-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
     .ss-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
     .ss-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
-    .ss-prev:hover, .ss-next:hover { background: var(--shell); border-color: var(--dune); }
+    .ss-prev:hover, .ss-next:hover { background: var(--shell); border-color: #8f6c9c; }
     .ss-count { position: absolute; right: 14px; bottom: 12px; background: rgba(245, 241, 232, 0.94); color: var(--storm); font-size: 0.9rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
     .slideshow { border: 1px solid var(--line); }
 
@@ -944,25 +944,25 @@ const APPS = [
     moreLinks: [
       ["Aullwood", "https://www.audubon.org/aullwood/visit"],
       ["Beidler Forest", "https://www.audubon.org/beidler-forest/visit"],
-      ["Brigham Sanctuary", "https://www.audubon.org/brigham-sanctuary"],
-      ["Corkscrew Swamp Sanctuary", "https://www.audubon.org/corkscrew"],
+      ["Corkscrew Swamp", "https://www.audubon.org/corkscrew"],
       ["Debs Park", "https://www.audubon.org/debs-park/explore#navigation_2"],
       ["The Discovery Center", "https://www.audubon.org/discovery/visit"],
       ["Dogwood Canyon", "https://www.audubon.org/dogwood-canyon/visit"],
+      ["Edwin M. Brigham III Sanctuary", "https://www.audubon.org/brigham-sanctuary"],
       ["Grange Insurance Audubon Center", "https://www.audubon.org/grange/visit"],
       ["Green Mountain", "https://www.audubon.org/green-mountain/visit"],
-      ["Hog Island", "https://www.audubon.org/hog-island"],
+      ["Hog Island Audubon Camp", "https://www.audubon.org/hog-island"],
+      ["Iain Nicolson Audubon Center at Rowe Sanctuary", "https://www.audubon.org/rowe/visit"],
       ["John James Audubon Center at Mill Grove", "https://www.audubon.org/john-james/visit"],
       ["Little Rock", "https://www.audubon.org/little-rock/visit"],
       ["Mitchell Lake", "https://www.audubon.org/mitchell-lake/visit"],
       ["Montezuma", "https://www.audubon.org/montezuma/visit"],
       ["Pascagoula River", "https://www.audubon.org/pascagoula-river/visit"],
-      ["Pine Island Sanctuary", "https://www.audubon.org/pine-island/visit"],
+      ["Pine Island", "https://www.audubon.org/pine-island/visit"],
       ["Randall Davey", "https://www.audubon.org/randall-davey/visit"],
       ["Richardson Bay", "https://www.audubon.org/richardson-bay/visit"],
       ["Rio Salado", "https://www.audubon.org/rio-salado/visit"],
-      ["Rowe Sanctuary", "https://www.audubon.org/rowe/visit"],
-      ["Sabal Palm Sanctuary", "https://www.audubon.org/sabal-palm"],
+      ["Sabal Palm", "https://www.audubon.org/sabal-palm"],
       ["Seward Park", "https://www.audubon.org/seward-park/visit"],
       ["Silver Bluff", "https://www.audubon.org/silver-bluff/visit"],
       ["Spring Creek Prairie", "https://www.audubon.org/spring-creek-prairie/visit"],
@@ -970,7 +970,7 @@ const APPS = [
       ["Todd Wildlife Sanctuary", "https://www.audubon.org/todd-wildlife"],
       ["Trinity River", "https://www.audubon.org/trinity-river/visit"]
     ], images: ["images/apps/icm-centers.jpg"],
-    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three more from an earlier pilot phase. Maps show trails and visitor amenities including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with hands-on sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
+    description: "Built 24 new interactive visitor maps for Audubon Centers and Sanctuaries as part of Audubon's effort to modernize and standardize their websites, and updated three of the 13 maps from an earlier pilot phase, for a system of 37 maps in all. Maps show trails and visitor amenities including visitor centers, viewpoints, educational exhibits, bathrooms, and more. Trained staff across experience levels to collect data in ArcGIS Field Maps with hands-on sessions, a quickstart guide, and a custom FAQ site, and set up a daily script that flags staff edits for review. Used the OpenAI API to write feature descriptions in one consistent voice, with a human review step before anything went live, and presented the workflow to Esri leadership, including Jack Dangermond." },
   { group: NAS, title: "Bird-Friendly Maple Experience Builder & Dashboard", video: "images/apps/video/bird-friendly-maple.mp4", tools: "Survey123 Connect, ArcGIS Notebooks, Experience Builder, Dashboards, Arcade, Vector Tile Style Editor", context: "National Audubon Society", year: "2025 – 2026",
     link: "https://gis.audubon.org/maple/", images: ["images/apps/bird-friendly-maple.jpg"],
     description: "Built to connect people with maple producers who manage their sugarbush forests using bird-friendly practices across Vermont, New York, Maine, Wisconsin, and Connecticut. Designed a staff survey and a producer survey that feed a public site with a custom basemap, an embedded dashboard, and a daily script that swaps a scarlet tanager placeholder for producer photos as they come in." },
@@ -1066,7 +1066,7 @@ function grouped(list, render, wrapClass) {
 /* Tiles: just the picture. The title shows on hover, and the words live in the viewer */
 const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
-const moreList = (x) => `<div class="more-links"><p class="more-title">All ${x.moreLinks.length} center maps</p>
+const moreList = (x) => `<div class="more-links"><p class="more-title">${x.moreLinks.length} center maps built or updated</p>
   <p class="more-note">To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Center Map” button.</p>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>`;
 const live = () => false;
@@ -1254,7 +1254,7 @@ const STORIES = [
     text: "Building accessible public maps and web apps and keeping the city's GIS data current across ArcGIS Online and Enterprise. Rebuilt the city's Zoning and General Plan maps with ADA-compliant interfaces, led updates to the open data hub, and made a map series to inform a new tobacco retailer ordinance. Teach and mentor five GIS interns.",
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Jun 2025 – Jun 2026", role: "Dangermond Fellow", org: "National Audubon Society", critter: "bird",
-    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS Online environment of over 850 users and served as primary GIS Helpdesk contact. Built a system of 24 interactive visitor maps for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-dangermond.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-team.jpg"],
+    text: "Building conservation GIS web apps and outreach maps that connect people with birds, public nature centers, and community science initiatives within the Enterprise GIS Team. Developed and managed over 30 public and internal GIS applications across the Esri Suite to support conservation planning and outreach. Administered the organization's ArcGIS Online environment of over 850 users and served as primary GIS Helpdesk contact. Built 24 of the 37 interactive visitor maps in a system for Audubon Centers and Sanctuaries and trained staff to leverage ArcGIS as both developers and end-users. Wrote issues of Audubon's quarterly Enterprise GIS Newsletter and presented my work to the Society for Conservation GIS and Jack and Laura Dangermond at Esri headquarters.", images: ["images/trail/audubon-dangermond.jpg", "images/trail/audubon-presenting.jpg", "images/trail/audubon-globe.jpg", "images/trail/audubon-team.jpg"],
     more: 'See my work on the <a href="#apps">Web Apps</a> and <a href="#cartography">Cartography</a> tabs' },
   { when: "Dec 2021 – Jun 2024", role: "Coastal Conservation Docent", org: "Coal Oil Point Reserve", critter: "plover",
     text: "Leading outreach and education programs that engaged local communities in protecting federally listed shorebirds like the western snowy plover and California least tern. Shared habitat protection guidelines with visitors and supported monitoring of snowy plover nests and chick development. Led tours and educational groups around the reserve to build community knowledge of threatened shorebird species and protection efforts.", images: ["images/trail/copr-pelicans.jpg", "images/trail/copr-plover-chick.jpg", "images/trail/copr-binoculars.jpg", "images/trail/video/copr-plover.mp4"] },

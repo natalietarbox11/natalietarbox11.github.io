@@ -63,7 +63,7 @@
     .lb-prev::before, .lb-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
     .lb-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
     .lb-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
-    .lb-prev:hover, .lb-next:hover { background: var(--shell); border-color: var(--dune); }
+    .lb-prev:hover, .lb-next:hover { background: var(--shell); border-color: #8f6c9c; }
     .lb-prev[hidden], .lb-next[hidden] { display: none; }
     .lb-close { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(245, 241, 232, 0.94); padding: 0; }
     .lb-close::before, .lb-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 2.5px; background: var(--storm); }
@@ -153,7 +153,7 @@
     .ss-prev::before, .ss-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: solid var(--storm); border-width: 0 0 2.5px 2.5px; }
     .ss-prev::before { transform: translate(-30%, -50%) rotate(45deg); }
     .ss-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
-    .ss-prev:hover, .ss-next:hover { background: var(--shell); border-color: var(--dune); }
+    .ss-prev:hover, .ss-next:hover { background: var(--shell); border-color: #8f6c9c; }
     .ss-count { position: absolute; right: 14px; bottom: 12px; background: rgba(245, 241, 232, 0.94); color: var(--storm); font-size: 0.9rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
     .slideshow { border: 1px solid var(--line); }
 

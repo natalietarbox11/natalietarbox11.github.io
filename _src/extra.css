@@ -244,3 +244,6 @@
     }
 
     .more-links .more-note { margin: 4px 0 10px; color: var(--slate); }
+
+    .lb-linknote { margin: 8px 0 0; color: var(--slate); font-size: 0.95rem; max-width: 60ch; }
+    @media (max-width: 600px) { .lightbox .lb-page { padding-bottom: 96px; } }

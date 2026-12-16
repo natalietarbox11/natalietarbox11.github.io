@@ -542,6 +542,9 @@
 
     .more-links .more-note { margin: 4px 0 10px; color: var(--slate); }
 
+    .lb-linknote { margin: 8px 0 0; color: var(--slate); font-size: 0.95rem; max-width: 60ch; }
+    @media (max-width: 600px) { .lightbox .lb-page { padding-bottom: 96px; } }
+
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
     .story { margin-top: 88px; }
@@ -936,7 +939,7 @@ const IMG_SIZES = {"images/about/portrait.jpg":[1050,1400],"images/about/share-c
 const SV = "City of Sunnyvale", NAS = "National Audubon Society", JPL = "NASA Jet Propulsion Laboratory";
 
 const APPS = [
-  { group: NAS, title: "Interactive Centers Mapping", related: "Building Skills and Community StoryMap", video: "images/apps/video/icm.mp4", tools: "Field Maps, Survey123, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, OpenAI API", context: "National Audubon Society", year: "2025 – 2026",
+  { group: NAS, title: "Interactive Centers Mapping", linkNote: "To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Center Map” button.", related: "Building Skills and Community StoryMap", video: "images/apps/video/icm.mp4", tools: "Field Maps, Survey123, Experience Builder, Vector Tile Style Editor, ArcGIS Notebooks, OpenAI API", context: "National Audubon Society", year: "2025 – 2026",
     noEmbed: true, link: "https://www.audubon.org/spring-creek-prairie/visit", linkText: "Open the Spring Creek Prairie map",
     moreLinks: [
       ["Aullwood", "https://www.audubon.org/aullwood/visit"],
@@ -1064,7 +1067,7 @@ function grouped(list, render, wrapClass) {
 const dims = (p) => { const s = IMG_SIZES[p]; return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 const zoomImg = (src, alt) => `<span class="zoom"><img src="${esc(thumb(src))}"${dims(thumb(src))} alt="${esc(alt)}" loading="lazy"></span>`;
 const moreList = (x) => `<div class="more-links"><p class="more-title">All ${x.moreLinks.length} center maps</p>
-  <p class="more-note">To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Map” button.</p>
+  <p class="more-note">To see each map, scroll down to the section titled “Your Guide to [Center Name]” and click the “Open Center Map” button.</p>
   <ul>${x.moreLinks.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>`;
 const live = () => false;
 function tile(x, i, kind, cls = "") {
@@ -1085,7 +1088,7 @@ function captioned(list) {
   list.forEach((x) => {
     first.push(items.length);
     const base = { title: x.title, meta: [x.context, (x.year || "").replace(/ – /g, "\u00a0–\u00a0")].filter(Boolean).join(", "), desc: x.description,
-      tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "", related: x.related || "" };
+      tools: x.tools || "", video: x.video || "", link: x.link, linkText: x.link ? (x.linkText || "Open the live app") : "", more: x.moreLinks ? moreList(x) : "", related: x.related || "", linkNote: x.linkNote || "" };
     if (live(x)) items.push({ ...base, embed: x.link, linkText: "Open in a new tab" });
     else if (x.video) items.push({ ...base, src: x.images[0], video: x.video });
     else items.push({ ...base, src: x.images[0] || null, images: x.images });
@@ -1147,7 +1150,7 @@ function lbRender() {
   lb.classList.toggle("bare", !page);
   lb.classList.remove("full");
   document.getElementById("lb-head").innerHTML = page ? `<p class="lb-cat">${esc(it.meta || "")}</p><h3>${esc(it.title)}</h3>
-    ${it.link ? `<a class="go go-top" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}` : "";
+    ${it.link ? `<a class="go go-top" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)}</a>` : ""}${it.linkNote ? `<p class="lb-linknote">${esc(it.linkNote)}</p>` : ""}` : "";
   document.getElementById("lb-img").innerHTML = it.embed
     ? `<iframe src="${esc(it.embed)}" title="${esc(it.title)}" loading="lazy" allow="geolocation; fullscreen" allowfullscreen></iframe>`
     : it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src || "")}" aria-label="${esc(it.title || it.alt || "")}" ${REDUCED ? "" : "autoplay "}muted loop playsinline controls></video>`
@@ -1185,20 +1188,20 @@ lb.addEventListener("keydown", (e) => {
   const k = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
   if (!k) return;
   const ss = lb.querySelector("#lb-img .ss");
-  if (LB.length > 1) lbStep(k); else if (ss) ssGo(ss, k);
+  if (ss) ssGo(ss, k); else if (LB.length > 1) lbStep(k);
 });
 
 document.addEventListener("click", (e) => {
   const r = e.target.closest("[data-rel]");
-  if (r) { const j = APPS.findIndex((a) => a.title === r.dataset.rel); if (j > -1) openLightbox([APP_VIEW.items[APP_VIEW.first[j]]]); return; }
+  if (r) { const j = APPS.findIndex((a) => a.title === r.dataset.rel); if (j > -1) openLightbox(APP_VIEW.items, APP_VIEW.first[j]); return; }
   const b = e.target.closest("[data-kind]");
   if (!b) return;
   const i = +b.dataset.i;
-  if (b.dataset.kind === "map") openLightbox([MAP_VIEW.items[MAP_VIEW.first[i]]]);
-  if (b.dataset.kind === "app") openLightbox([APP_VIEW.items[APP_VIEW.first[i]]]);
+  if (b.dataset.kind === "map") openLightbox(MAP_VIEW.items, MAP_VIEW.first[i]);
+  if (b.dataset.kind === "app") openLightbox(APP_VIEW.items, APP_VIEW.first[i]);
   if (b.dataset.kind === "cat") openLightbox(CAT_PHOTOS, i);
   if (b.dataset.kind === "portrait") openLightbox(["images/about/portrait.jpg"]);
-  if (b.dataset.kind === "hl") openLightbox([HL_VIEW.items[HL_VIEW.first[i]]]);
+  if (b.dataset.kind === "hl") openLightbox(HL_VIEW.items, HL_VIEW.first[i]);
   if (b.dataset.kind === "talk") openLightbox(captioned([CAT_TALK]).items);
 });
 

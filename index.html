@@ -547,6 +547,13 @@
 
     .lb-close { transition: border-color .15s, background .15s; }
     .lb-close:hover { background: var(--shell); border-color: #8f6c9c; }
+    /* Handwritten headings: room for the last letter's swash so phones never clip it */
+    .sec-head h2, .group-label { padding-right: 0.18em; }
+    /* Phones: drop the tab squiggle a little lower so it clears the letters */
+    @media (max-width: 600px) {
+      [role="tab"] { padding-bottom: 14px; }
+      [role="tab"][aria-selected="true"]::after { bottom: 2px; }
+    }
 
     /* ---------- Story trail ---------- */
     body { overflow-x: clip; }
